@@ -10,9 +10,9 @@ let allGood = true;
 
 // 1. Verify tasks folders & zips
 const allFolders = [
-    'task1', 'task1a', 'task1b', 'task2', 'task3', 'task3a', 'task3b',
-    'task4', 'task5', 'task6', 'task6a', 'task6b', 'task7', 'task7a',
-    'task7b', 'task7c', 'task8', 'task8a', 'task8b', 'task9', 'task10', 'task11', 'task12'
+    'task1a', 'task1b', 'task2', 'task3a', 'task3b',
+    'task4', 'task5', 'task6a', 'task6b', 'task7a',
+    'task7b', 'task7c', 'task8a', 'task8b', 'task9', 'task10', 'task11', 'task12'
 ];
 
 allFolders.forEach(fName => {
@@ -24,12 +24,24 @@ allFolders.forEach(fName => {
         allGood = false;
     } else {
         const files = fs.readdirSync(folder);
-        console.log(`PASS: ${fName} folder exists with ${files.length} files: ${files.join(', ')}`);
+        const outputsDir = path.join(folder, 'outputs');
+        const outputFiles = fs.existsSync(outputsDir) ? fs.readdirSync(outputsDir) : [];
+        console.log(`PASS: ${fName} folder exists with ${files.length} entries (${outputFiles.length} in outputs/): ${files.join(', ')}`);
         
         // Ensure at least one .doc or .docx is present in the folder
         const hasDoc = files.some(f => f.endsWith('.doc') || f.endsWith('.docx'));
         if (!hasDoc) {
             console.error(`FAIL: ${fName} is missing its original Word document!`);
+            allGood = false;
+        }
+        // Ensure outputs/ folder exists and no loose output_screenshot* remain at task root
+        if (!fs.existsSync(outputsDir) || outputFiles.length === 0) {
+            console.error(`FAIL: ${fName} is missing outputs/ screenshots!`);
+            allGood = false;
+        }
+        const looseScreenshots = files.filter(f => f.startsWith('output_screenshot'));
+        if (looseScreenshots.length > 0) {
+            console.error(`FAIL: ${fName} still has loose screenshots outside outputs/: ${looseScreenshots.join(', ')}`);
             allGood = false;
         }
     }

@@ -25,6 +25,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "index.html",
+          "folder": null,
           "path": "tasks/task1a/index.html",
           "size": "812 B",
           "type": "html",
@@ -32,15 +33,8 @@ window.LAB_DATA = {
           "content": "<!DOCTYPE html>\n<html>\n<head>\n<title>My Portfolio</title>\n<link rel=\"stylesheet\" href=\"style.css\">\n</head>\n<body>\n<header>\n<h1>My Portfolio</h1>\n</header>\n<section class=\"profile\">\n<img src=\"profile.png\" alt=\"Profile Picture\">\n<h2>Name</h2>\n<p>Web Developer | Designer | Freelancer</p>\n</section>\n<section class=\"skills\">\n<h2>Skills</h2>\n<ul>\n<li>HTML</li>\n<li>CSS</li>\n<li>JavaScript</li>\n<li>React</li>\n</ul>\n</section>\n<section class=\"projects\">\n<h2>Projects</h2>\n<div class=\"project\">\n<h3>Project 1</h3>\n<p>Description of your project.</p>\n</div>\n<div class=\"project\">\n<h3>Project 2</h3>\n<p>Description of your project.</p>\n</div>\n</section>\n<section class=\"contact\">\n<h2>Contact Me</h2>\n<p>Email: yourname@example.com</p>\n<p>LinkedIn: <a href=\"#\">linkedin.com/in/yourname</a></p>\n</section>\n</body>\n</html>\n"
         },
         {
-          "name": "output_screenshot.png",
-          "path": "tasks/task1a/output_screenshot.png",
-          "size": "216.2 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
           "name": "profile.png",
+          "folder": null,
           "path": "tasks/task1a/profile.png",
           "size": "19.9 KB",
           "type": "image",
@@ -49,6 +43,7 @@ window.LAB_DATA = {
         },
         {
           "name": "style.css",
+          "folder": null,
           "path": "tasks/task1a/style.css",
           "size": "636 B",
           "type": "css",
@@ -57,10 +52,20 @@ window.LAB_DATA = {
         },
         {
           "name": "Task 1A material.doc",
+          "folder": null,
           "path": "tasks/task1a/Task 1A material.doc",
           "size": "1.2 MB",
           "type": "doc",
           "extension": "doc",
+          "content": null
+        },
+        {
+          "name": "output_screenshot.png",
+          "folder": "outputs",
+          "path": "tasks/task1a/outputs/output_screenshot.png",
+          "size": "216.2 KB",
+          "type": "image",
+          "extension": "png",
           "content": null
         }
       ]
@@ -85,6 +90,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "index.html",
+          "folder": null,
           "path": "tasks/task1b/index.html",
           "size": "1.4 KB",
           "type": "html",
@@ -92,19 +98,21 @@ window.LAB_DATA = {
           "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Class Timetable</title>\n<style>\nbody {\nfont-family: Arial, sans-serif;\ntext-align: center;\nmargin: 20px;\n}\ntable {\nwidth: 80%;\nmargin: auto;\nborder-collapse: collapse;\n}\nth, td {\nborder: 1px solid black;\npadding: 10px;\ntext-align: center;\n}\nth {\nbackground-color: #4CAF50;\ncolor: white;\n}\ntr:nth-child(even) {\nbackground-color: #f2f2f2;\n}\n</style>\n</head>\n<body>\n<h2>Class Timetable</h2>\n<table>\n<tr>\n<th>Day/Period</th>\n<th>9:00 - 10:00</th>\n<th>10:00 - 11:00</th>\n<th>11:00 - 12:00</th>\n<th>12:00 - 1:00</th>\n<th>1:00 - 2:00</th>\n<th>2:00 - 3:00</th>\n<th>3:00 - 4:00</th>\n</tr>\n<tr>\n<td>Monday</td>\n<td>Math</td>\n<td>Science</td>\n<td>English</td>\n<td rowspan=\"5\">Lunch</td>\n<td>History</td>\n<td>Geography</td>\n<td>PE</td>\n</tr>\n<tr>\n<td>Tuesday</td>\n<td>English</td>\n<td>Math</td>\n<td>Science</td>\n<td>Computer</td>\n<td>History</td>\n<td>Arts</td>\n</tr>\n<tr>\n<td>Wednesday</td>\n<td>Science</td>\n<td>Math</td>\n<td>English</td>\n<td>Geography</td>\n<td>Computer</td>\n<td>Music</td>\n</tr>\n<tr>\n<td>Thursday</td>\n<td>Math</td>\n<td>Science</td>\n<td>English</td>\n<td>History</td>\n<td>PE</td>\n<td>Arts</td>\n</tr>\n<tr>\n<td>Friday</td>\n<td>Science</td>\n<td>English</td>\n<td>Math</td>\n<td>Computer</td>\n<td>Geography</td>\n<td>Music</td>\n</tr>\n</table>\n</body>\n</html>\n"
         },
         {
-          "name": "output_screenshot.jpeg",
-          "path": "tasks/task1b/output_screenshot.jpeg",
-          "size": "73.0 KB",
-          "type": "image",
-          "extension": "jpeg",
-          "content": null
-        },
-        {
           "name": "Task 1B material.docx",
+          "folder": null,
           "path": "tasks/task1b/Task 1B material.docx",
           "size": "53.2 KB",
           "type": "doc",
           "extension": "docx",
+          "content": null
+        },
+        {
+          "name": "output_screenshot.jpeg",
+          "folder": "outputs",
+          "path": "tasks/task1b/outputs/output_screenshot.jpeg",
+          "size": "73.0 KB",
+          "type": "image",
+          "extension": "jpeg",
           "content": null
         }
       ]
@@ -128,6 +136,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "index.html",
+          "folder": null,
           "path": "tasks/task2/index.html",
           "size": "3.2 KB",
           "type": "html",
@@ -135,8 +144,18 @@ window.LAB_DATA = {
           "content": "<!DOCTYPE html>\n<html>\n<head>\n<script type=\"text/javascript\">\nfunction validateForm()\n{\n    // Get values entered by the user\n    var fname = document.getElementById(\"fname\").value;\n    var lname = document.getElementById(\"lname\").value;\n    var emailId = document.getElementById(\"emailId\").value;\n    var userId = document.getElementById(\"userId\").value;\n    var pass = document.getElementById(\"pass\").value;\n    var cpass = document.getElementById(\"cpass\").value;\n    // Email validation pattern\n    var regex = /^[a-zA-Z][a-zA-Z0-9._-]*@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$/;\n    var valid = true;\n    // Clear previous error messages\n    document.getElementById(\"e1\").innerText = \"\";\n    document.getElementById(\"e2\").innerText = \"\";\n    document.getElementById(\"e3\").innerText = \"\";\n    document.getElementById(\"e4\").innerText = \"\";\n    document.getElementById(\"e5\").innerText = \"\";\n    document.getElementById(\"e6\").innerText = \"\";\n    // First Name validation\n    if(fname == \"\")\n    {\n        document.getElementById(\"e1\").style.color = \"red\";\n        document.getElementById(\"e1\").innerText = \"First Name is needed\";\n        valid = false;\n    }\n    // Last Name validation\n    if(lname == \"\")\n    {\n        document.getElementById(\"e2\").style.color = \"red\";\n        document.getElementById(\"e2\").innerText = \"Last Name is required\";\n        valid = false;\n    }\n    // Email validation\n    if(emailId == \"\")\n    {\n        document.getElementById(\"e3\").style.color = \"red\";\n        document.getElementById(\"e3\").innerText = \"Email is required\";\n        valid = false;\n    }\n    else if(!regex.test(emailId))\n    {\n        document.getElementById(\"e3\").style.color = \"red\";\n        document.getElementById(\"e3\").innerText = \"Incorrect Email Id\";\n        valid = false;\n    }\n    // User ID validation\n    if(userId == \"\")\n    {\n        document.getElementById(\"e4\").style.color = \"red\";\n        document.getElementById(\"e4\").innerText = \"User ID is required\";\n        valid = false;\n    }\n    // Password validation\n    if(pass == \"\")\n    {\n        document.getElementById(\"e5\").style.color = \"red\";\n        document.getElementById(\"e5\").innerText = \"Password is required\";\n        valid = false;\n    }\n    // Confirm Password validation\n    if(cpass == \"\")\n    {\n        document.getElementById(\"e6\").style.color = \"red\";\n        document.getElementById(\"e6\").innerText = \"Confirm Password is required\";\n        valid = false;\n    }\n    else if(pass != cpass)\n    {\n        document.getElementById(\"e6\").style.color = \"red\";\n        document.getElementById(\"e6\").innerText = \"Password Mismatch\";\n        valid = false;\n    }\n    // Return true if all inputs are correct\n    // Return false if there are errors\n    return valid;\n}\n</script>\n</head>\n<body>\n<h2>\n<center>\n<form name=\"f\" onsubmit=\"return validateForm()\">\nFirst Name:\n<input type=\"text\" id=\"fname\">\n<p id=\"e1\"></p>\nLast Name:\n<input type=\"text\" id=\"lname\">\n<p id=\"e2\"></p>\nEmail Address:\n<input type=\"text\" id=\"emailId\">\n<p id=\"e3\"></p>\nUser ID:\n<input type=\"text\" id=\"userId\">\n<p id=\"e4\"></p>\nPassword:\n<input type=\"password\" id=\"pass\">\n<p id=\"e5\"></p>\nConfirm Password:\n<input type=\"password\" id=\"cpass\">\n<p id=\"e6\"></p>\n<input type=\"submit\" value=\"Submit\">\n<input type=\"reset\" value=\"Reset\">\n</form>\n</center>\n</h2>\n</body>\n</html>\n"
         },
         {
+          "name": "task 2 material.docx",
+          "folder": null,
+          "path": "tasks/task2/task 2 material.docx",
+          "size": "71.5 KB",
+          "type": "doc",
+          "extension": "docx",
+          "content": null
+        },
+        {
           "name": "output_screenshot1.png",
-          "path": "tasks/task2/output_screenshot1.png",
+          "folder": "outputs",
+          "path": "tasks/task2/outputs/output_screenshot1.png",
           "size": "67.2 KB",
           "type": "image",
           "extension": "png",
@@ -144,7 +163,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot2.png",
-          "path": "tasks/task2/output_screenshot2.png",
+          "folder": "outputs",
+          "path": "tasks/task2/outputs/output_screenshot2.png",
           "size": "84.3 KB",
           "type": "image",
           "extension": "png",
@@ -152,18 +172,11 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot3.png",
-          "path": "tasks/task2/output_screenshot3.png",
+          "folder": "outputs",
+          "path": "tasks/task2/outputs/output_screenshot3.png",
           "size": "77.9 KB",
           "type": "image",
           "extension": "png",
-          "content": null
-        },
-        {
-          "name": "task 2 material.docx",
-          "path": "tasks/task2/task 2 material.docx",
-          "size": "71.5 KB",
-          "type": "doc",
-          "extension": "docx",
           "content": null
         }
       ]
@@ -186,6 +199,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "index.html",
+          "folder": null,
           "path": "tasks/task3a/index.html",
           "size": "710 B",
           "type": "html",
@@ -193,8 +207,18 @@ window.LAB_DATA = {
           "content": "<html>\n<head>\n<title>Multiplication Table</title>\n<script type=\"text/javascript\">\nvar rows = prompt(\"How many rows for your multiplication table?\");\nvar cols = prompt(\"How many columns for your multiplication table?\");\nif(rows == \"\" || rows == null)\n{\nrows = 10;\n}\nif(cols == \"\" || cols == null)\n{\ncols = 10;\n}\ncreateTable(rows, cols);\nfunction createTable(rows, cols)\n{\nvar j = 1;\nvar output = \"<table border='5' width='500' cellspacing='1' cellpadding='5'>\";\nfor(i = 1; i <= rows; i++)\n{\noutput = output + \"<tr>\";\nwhile(j <= cols)\n{\noutput = output + \"<td>\" + i * j + \"</td>\";\nj = j + 1;\n}\noutput = output + \"</tr>\";\nj = 1;\n}\noutput = output + \"</table>\";\ndocument.write(output);\n}\n</script>\n</head>\n</html>\n"
         },
         {
+          "name": "task 3A material.docx",
+          "folder": null,
+          "path": "tasks/task3a/task 3A material.docx",
+          "size": "70.2 KB",
+          "type": "doc",
+          "extension": "docx",
+          "content": null
+        },
+        {
           "name": "output_screenshot1.png",
-          "path": "tasks/task3a/output_screenshot1.png",
+          "folder": "outputs",
+          "path": "tasks/task3a/outputs/output_screenshot1.png",
           "size": "36.5 KB",
           "type": "image",
           "extension": "png",
@@ -202,7 +226,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot2.png",
-          "path": "tasks/task3a/output_screenshot2.png",
+          "folder": "outputs",
+          "path": "tasks/task3a/outputs/output_screenshot2.png",
           "size": "36.2 KB",
           "type": "image",
           "extension": "png",
@@ -210,7 +235,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot3.png",
-          "path": "tasks/task3a/output_screenshot3.png",
+          "folder": "outputs",
+          "path": "tasks/task3a/outputs/output_screenshot3.png",
           "size": "66.0 KB",
           "type": "image",
           "extension": "png",
@@ -218,7 +244,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot4.png",
-          "path": "tasks/task3a/output_screenshot4.png",
+          "folder": "outputs",
+          "path": "tasks/task3a/outputs/output_screenshot4.png",
           "size": "36.2 KB",
           "type": "image",
           "extension": "png",
@@ -226,7 +253,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot5.png",
-          "path": "tasks/task3a/output_screenshot5.png",
+          "folder": "outputs",
+          "path": "tasks/task3a/outputs/output_screenshot5.png",
           "size": "37.6 KB",
           "type": "image",
           "extension": "png",
@@ -234,18 +262,11 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot6.png",
-          "path": "tasks/task3a/output_screenshot6.png",
+          "folder": "outputs",
+          "path": "tasks/task3a/outputs/output_screenshot6.png",
           "size": "24.5 KB",
           "type": "image",
           "extension": "png",
-          "content": null
-        },
-        {
-          "name": "task 3A material.docx",
-          "path": "tasks/task3a/task 3A material.docx",
-          "size": "70.2 KB",
-          "type": "doc",
-          "extension": "docx",
           "content": null
         }
       ]
@@ -268,6 +289,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "index.html",
+          "folder": null,
           "path": "tasks/task3b/index.html",
           "size": "800 B",
           "type": "html",
@@ -275,8 +297,18 @@ window.LAB_DATA = {
           "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Image Toggle</title>\n<style>\nbody\n{\ntext-align: center;\nfont-family: Arial, sans-serif;\nmargin-top: 50px;\n}\nimg\n{\nwidth: 300px;\nheight: auto;\ndisplay: block;\nmargin: 20px auto;\n}\nbutton {\npadding: 10px 20px;\nfont-size: 16px;\ncursor: pointer;\n}\n</style>\n</head>\n<body>\n<h1>Toggle Between Two Images</h1>\n<img id=\"toggleImage\" src=\"1.jpg\" alt=\"Image\">\n<button onclick=\"toggleImage()\">Toggle Image</button>\n<script>\nfunction toggleImage() {\nvar img = document.getElementById(\"toggleImage\");\nvar currentSrc = img.src.split('/').pop(); // Get filename only\nif (currentSrc === \"1.jpg\")\n{\nimg.src = \"2.jpg\";\n}\nelse {\nimg.src = \"1.jpg\";\n}\n}\n</script>\n</body>\n</html>\n"
         },
         {
+          "name": "Task 3B Material.docx",
+          "folder": null,
+          "path": "tasks/task3b/Task 3B Material.docx",
+          "size": "40.0 KB",
+          "type": "doc",
+          "extension": "docx",
+          "content": null
+        },
+        {
           "name": "output_screenshot1.png",
-          "path": "tasks/task3b/output_screenshot1.png",
+          "folder": "outputs",
+          "path": "tasks/task3b/outputs/output_screenshot1.png",
           "size": "453.3 KB",
           "type": "image",
           "extension": "png",
@@ -284,18 +316,11 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot2.png",
-          "path": "tasks/task3b/output_screenshot2.png",
+          "folder": "outputs",
+          "path": "tasks/task3b/outputs/output_screenshot2.png",
           "size": "393.1 KB",
           "type": "image",
           "extension": "png",
-          "content": null
-        },
-        {
-          "name": "Task 3B Material.docx",
-          "path": "tasks/task3b/Task 3B Material.docx",
-          "size": "40.0 KB",
-          "type": "doc",
-          "extension": "docx",
           "content": null
         }
       ]
@@ -319,6 +344,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "index.html",
+          "folder": null,
           "path": "tasks/task4/index.html",
           "size": "2.5 KB",
           "type": "html",
@@ -326,19 +352,21 @@ window.LAB_DATA = {
           "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>To-Do List</title>\n<style>\nbody {\nfont-family: Arial, sans-serif;\nbackground-color: #f4f4f4;\ndisplay: flex;\nflex-direction: column;\nalign-items: center;\njustify-content: center;\nheight: 100vh;\n}\n.container {\nbackground: white;\npadding: 20px;\nborder-radius: 8px;\nbox-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\nwidth: 300px;\ntext-align: center;\nmargin-bottom: 20px;\n}\ninput {\nwidth: 80%;\npadding: 10px;\nmargin-bottom: 10px;\nborder: 1px solid #ccc;\nborder-radius: 4px;\n}\nbutton {\npadding: 10px 15px;\nbackground: #28a745;\ncolor: white;\nborder: none;\ncursor: pointer;\nborder-radius: 4px;\n}\nul {\nlist-style: none;\npadding: 0;\n}\nli {\nbackground: #eee;\nmargin: 5px 0;\npadding: 10px;\ndisplay: flex;\njustify-content: space-between;\nalign-items: center;\nborder-radius: 4px;\n}\n.completed {\ntext-decoration: line-through;\ncolor: gray;\n}\n.delete {\nbackground: red;\ncolor: white;\nborder: none;\npadding: 5px 10px;\ncursor: pointer;\nborder-radius: 4px;\n}\ntable {\nwidth: 300px;\nborder-collapse: collapse;\nmargin-top: 20px;\nbackground: white;\nborder-radius: 8px;\nbox-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\nth, td {\nborder: 1px solid #ccc;\npadding: 8px;\ntext-align: left;\n}\n</style>\n</head>\n<body>\n<div class=\"container\">\n<h2>To-Do List</h2>\n<input type=\"text\" id=\"taskInput\" placeholder=\"Add a new task...\">\n<button onclick=\"addTask()\">Add</button>\n<ul id=\"taskList\"></ul>\n</div>\n<table>\n<thead>\n<tr>\n<th>Task</th>\n</tr>\n</thead>\n<tbody id=\"taskTable\"></tbody>\n</table>\n<script>\nfunction addTask() {\nlet taskInput = document.getElementById(\"taskInput\"); //let var both are same\nlet taskText = taskInput.value.trim();\nif (taskText === \"\") return;\nlet li = document.createElement(\"li\");\nli.innerHTML = `${taskText} <button class=\"delete\" onclick=\"removeTask(this, '${taskText}')\">X</button>`;\nli.onclick = function () {\nli.classList.toggle(\"completed\");\n};\ndocument.getElementById(\"taskList\").appendChild(li);\ntaskInput.value = \"\";\nlet tableRow = document.createElement(\"tr\");\ntableRow.setAttribute(\"data-task\", taskText);\ntableRow.innerHTML = `<td>${taskText}</td>`;\ndocument.getElementById(\"taskTable\").appendChild(tableRow);\n}\nfunction removeTask(button, taskText) {\nlet taskItem = button.parentElement;\nlet tableRows = document.querySelectorAll(\"#taskTable tr\");\ntableRows.forEach(row => {\nif (row.getAttribute(\"data-task\") === taskText) {\nrow.remove();\n}\n});\ntaskItem.remove();\n}\n</script>\n</body>\n</html>\n"
         },
         {
-          "name": "output_screenshot.jpeg",
-          "path": "tasks/task4/output_screenshot.jpeg",
-          "size": "25.8 KB",
-          "type": "image",
-          "extension": "jpeg",
-          "content": null
-        },
-        {
           "name": "Task 4 material.docx",
+          "folder": null,
           "path": "tasks/task4/Task 4 material.docx",
           "size": "74.6 KB",
           "type": "doc",
           "extension": "docx",
+          "content": null
+        },
+        {
+          "name": "output_screenshot.jpeg",
+          "folder": "outputs",
+          "path": "tasks/task4/outputs/output_screenshot.jpeg",
+          "size": "25.8 KB",
+          "type": "image",
+          "extension": "jpeg",
           "content": null
         }
       ]
@@ -362,6 +390,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "bill.php",
+          "folder": null,
           "path": "tasks/task5/bill.php",
           "size": "2.4 KB",
           "type": "php",
@@ -370,6 +399,7 @@ window.LAB_DATA = {
         },
         {
           "name": "index.html",
+          "folder": null,
           "path": "tasks/task5/index.html",
           "size": "2.4 KB",
           "type": "html",
@@ -377,15 +407,8 @@ window.LAB_DATA = {
           "content": "<?php\r\n$billOutput = \"\";\r\nif (isset($_POST['submit'])) {\r\n    $code = $_POST['code'];\r\n    $name = $_POST['name'];\r\n    $units = $_POST['units'];\r\n    $rate = $_POST['rate'];\r\n\r\n    $codes = explode(\",\", $code);\r\n    $names = explode(\",\", $name);\r\n    $unitssold = explode(\",\", $units);\r\n    $rates = explode(\",\", $rate);\r\n\r\n    $billOutput .= \"<h2>Bill Details</h2>\";\r\n    $billOutput .= \"<table>\";\r\n    $billOutput .= \"<tr>\";\r\n    $billOutput .= \"<th>Item Code</th>\";\r\n    $billOutput .= \"<th>Item Name</th>\";\r\n    $billOutput .= \"<th>Units Sold</th>\";\r\n    $billOutput .= \"<th>Rate</th>\";\r\n    $billOutput .= \"<th>Amount</th>\";\r\n    $billOutput .= \"</tr>\";\r\n\r\n    $grandTotal = 0;\r\n    for ($i = 0; $i < 5; $i++) {\r\n        $c = isset($codes[$i]) ? trim($codes[$i]) : \"\";\r\n        $n = isset($names[$i]) ? trim($names[$i]) : \"\";\r\n        $u = isset($unitssold[$i]) ? floatval($unitssold[$i]) : 0;\r\n        $r = isset($rates[$i]) ? floatval($rates[$i]) : 0;\r\n        $amount = $u * $r;\r\n        $grandTotal += $amount;\r\n\r\n        $billOutput .= \"<tr>\";\r\n        $billOutput .= \"<td>\" . htmlspecialchars($c) . \"</td>\";\r\n        $billOutput .= \"<td>\" . htmlspecialchars($n) . \"</td>\";\r\n        $billOutput .= \"<td>\" . $u . \"</td>\";\r\n        $billOutput .= \"<td>\" . $r . \"</td>\";\r\n        $billOutput .= \"<td>\" . $amount . \"</td>\";\r\n        $billOutput .= \"</tr>\";\r\n    }\r\n\r\n    $billOutput .= \"<tr>\";\r\n    $billOutput .= \"<th colspan='4'>Grand Total</th>\";\r\n    $billOutput .= \"<th>\" . $grandTotal . \"</th>\";\r\n    $billOutput .= \"</tr>\";\r\n    $billOutput .= \"</table>\";\r\n}\r\n?>\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>Item Billing System</title>\r\n    <link rel=\"stylesheet\" href=\"style.css\">\r\n</head>\r\n<body>\r\n    <h2>Item Billing System</h2>\r\n    <form method=\"post\" action=\"\">\r\n        <label>Item Codes:</label><br>\r\n        <input type=\"text\" name=\"code\" placeholder=\"101,102,103,104,105\" required>\r\n        <br>\r\n        <label>Item Names:</label><br>\r\n        <input type=\"text\" name=\"name\" placeholder=\"pen,book,pencil,file,notebook\" required>\r\n        <br>\r\n        <label>Units Sold:</label><br>\r\n        <input type=\"text\" name=\"units\" placeholder=\"10,5,20,8,12\" required>\r\n        <br>\r\n        <label>Rates:</label><br>\r\n        <input type=\"text\" name=\"rate\" placeholder=\"10,50,5,30,40\" required>\r\n        <br>\r\n        <input type=\"submit\" name=\"submit\" value=\"Generate Bill\">\r\n    </form>\r\n\r\n    <?php echo $billOutput; ?>\r\n</body>\r\n</html>\r\n"
         },
         {
-          "name": "output_screenshot.jpeg",
-          "path": "tasks/task5/output_screenshot.jpeg",
-          "size": "50.3 KB",
-          "type": "image",
-          "extension": "jpeg",
-          "content": null
-        },
-        {
           "name": "style.css",
+          "folder": null,
           "path": "tasks/task5/style.css",
           "size": "460 B",
           "type": "css",
@@ -394,10 +417,20 @@ window.LAB_DATA = {
         },
         {
           "name": "Task 5 material.docx",
+          "folder": null,
           "path": "tasks/task5/Task 5 material.docx",
           "size": "99.1 KB",
           "type": "doc",
           "extension": "docx",
+          "content": null
+        },
+        {
+          "name": "output_screenshot.jpeg",
+          "folder": "outputs",
+          "path": "tasks/task5/outputs/output_screenshot.jpeg",
+          "size": "50.3 KB",
+          "type": "image",
+          "extension": "jpeg",
           "content": null
         }
       ]
@@ -421,6 +454,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "index.html",
+          "folder": null,
           "path": "tasks/task6a/index.html",
           "size": "2.9 KB",
           "type": "html",
@@ -428,8 +462,18 @@ window.LAB_DATA = {
           "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Login and User Details</title>\n<style>\nbody {\nfont-family: Arial, sans-serif;\nbackground-color: #f4f4f4;\ndisplay: flex;\nflex-direction: column;\nalign-items: center;\njustify-content: center;\nheight: 100vh;\n}\n.container {\nbackground: white;\npadding: 20px;\nborder-radius: 8px;\nbox-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\nwidth: 300px;\ntext-align: center;\nmargin-bottom: 20px;\n}\ninput {\nwidth: 80%;\npadding: 10px;\nmargin-bottom: 10px;\nborder: 1px solid #ccc;\nborder-radius: 4px;\n}\nbutton {\npadding: 10px 15px;\nbackground: #28a745;\ncolor: white;\nborder: none;\ncursor: pointer;\nborder-radius: 4px;\n}\n#userForm, #userTable {\ndisplay: none;\n}\ntable {\nwidth: 300px;\nborder-collapse: collapse;\nbackground: white;\nborder-radius: 8px;\nbox-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\nth, td {\nborder: 1px solid #ccc;\npadding: 8px;\ntext-align: left;\n}\n</style>\n</head>\n<body>\n<div class=\"container\" id=\"loginForm\">\n<h2>Login</h2>\n<input type=\"text\" id=\"username\" placeholder=\"Username\">\n<input type=\"password\" id=\"password\" placeholder=\"Password\">\n<button onclick=\"login()\">Login</button>\n</div>\n<div class=\"container\" id=\"userForm\">\n<h2>User Details</h2>\n<input type=\"text\" id=\"name\" placeholder=\"Name\">\n<input type=\"text\" id=\"city\" placeholder=\"City\">\n<input type=\"text\" id=\"phone\" placeholder=\"Phone No\">\n<button onclick=\"submitDetails()\">Submit</button>\n</div>\n<table id=\"userTable\">\n<thead>\n<tr>\n<th>Name</th>\n<th>City</th>\n<th>Phone No</th>\n</tr>\n</thead>\n<tbody id=\"userDetails\"></tbody>\n</table>\n<script>\nlet sessionTimeout;\nfunction login() {\nlet username = document.getElementById(\"username\").value;\nlet password = document.getElementById(\"password\").value;\nif (username === \"admin\" && password === \"admin\") {\ndocument.getElementById(\"loginForm\").style.display = \"none\";\ndocument.getElementById(\"userForm\").style.display = \"block\";\nstartSessionTimer();\n} else {\nalert(\"Invalid credentials!\");\n}\n}\nfunction startSessionTimer() {\nclearTimeout(sessionTimeout);\nsessionTimeout = setTimeout(() => {\nalert(\"Session expired! Please log in again.\");\ndocument.getElementById(\"userForm\").style.display = \"none\";\ndocument.getElementById(\"loginForm\").style.display = \"block\";\n}, 30000); // 30 seconds session timeout\n}\nfunction submitDetails() {\nlet name = document.getElementById(\"name\").value;\nlet city = document.getElementById(\"city\").value;\nlet phone = document.getElementById(\"phone\").value;\nif (name === \"\" || city === \"\" || phone === \"\") {\nalert(\"Please fill all fields.\");\nreturn;\n}\nlet tableRow = document.createElement(\"tr\");\ntableRow.innerHTML = `<td>${name}</td><td>${city}</td><td>${phone}</td>`;\ndocument.getElementById(\"userDetails\").appendChild(tableRow);\ndocument.getElementById(\"userForm\").style.display = \"none\";\ndocument.getElementById(\"userTable\").style.display = \"block\";\nclearTimeout(sessionTimeout);\n}\n</script>\n</body>\n</html>\n"
         },
         {
+          "name": "Task 6A material.docx",
+          "folder": null,
+          "path": "tasks/task6a/Task 6A material.docx",
+          "size": "83.7 KB",
+          "type": "doc",
+          "extension": "docx",
+          "content": null
+        },
+        {
           "name": "output_screenshot1.png",
-          "path": "tasks/task6a/output_screenshot1.png",
+          "folder": "outputs",
+          "path": "tasks/task6a/outputs/output_screenshot1.png",
           "size": "13.7 KB",
           "type": "image",
           "extension": "png",
@@ -437,7 +481,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot2.png",
-          "path": "tasks/task6a/output_screenshot2.png",
+          "folder": "outputs",
+          "path": "tasks/task6a/outputs/output_screenshot2.png",
           "size": "13.4 KB",
           "type": "image",
           "extension": "png",
@@ -445,18 +490,11 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot3.png",
-          "path": "tasks/task6a/output_screenshot3.png",
+          "folder": "outputs",
+          "path": "tasks/task6a/outputs/output_screenshot3.png",
           "size": "99.4 KB",
           "type": "image",
           "extension": "png",
-          "content": null
-        },
-        {
-          "name": "Task 6A material.docx",
-          "path": "tasks/task6a/Task 6A material.docx",
-          "size": "83.7 KB",
-          "type": "doc",
-          "extension": "docx",
           "content": null
         }
       ]
@@ -479,6 +517,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "6b_cookies.php",
+          "folder": null,
           "path": "tasks/task6b/6b_cookies.php",
           "size": "1.0 KB",
           "type": "php",
@@ -486,8 +525,18 @@ window.LAB_DATA = {
           "content": "<?php\n// Set a cookie\nif (isset($_POST['setCookie'])) {\n    setcookie(\"user\", $_POST['username'], time() + (86400 * 30), \"/\"); // Cookie expires in 30 days\n    echo \"Cookie set successfully!<br>\";\n}\n// Retrieve a cookie\nif (isset($_POST['getCookie'])) {\n    if (isset($_COOKIE['user'])) {\n        echo \"Stored Cookie Value: \" . $_COOKIE['user'] . \"<br>\";\n    } else {\n        echo \"Cookie not available or deleted!<br>\";\n    }\n}\n// Delete a cookie\nif (isset($_POST['deleteCookie'])) {\n    setcookie(\"user\", \"\", time() - 3600, \"/\"); // Expire the cookie\n    echo \"Cookie deleted successfully!<br>\";\n}\n?>\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Cookie Example</title>\n</head>\n<body>\n<form method=\"post\">\n<label>Enter Username:</label>\n<input type=\"text\" name=\"username\" required>\n<button type=\"submit\" name=\"setCookie\">Set Cookie</button>\n</form>\n<form method=\"post\">\n<button type=\"submit\" name=\"getCookie\">Get Cookie</button>\n</form>\n<form method=\"post\">\n<button type=\"submit\" name=\"deleteCookie\">Delete Cookie</button>\n</form>\n</body>\n</html>\n"
         },
         {
+          "name": "Task 6B material.docx",
+          "folder": null,
+          "path": "tasks/task6b/Task 6B material.docx",
+          "size": "90.9 KB",
+          "type": "doc",
+          "extension": "docx",
+          "content": null
+        },
+        {
           "name": "output_screenshot1.jpeg",
-          "path": "tasks/task6b/output_screenshot1.jpeg",
+          "folder": "outputs",
+          "path": "tasks/task6b/outputs/output_screenshot1.jpeg",
           "size": "42.1 KB",
           "type": "image",
           "extension": "jpeg",
@@ -495,7 +544,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot2.jpeg",
-          "path": "tasks/task6b/output_screenshot2.jpeg",
+          "folder": "outputs",
+          "path": "tasks/task6b/outputs/output_screenshot2.jpeg",
           "size": "43.0 KB",
           "type": "image",
           "extension": "jpeg",
@@ -503,18 +553,11 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot3.png",
-          "path": "tasks/task6b/output_screenshot3.png",
+          "folder": "outputs",
+          "path": "tasks/task6b/outputs/output_screenshot3.png",
           "size": "21.1 KB",
           "type": "image",
           "extension": "png",
-          "content": null
-        },
-        {
-          "name": "Task 6B material.docx",
-          "path": "tasks/task6b/Task 6B material.docx",
-          "size": "90.9 KB",
-          "type": "doc",
-          "extension": "docx",
           "content": null
         }
       ]
@@ -538,6 +581,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "7a_create_db.php",
+          "folder": null,
           "path": "tasks/task7a/7a_create_db.php",
           "size": "904 B",
           "type": "php",
@@ -546,6 +590,7 @@ window.LAB_DATA = {
         },
         {
           "name": "db_schema.sql",
+          "folder": null,
           "path": "tasks/task7a/db_schema.sql",
           "size": "258 B",
           "type": "sql",
@@ -553,19 +598,21 @@ window.LAB_DATA = {
           "content": "CREATE DATABASE IF NOT EXISTS userdatabasenew;\r\nUSE userdatabasenew;\r\n\r\nCREATE TABLE IF NOT EXISTS users (\r\n    id INT AUTO_INCREMENT PRIMARY KEY,\r\n    username VARCHAR(50) NOT NULL,\r\n    password VARCHAR(255) NOT NULL,\r\n    email VARCHAR(100) NOT NULL\r\n);\r\n"
         },
         {
-          "name": "output_screenshot.png",
-          "path": "tasks/task7a/output_screenshot.png",
-          "size": "46.5 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
           "name": "TASK 7 SL program for record.docx",
+          "folder": null,
           "path": "tasks/task7a/TASK 7 SL program for record.docx",
           "size": "820.8 KB",
           "type": "doc",
           "extension": "docx",
+          "content": null
+        },
+        {
+          "name": "output_screenshot.png",
+          "folder": "outputs",
+          "path": "tasks/task7a/outputs/output_screenshot.png",
+          "size": "46.5 KB",
+          "type": "image",
+          "extension": "png",
           "content": null
         }
       ]
@@ -589,6 +636,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "7b_register.php",
+          "folder": null,
           "path": "tasks/task7b/7b_register.php",
           "size": "949 B",
           "type": "php",
@@ -597,6 +645,7 @@ window.LAB_DATA = {
         },
         {
           "name": "db_schema.sql",
+          "folder": null,
           "path": "tasks/task7b/db_schema.sql",
           "size": "258 B",
           "type": "sql",
@@ -604,8 +653,18 @@ window.LAB_DATA = {
           "content": "CREATE DATABASE IF NOT EXISTS userdatabasenew;\r\nUSE userdatabasenew;\r\n\r\nCREATE TABLE IF NOT EXISTS users (\r\n    id INT AUTO_INCREMENT PRIMARY KEY,\r\n    username VARCHAR(50) NOT NULL,\r\n    password VARCHAR(255) NOT NULL,\r\n    email VARCHAR(100) NOT NULL\r\n);\r\n"
         },
         {
+          "name": "TASK 7 SL program for record.docx",
+          "folder": null,
+          "path": "tasks/task7b/TASK 7 SL program for record.docx",
+          "size": "820.8 KB",
+          "type": "doc",
+          "extension": "docx",
+          "content": null
+        },
+        {
           "name": "output_screenshot1.png",
-          "path": "tasks/task7b/output_screenshot1.png",
+          "folder": "outputs",
+          "path": "tasks/task7b/outputs/output_screenshot1.png",
           "size": "49.5 KB",
           "type": "image",
           "extension": "png",
@@ -613,18 +672,11 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot2.png",
-          "path": "tasks/task7b/output_screenshot2.png",
+          "folder": "outputs",
+          "path": "tasks/task7b/outputs/output_screenshot2.png",
           "size": "460.1 KB",
           "type": "image",
           "extension": "png",
-          "content": null
-        },
-        {
-          "name": "TASK 7 SL program for record.docx",
-          "path": "tasks/task7b/TASK 7 SL program for record.docx",
-          "size": "820.8 KB",
-          "type": "doc",
-          "extension": "docx",
           "content": null
         }
       ]
@@ -649,6 +701,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "authenticate.php",
+          "folder": null,
           "path": "tasks/task7c/authenticate.php",
           "size": "882 B",
           "type": "php",
@@ -657,6 +710,7 @@ window.LAB_DATA = {
         },
         {
           "name": "db_schema.sql",
+          "folder": null,
           "path": "tasks/task7c/db_schema.sql",
           "size": "258 B",
           "type": "sql",
@@ -665,6 +719,7 @@ window.LAB_DATA = {
         },
         {
           "name": "home.php",
+          "folder": null,
           "path": "tasks/task7c/home.php",
           "size": "251 B",
           "type": "php",
@@ -673,6 +728,7 @@ window.LAB_DATA = {
         },
         {
           "name": "login.php",
+          "folder": null,
           "path": "tasks/task7c/login.php",
           "size": "284 B",
           "type": "php",
@@ -681,6 +737,7 @@ window.LAB_DATA = {
         },
         {
           "name": "logout.php",
+          "folder": null,
           "path": "tasks/task7c/logout.php",
           "size": "157 B",
           "type": "php",
@@ -688,8 +745,18 @@ window.LAB_DATA = {
           "content": "<?php\r\nsession_start();\r\nsession_unset();\r\nsession_destroy();\r\necho \"You have logged out successfully!\";\r\n?>\r\n<br><br>\r\n<a href=\"login.php\">Login Again</a>\r\n"
         },
         {
+          "name": "TASK 7 SL program for record.docx",
+          "folder": null,
+          "path": "tasks/task7c/TASK 7 SL program for record.docx",
+          "size": "820.8 KB",
+          "type": "doc",
+          "extension": "docx",
+          "content": null
+        },
+        {
           "name": "output_screenshot1.png",
-          "path": "tasks/task7c/output_screenshot1.png",
+          "folder": "outputs",
+          "path": "tasks/task7c/outputs/output_screenshot1.png",
           "size": "31.7 KB",
           "type": "image",
           "extension": "png",
@@ -697,7 +764,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot2.png",
-          "path": "tasks/task7c/output_screenshot2.png",
+          "folder": "outputs",
+          "path": "tasks/task7c/outputs/output_screenshot2.png",
           "size": "32.1 KB",
           "type": "image",
           "extension": "png",
@@ -705,7 +773,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot3.png",
-          "path": "tasks/task7c/output_screenshot3.png",
+          "folder": "outputs",
+          "path": "tasks/task7c/outputs/output_screenshot3.png",
           "size": "31.6 KB",
           "type": "image",
           "extension": "png",
@@ -713,7 +782,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot4.png",
-          "path": "tasks/task7c/output_screenshot4.png",
+          "folder": "outputs",
+          "path": "tasks/task7c/outputs/output_screenshot4.png",
           "size": "28.9 KB",
           "type": "image",
           "extension": "png",
@@ -721,7 +791,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot5.png",
-          "path": "tasks/task7c/output_screenshot5.png",
+          "folder": "outputs",
+          "path": "tasks/task7c/outputs/output_screenshot5.png",
           "size": "30.6 KB",
           "type": "image",
           "extension": "png",
@@ -729,7 +800,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot6.png",
-          "path": "tasks/task7c/output_screenshot6.png",
+          "folder": "outputs",
+          "path": "tasks/task7c/outputs/output_screenshot6.png",
           "size": "32.4 KB",
           "type": "image",
           "extension": "png",
@@ -737,7 +809,8 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot7.png",
-          "path": "tasks/task7c/output_screenshot7.png",
+          "folder": "outputs",
+          "path": "tasks/task7c/outputs/output_screenshot7.png",
           "size": "26.9 KB",
           "type": "image",
           "extension": "png",
@@ -745,18 +818,11 @@ window.LAB_DATA = {
         },
         {
           "name": "output_screenshot8.png",
-          "path": "tasks/task7c/output_screenshot8.png",
+          "folder": "outputs",
+          "path": "tasks/task7c/outputs/output_screenshot8.png",
           "size": "29.1 KB",
           "type": "image",
           "extension": "png",
-          "content": null
-        },
-        {
-          "name": "TASK 7 SL program for record.docx",
-          "path": "tasks/task7c/TASK 7 SL program for record.docx",
-          "size": "820.8 KB",
-          "type": "doc",
-          "extension": "docx",
           "content": null
         }
       ]
@@ -779,47 +845,8 @@ window.LAB_DATA = {
       "filesCount": 7,
       "files": [
         {
-          "name": "output_screenshot1.png",
-          "path": "tasks/task8a/output_screenshot1.png",
-          "size": "457.8 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot2.png",
-          "path": "tasks/task8a/output_screenshot2.png",
-          "size": "35.0 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot3.png",
-          "path": "tasks/task8a/output_screenshot3.png",
-          "size": "37.0 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot4.png",
-          "path": "tasks/task8a/output_screenshot4.png",
-          "size": "38.3 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot5.png",
-          "path": "tasks/task8a/output_screenshot5.png",
-          "size": "474.9 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
           "name": "TASK 8 SL program for record.docx",
+          "folder": null,
           "path": "tasks/task8a/TASK 8 SL program for record.docx",
           "size": "1.5 MB",
           "type": "doc",
@@ -828,11 +855,57 @@ window.LAB_DATA = {
         },
         {
           "name": "Task 8a.php",
+          "folder": null,
           "path": "tasks/task8a/Task 8a.php",
           "size": "994 B",
           "type": "php",
           "extension": "php",
           "content": "<?php\n// Connect to database\n$conn = new mysqli(\"localhost\", \"root\", \"\", \"userdatabasenew\");\n// Check connection\nif ($conn->connect_error) {\n    die(\"Connection failed: \" . $conn->connect_error);\n}\n// Update user information\nif (isset($_POST['update'])) {\n    $id = $_POST['id'];\n    $username = $_POST['username'];\n    $email = $_POST['email'];\n    $sql = \"UPDATE users SET username=?, email=? WHERE id=?\";\n    $stmt = $conn->prepare($sql);\n    $stmt->bind_param(\"ssi\", $username, $email, $id);\n    if ($stmt->execute()) {\n        echo \"User information updated successfully!\";\n    } else {\n        echo \"Error updating user.\";\n    }\n    $stmt->close();\n}\n$conn->close();\n?>\n<form method=\"post\">\n    Enter User ID:\n    <input type=\"number\" name=\"id\" required><br><br>\n    Enter New Username:\n    <input type=\"text\" name=\"username\" required><br><br>\n    Enter New Email:\n    <input type=\"email\" name=\"email\" required><br><br>\n    <input type=\"submit\" name=\"update\" value=\"Update User\">\n</form>\n"
+        },
+        {
+          "name": "output_screenshot1.png",
+          "folder": "outputs",
+          "path": "tasks/task8a/outputs/output_screenshot1.png",
+          "size": "457.8 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot2.png",
+          "folder": "outputs",
+          "path": "tasks/task8a/outputs/output_screenshot2.png",
+          "size": "35.0 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot3.png",
+          "folder": "outputs",
+          "path": "tasks/task8a/outputs/output_screenshot3.png",
+          "size": "37.0 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot4.png",
+          "folder": "outputs",
+          "path": "tasks/task8a/outputs/output_screenshot4.png",
+          "size": "38.3 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot5.png",
+          "folder": "outputs",
+          "path": "tasks/task8a/outputs/output_screenshot5.png",
+          "size": "474.9 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
         }
       ]
     },
@@ -854,39 +927,8 @@ window.LAB_DATA = {
       "filesCount": 6,
       "files": [
         {
-          "name": "output_screenshot1.png",
-          "path": "tasks/task8b/output_screenshot1.png",
-          "size": "25.7 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot2.png",
-          "path": "tasks/task8b/output_screenshot2.png",
-          "size": "26.9 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot3.png",
-          "path": "tasks/task8b/output_screenshot3.png",
-          "size": "29.7 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot4.png",
-          "path": "tasks/task8b/output_screenshot4.png",
-          "size": "425.9 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
           "name": "TASK 8 SL program for record.docx",
+          "folder": null,
           "path": "tasks/task8b/TASK 8 SL program for record.docx",
           "size": "1.5 MB",
           "type": "doc",
@@ -895,11 +937,48 @@ window.LAB_DATA = {
         },
         {
           "name": "Task 8b.php",
+          "folder": null,
           "path": "tasks/task8b/Task 8b.php",
           "size": "829 B",
           "type": "php",
           "extension": "php",
           "content": "<?php\n// Connect to database\n$conn = new mysqli(\"localhost\", \"root\", \"\", \"userdatabasenew\");\n// Check connection\nif ($conn->connect_error) {\n    die(\"Connection failed: \" . $conn->connect_error);\n}\n// Delete user information\nif (isset($_POST['delete'])) {\n    $id = $_POST['id'];\n    $sql = \"DELETE FROM users WHERE id=?\";\n    $stmt = $conn->prepare($sql);\n    $stmt->bind_param(\"i\", $id);\n    if ($stmt->execute()) {\n        if ($stmt->affected_rows > 0) {\n            echo \"User deleted successfully!\";\n        } else {\n            echo \"User ID not found.\";\n        }\n    } else {\n        echo \"Error deleting user.\";\n    }\n    $stmt->close();\n}\n$conn->close();\n?>\n<form method=\"post\">\n    Enter User ID:\n    <input type=\"number\" name=\"id\" required><br><br>\n    <input type=\"submit\" name=\"delete\" value=\"Delete User\">\n</form>\n"
+        },
+        {
+          "name": "output_screenshot1.png",
+          "folder": "outputs",
+          "path": "tasks/task8b/outputs/output_screenshot1.png",
+          "size": "25.7 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot2.png",
+          "folder": "outputs",
+          "path": "tasks/task8b/outputs/output_screenshot2.png",
+          "size": "26.9 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot3.png",
+          "folder": "outputs",
+          "path": "tasks/task8b/outputs/output_screenshot3.png",
+          "size": "29.7 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot4.png",
+          "folder": "outputs",
+          "path": "tasks/task8b/outputs/output_screenshot4.png",
+          "size": "425.9 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
         }
       ]
     },
@@ -922,6 +1001,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "m.xml",
+          "folder": null,
           "path": "tasks/task9/m.xml",
           "size": "2.0 KB",
           "type": "xml",
@@ -930,6 +1010,7 @@ window.LAB_DATA = {
         },
         {
           "name": "motorbike_catalog.dtd",
+          "folder": null,
           "path": "tasks/task9/motorbike_catalog.dtd",
           "size": "611 B",
           "type": "dtd",
@@ -938,6 +1019,7 @@ window.LAB_DATA = {
         },
         {
           "name": "motorbike_catalog.xsl",
+          "folder": null,
           "path": "tasks/task9/motorbike_catalog.xsl",
           "size": "1.6 KB",
           "type": "xsl",
@@ -945,15 +1027,8 @@ window.LAB_DATA = {
           "content": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<xsl:stylesheet version=\"1.0\" xmlns:xsl=\"http://www.w3.org/1999/XSL/Transform\">\r\n<xsl:output method=\"html\" encoding=\"UTF-8\"/>\r\n\r\n<xsl:template match=\"/\">\r\n<html>\r\n<head>\r\n    <title>Motorbike Catalog</title>\r\n    <link rel=\"stylesheet\" type=\"text/css\" href=\"style.css\"/>\r\n</head>\r\n<body>\r\n    <h1>Motorbike Catalog</h1>\r\n    <table>\r\n        <tr>\r\n            <th>MAKE</th>\r\n            <th>MODEL</th>\r\n            <th>YEAR</th>\r\n            <th>COLOR</th>\r\n            <th>ENGINE NUMBER</th>\r\n            <th>CYLINDERS</th>\r\n            <th>FUEL TYPE</th>\r\n            <th>CHASSIS NUMBER</th>\r\n            <th>DISC BRAKE</th>\r\n            <th>AUTO START</th>\r\n            <th>RADIO</th>\r\n        </tr>\r\n        <xsl:for-each select=\"catalog/motorbike\">\r\n        <tr>\r\n            <td><xsl:value-of select=\"make\"/></td>\r\n            <td><xsl:value-of select=\"model\"/></td>\r\n            <td><xsl:value-of select=\"year\"/></td>\r\n            <td><xsl:value-of select=\"color\"/></td>\r\n            <td><xsl:value-of select=\"engine/engine_number\"/></td>\r\n            <td><xsl:value-of select=\"engine/number_of_cylinders\"/></td>\r\n            <td><xsl:value-of select=\"engine/type_of_fuel\"/></td>\r\n            <td><xsl:value-of select=\"chassis_number\"/></td>\r\n            <td><xsl:value-of select=\"accessories/@disc_brake\"/></td>\r\n            <td><xsl:value-of select=\"accessories/@auto_start\"/></td>\r\n            <td><xsl:value-of select=\"accessories/@radio\"/></td>\r\n        </tr>\r\n        </xsl:for-each>\r\n    </table>\r\n</body>\r\n</html>\r\n</xsl:template>\r\n</xsl:stylesheet>\r\n"
         },
         {
-          "name": "output_screenshot.png",
-          "path": "tasks/task9/output_screenshot.png",
-          "size": "140.2 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
           "name": "style.css",
+          "folder": null,
           "path": "tasks/task9/style.css",
           "size": "395 B",
           "type": "css",
@@ -962,10 +1037,20 @@ window.LAB_DATA = {
         },
         {
           "name": "TASK 9 SL for record.docx",
+          "folder": null,
           "path": "tasks/task9/TASK 9 SL for record.docx",
           "size": "158.2 KB",
           "type": "doc",
           "extension": "docx",
+          "content": null
+        },
+        {
+          "name": "output_screenshot.png",
+          "folder": "outputs",
+          "path": "tasks/task9/outputs/output_screenshot.png",
+          "size": "140.2 KB",
+          "type": "image",
+          "extension": "png",
           "content": null
         }
       ]
@@ -989,6 +1074,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "date-time.php",
+          "folder": null,
           "path": "tasks/task10/date-time.php",
           "size": "82 B",
           "type": "php",
@@ -996,15 +1082,8 @@ window.LAB_DATA = {
           "content": "<?php\r\n\r\necho \"Current Server Date and Time: \";\r\necho date(\"d-m-Y h:i:s A\");\r\n?>\r\n"
         },
         {
-          "name": "output_screenshot.png",
-          "path": "tasks/task10/output_screenshot.png",
-          "size": "73.0 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
           "name": "TASK 10 SL for record.docx",
+          "folder": null,
           "path": "tasks/task10/TASK 10 SL for record.docx",
           "size": "86.3 KB",
           "type": "doc",
@@ -1013,11 +1092,21 @@ window.LAB_DATA = {
         },
         {
           "name": "Task 10.html",
+          "folder": null,
           "path": "tasks/task10/Task 10.html",
           "size": "533 B",
           "type": "html",
           "extension": "html",
           "content": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>jQuery AJAX Example</title>\r\n\r\n    <script src=\"https://code.jquery.com/jquery-3.5.1.min.js\"></script>\r\n\r\n    <script>$(document).ready(function() {\r\n\r\n        $(\"#btn\").click(function() {\r\n\r\n            $.get(\"date-time.php\", function(data) {\r\n\r\n                $(\"#result\").html(data);\r\n            });\r\n        });\r\n    });\r\n</script>\r\n</head>\r\n<body>\r\n    <h2>jQuery AJAX Example</h2>\r\n    <button id=\"btn\">Get Server Date and Time</button>\r\n    <p id=\"result\"></p>\r\n</body>\r\n</html>\r\n"
+        },
+        {
+          "name": "output_screenshot.png",
+          "folder": "outputs",
+          "path": "tasks/task10/outputs/output_screenshot.png",
+          "size": "73.0 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
         }
       ]
     },
@@ -1040,15 +1129,8 @@ window.LAB_DATA = {
       "filesCount": 4,
       "files": [
         {
-          "name": "output_screenshot.png",
-          "path": "tasks/task11/output_screenshot.png",
-          "size": "60.7 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
           "name": "search.php",
+          "folder": null,
           "path": "tasks/task11/search.php",
           "size": "554 B",
           "type": "php",
@@ -1057,6 +1139,7 @@ window.LAB_DATA = {
         },
         {
           "name": "TASK 11 SL program for record.docx",
+          "folder": null,
           "path": "tasks/task11/TASK 11 SL program for record.docx",
           "size": "184.6 KB",
           "type": "doc",
@@ -1065,11 +1148,21 @@ window.LAB_DATA = {
         },
         {
           "name": "Task 11.html",
+          "folder": null,
           "path": "tasks/task11/Task 11.html",
           "size": "1.1 KB",
           "type": "html",
           "extension": "html",
           "content": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>Live Name Suggestion</title>\r\n\r\n    <script src=\"https://code.jquery.com/jquery-3.6.0.min.js\"></script>\r\n</head>\r\n<body>\r\n    <h2>Search for a Name</h2>\r\n\r\n    <input type=\"text\" id=\"searchBox\" placeholder=\"Start typing...\">\r\n\r\n    <div id=\"suggestions\" style=\"margin-top: 10px; font-weight: bold;\"></div>\r\n\r\n    <script>$(document).ready(function() {\r\n\r\n        $(\"#searchBox\").on(\"keyup\", function() {\r\n            let query = $(this).val();\r\n\r\n            if (query.length > 0) {\r\n                $.ajax({\r\n                    url: \"search.php\",\r\n                    type: \"GET\",\r\n                    data: { query: query },\r\n                    success: function(response) {\r\n                        $(\"#suggestions\").text(response);\r\n                    },\r\n                    error: function() {\r\n                        $(\"#suggestions\").text(\"Error fetching data.\");\r\n                    }\r\n                });\r\n            } else {\r\n                $(\"#suggestions\").text(\"\");\r\n            }\r\n        });\r\n    });\r\n</script>\r\n</body>\r\n</html>\r\n"
+        },
+        {
+          "name": "output_screenshot.png",
+          "folder": "outputs",
+          "path": "tasks/task11/outputs/output_screenshot.png",
+          "size": "60.7 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
         }
       ]
     },
@@ -1092,6 +1185,7 @@ window.LAB_DATA = {
       "files": [
         {
           "name": "db_schema.sql",
+          "folder": null,
           "path": "tasks/task12/db_schema.sql",
           "size": "521 B",
           "type": "sql",
@@ -1100,6 +1194,7 @@ window.LAB_DATA = {
         },
         {
           "name": "getuser.php",
+          "folder": null,
           "path": "tasks/task12/getuser.php",
           "size": "949 B",
           "type": "php",
@@ -1107,39 +1202,8 @@ window.LAB_DATA = {
           "content": "<?php\r\n\r\n$conn = mysqli_connect(\"localhost\", \"root\", \"\", \"ajax_db\");\r\n\r\nif (!$conn) {\r\n    die(\"Connection failed: \" . mysqli_connect_error());\r\n}\r\n\r\n$id = intval($_GET['id']);\r\n\r\n$sql = \"SELECT * FROM users WHERE id = $id\";\r\n$result = mysqli_query($conn, $sql);\r\n\r\nif ($result && mysqli_num_rows($result) > 0) {\r\n    echo \"<table>\";\r\n    echo \"<tr>\r\n            <th>Username</th>\r\n            <th>Phone</th>\r\n            <th>Email ID</th>\r\n            <th>Place</th>\r\n          </tr>\";\r\n\r\n    while ($row = mysqli_fetch_assoc($result)) {\r\n        echo \"<tr>\";\r\n        echo \"<td>\" . htmlspecialchars($row['username']) . \"</td>\";\r\n        echo \"<td>\" . htmlspecialchars($row['phone']) . \"</td>\";\r\n        echo \"<td>\" . htmlspecialchars($row['email']) . \"</td>\";\r\n        echo \"<td>\" . htmlspecialchars($row['place']) . \"</td>\";\r\n        echo \"</tr>\";\r\n    }\r\n    echo \"</table>\";\r\n} else {\r\n    echo \"No user found\";\r\n}\r\n\r\nmysqli_close($conn);\r\n?>\r\n"
         },
         {
-          "name": "output_screenshot1.png",
-          "path": "tasks/task12/output_screenshot1.png",
-          "size": "63.1 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot2.png",
-          "path": "tasks/task12/output_screenshot2.png",
-          "size": "79.3 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot3.png",
-          "path": "tasks/task12/output_screenshot3.png",
-          "size": "85.8 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
-          "name": "output_screenshot4.png",
-          "path": "tasks/task12/output_screenshot4.png",
-          "size": "87.3 KB",
-          "type": "image",
-          "extension": "png",
-          "content": null
-        },
-        {
           "name": "TASK 12 SL program for record.docx",
+          "folder": null,
           "path": "tasks/task12/TASK 12 SL program for record.docx",
           "size": "334.0 KB",
           "type": "doc",
@@ -1148,11 +1212,48 @@ window.LAB_DATA = {
         },
         {
           "name": "task12.html",
+          "folder": null,
           "path": "tasks/task12/task12.html",
           "size": "1.2 KB",
           "type": "html",
           "extension": "html",
           "content": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>AJAX Database Example</title>\r\n    <style>\r\n        table, th, td {\r\n            border: 1px solid black;\r\n            border-collapse: collapse;\r\n            padding: 8px;\r\n        }\r\n    </style>\r\n</head>\r\n<body>\r\n    <h2>AJAX - Retrieve User Information</h2>\r\n\r\n    <select id=\"username\" onchange=\"showUser(this.value)\">\r\n        <option value=\"\">Select a user</option>\r\n        <option value=\"1\">Alice</option>\r\n        <option value=\"2\">Bob</option>\r\n        <option value=\"3\">Charlie</option>\r\n        <option value=\"4\">David</option>\r\n    </select>\r\n\r\n    <br><br>\r\n\r\n    <div id=\"result\">\r\n        User information will be displayed here.\r\n    </div>\r\n\r\n    <script>function showUser(id) {\r\n        if (id == \"\") {\r\n            document.getElementById(\"result\").innerHTML = \"\";\r\n            return;\r\n        }\r\n\r\n        var xhttp = new XMLHttpRequest();\r\n        xhttp.onreadystatechange = function() {\r\n            if (this.readyState == 4 && this.status == 200) {\r\n                document.getElementById(\"result\").innerHTML = this.responseText;\r\n            }\r\n        };\r\n\r\n        xhttp.open(\"GET\", \"getuser.php?id=\" + id, true);\r\n        xhttp.send();\r\n    }\r\n</script>\r\n</body>\r\n</html>\r\n"
+        },
+        {
+          "name": "output_screenshot1.png",
+          "folder": "outputs",
+          "path": "tasks/task12/outputs/output_screenshot1.png",
+          "size": "63.1 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot2.png",
+          "folder": "outputs",
+          "path": "tasks/task12/outputs/output_screenshot2.png",
+          "size": "79.3 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot3.png",
+          "folder": "outputs",
+          "path": "tasks/task12/outputs/output_screenshot3.png",
+          "size": "85.8 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot4.png",
+          "folder": "outputs",
+          "path": "tasks/task12/outputs/output_screenshot4.png",
+          "size": "87.3 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
         }
       ]
     }

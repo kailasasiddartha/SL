@@ -137,11 +137,18 @@ function renderTasks(taskList) {
     if (noResults) noResults.classList.add('hidden');
 
     grid.innerHTML = taskList.map(task => {
-        // Badges for files inside task
-        const fileBadges = task.files.map(f => {
+        const rootFiles = task.files.filter(f => !f.folder);
+        const outputFiles = task.files.filter(f => f.folder === 'outputs');
+
+        // Badges for root code/doc files + summary badge for outputs/ folder
+        const rootBadges = rootFiles.map(f => {
             let badgeClass = 'badge-' + (f.type || 'code');
-            return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono ${badgeClass}" title="${f.name} (${f.size})">${escapeHtml(f.name)}</span>`;
+            return `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono ${badgeClass}" title="${escapeHtml(f.name)} (${escapeHtml(f.size)})">${escapeHtml(f.name)}</span>`;
         }).join(' ');
+        const outputsBadge = outputFiles.length > 0
+            ? `<span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[10px] font-mono badge-image" title="${outputFiles.length} output screenshot(s) in outputs/">outputs/ (${outputFiles.length})</span>`
+            : '';
+        const fileBadges = `${rootBadges} ${outputsBadge}`.trim();
 
         // Tags badges
         const tagBadges = task.tags.map(t => {
@@ -289,30 +296,6 @@ function findTask(taskIdentifier) {
     );
 }
 
-function jumpToTask(taskIdentifier) {
-    const task = findTask(taskIdentifier);
-    if (task) {
-        openTaskModal(task.id);
-    }
-}
-
-function quickCopyTaskCode(taskIdentifier) {
-    const task = findTask(taskIdentifier);
-    if (!task) return;
-
-    const file = task.files.find(f => f.content) || task.files[0];
-    if (file && file.content) {
-        navigator.clipboard.writeText(file.content).then(() => {
-            showToast(`Copied ${file.name} to clipboard!`);
-        }).catch(() => {
-            fallbackCopy(file.content);
-            showToast(`Copied ${file.name}!`);
-        });
-    } else {
-        openTaskModal(task.id);
-    }
-}
-
 function openTaskModal(taskIdentifier) {
     const task = findTask(taskIdentifier);
     if (!task) return;
@@ -337,7 +320,7 @@ function openTaskModal(taskIdentifier) {
 
     const defaultFile = task.files.find(f => f.content) || task.files[0];
     if (defaultFile) {
-        selectModalFile(defaultFile.name);
+        selectModalFile(defaultFile.path);
     }
 
     modal.classList.remove('hidden');
@@ -356,12 +339,15 @@ function renderModalFileList(files) {
     const listEl = document.getElementById('modalFileList');
     if (!listEl) return;
 
-    listEl.innerHTML = files.map(file => {
+    const rootFiles = files.filter(f => !f.folder);
+    const outputFiles = files.filter(f => f.folder === 'outputs');
+
+    const renderTab = (file) => {
         let badgeClass = 'badge-' + (file.type || 'code');
         return `
             <button 
-                onclick="selectModalFile('${escapeHtml(file.name)}')"
-                id="fileTab_${cleanId(file.name)}"
+                onclick="selectModalFile('${escapeHtml(file.path)}')"
+                id="fileTab_${cleanId(file.path)}"
                 class="file-tab w-full text-left px-3 py-2 rounded-lg text-xs flex items-center justify-between gap-2 hover:bg-[#EBEBEB] dark:hover:bg-[#262626] text-[#333333] dark:text-[#CCCCCC] transition-colors group"
             >
                 <div class="flex items-center gap-2 truncate">
@@ -373,12 +359,25 @@ function renderModalFileList(files) {
                 <span class="text-[10px] text-[#777777] dark:text-[#A3A3A3] font-mono">${file.size}</span>
             </button>
         `;
-    }).join('');
+    };
+
+    let html = rootFiles.map(renderTab).join('');
+    if (outputFiles.length > 0) {
+        html += `
+            <div class="pt-2.5 pb-1 px-2 mt-2 border-t border-[#E5E5E5] dark:border-[#262626] flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-[#777777] dark:text-[#A3A3A3]">
+                <span>outputs/</span>
+                <span>${outputFiles.length}</span>
+            </div>
+        `;
+        html += outputFiles.map(renderTab).join('');
+    }
+
+    listEl.innerHTML = html;
 }
 
-function selectModalFile(fileName) {
+function selectModalFile(fileIdentifier) {
     if (!activeTask) return;
-    const file = activeTask.files.find(f => f.name === fileName);
+    const file = activeTask.files.find(f => f.path === fileIdentifier || f.name === fileIdentifier);
     if (!file) return;
 
     activeFile = file;
@@ -386,7 +385,7 @@ function selectModalFile(fileName) {
     document.querySelectorAll('.file-tab').forEach(tab => {
         tab.classList.remove('bg-white', 'dark:bg-[#262626]', 'text-[#111111]', 'dark:text-white', 'border', 'border-[#111111]', 'dark:border-white', 'font-semibold', 'shadow-sm');
     });
-    const selectedTab = document.getElementById(`fileTab_${cleanId(file.name)}`);
+    const selectedTab = document.getElementById(`fileTab_${cleanId(file.path)}`);
     if (selectedTab) {
         selectedTab.classList.add('bg-white', 'dark:bg-[#262626]', 'text-[#111111]', 'dark:text-white', 'border', 'border-[#111111]', 'dark:border-white', 'font-semibold', 'shadow-sm');
     }
@@ -397,7 +396,7 @@ function selectModalFile(fileName) {
     const copyBtn = document.getElementById('modalCopyBtn');
     const dlBtn = document.getElementById('modalDownloadFileBtn');
 
-    nameEl.innerText = file.name;
+    nameEl.innerText = file.folder ? `${file.folder}/${file.name}` : file.name;
     sizeEl.innerText = `(${file.size})`;
     badgeEl.innerText = file.extension;
     badgeEl.className = `font-mono text-[10px] uppercase font-bold px-1.5 py-0.5 rounded badge-${file.type}`;
@@ -412,7 +411,7 @@ function selectModalFile(fileName) {
     docView.classList.add('hidden');
     imgView.classList.add('hidden');
 
-    if (file.type === 'docx') {
+    if (file.type === 'doc' || file.type === 'docx') {
         copyBtn.classList.add('hidden');
         docView.classList.remove('hidden');
         document.getElementById('docxFileName').innerText = file.name;

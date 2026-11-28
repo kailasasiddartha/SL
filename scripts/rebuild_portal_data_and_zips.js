@@ -11,11 +11,11 @@ function formatBytes(bytes) {
     else return (bytes / 1048576).toFixed(1) + ' MB';
 }
 
-console.log("--- 1. Re-compressing all 22 task folders into .zip archives ---");
+console.log("--- 1. Re-compressing all 18 task folders into .zip archives ---");
 const allFolders = [
-    'task1', 'task1a', 'task1b', 'task2', 'task3', 'task3a', 'task3b',
-    'task4', 'task5', 'task6', 'task6a', 'task6b', 'task7', 'task7a',
-    'task7b', 'task7c', 'task8', 'task8a', 'task8b', 'task9', 'task10', 'task11', 'task12'
+    'task1a', 'task1b', 'task2', 'task3a', 'task3b',
+    'task4', 'task5', 'task6a', 'task6b', 'task7a',
+    'task7b', 'task7c', 'task8a', 'task8b', 'task9', 'task10', 'task11', 'task12'
 ];
 
 allFolders.forEach(folder => {
@@ -216,37 +216,58 @@ const populatedTasks = tasks18Meta.map(meta => {
     const taskDirPath = path.join(tasksDir, meta.folder);
     const files = [];
 
+    function collectFile(fPath, relFolder) {
+        const fn = path.basename(fPath);
+        const stat = fs.statSync(fPath);
+        if (!stat.isFile()) return;
+
+        const ext = path.extname(fn).slice(1).toLowerCase();
+        let type = ext;
+        if (['png', 'jpg', 'jpeg', 'gif'].includes(ext)) type = 'image';
+        if (['docx', 'doc'].includes(ext)) type = 'doc';
+        if (['js'].includes(ext)) type = 'javascript';
+
+        let content = null;
+        if (!['png', 'jpg', 'jpeg', 'gif', 'docx', 'doc', 'zip'].includes(ext)) {
+            try {
+                content = fs.readFileSync(fPath, 'utf8');
+            } catch (e) {
+                content = null;
+            }
+        }
+
+        const relPath = relFolder
+            ? `tasks/${meta.folder}/${relFolder}/${fn}`
+            : `tasks/${meta.folder}/${fn}`;
+
+        files.push({
+            name: fn,
+            folder: relFolder || null,
+            path: relPath,
+            size: formatBytes(stat.size),
+            type: type,
+            extension: ext,
+            content: content
+        });
+    }
+
     if (fs.existsSync(taskDirPath)) {
-        const fileNames = fs.readdirSync(taskDirPath);
-        fileNames.forEach(fn => {
+        const entries = fs.readdirSync(taskDirPath).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+        entries.forEach(fn => {
             const fPath = path.join(taskDirPath, fn);
             const stat = fs.statSync(fPath);
-            if (!stat.isFile()) return;
-
-            const ext = path.extname(fn).slice(1).toLowerCase();
-            let type = ext;
-            if (['png', 'jpg', 'jpeg', 'gif'].includes(ext)) type = 'image';
-            if (['docx', 'doc'].includes(ext)) type = 'doc';
-            if (['js'].includes(ext)) type = 'javascript';
-
-            let content = null;
-            if (!['png', 'jpg', 'jpeg', 'gif', 'docx', 'doc', 'zip'].includes(ext)) {
-                try {
-                    content = fs.readFileSync(fPath, 'utf8');
-                } catch (e) {
-                    content = null;
-                }
+            if (stat.isFile()) {
+                collectFile(fPath, null);
             }
-
-            files.push({
-                name: fn,
-                path: `tasks/${meta.folder}/${fn}`,
-                size: formatBytes(stat.size),
-                type: type,
-                extension: ext,
-                content: content
-            });
         });
+
+        const outputsDir = path.join(taskDirPath, 'outputs');
+        if (fs.existsSync(outputsDir) && fs.statSync(outputsDir).isDirectory()) {
+            const outEntries = fs.readdirSync(outputsDir).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+            outEntries.forEach(fn => {
+                collectFile(path.join(outputsDir, fn), 'outputs');
+            });
+        }
     }
 
     return {

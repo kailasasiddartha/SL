@@ -271,27 +271,6 @@ html.dark .token.function, html.dark .token.class-name {
   font-weight: 600 !important;
 }
 
-/* Line numbers for code blocks */
-.code-container {
-  counter-reset: line;
-}
-.code-line {
-  display: block;
-  line-height: 1.6;
-}
-.code-line::before {
-  counter-increment: line;
-  content: counter(line);
-  display: inline-block;
-  width: 2.5rem;
-  padding-right: 1rem;
-  margin-right: 0.75rem;
-  color: var(--text-secondary);
-  text-align: right;
-  user-select: none;
-  border-right: 1px solid var(--border-color);
-}
-
 /* --------------------------------------------------------------------------
    Print Styles
    -------------------------------------------------------------------------- */

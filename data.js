@@ -420,36 +420,36 @@ window.LAB_DATA = {
       "filesCount": 5,
       "files": [
         {
-          "name": "6a_details.php",
-          "path": "tasks/task6a/6a_details.php",
-          "size": "1.7 KB",
-          "type": "php",
-          "extension": "php",
-          "content": "<?php\r\nsession_start();\r\n\r\nif (!isset($_SESSION[\"username\"])) {\r\n    header(\"Location: 6a_login.php\");\r\n    exit();\r\n}\r\n\r\n$timeout = 60;\r\n\r\nif (isset($_SESSION[\"last_activity\"])) {\r\n    $inactive_time = time() - $_SESSION[\"last_activity\"];\r\n\r\n    if ($inactive_time > $timeout) {\r\n        session_unset();\r\n        session_destroy();\r\n\r\n        echo \"<h2>Warning!</h2>\";\r\n        echo \"<p>Your session has expired because you were inactive for too long.</p>\";\r\n        echo \"<a href='6a_login.php'>Click here to Login Again</a>\";\r\n        exit();\r\n    }\r\n}\r\n\r\n$_SESSION[\"last_activity\"] = time();\r\n\r\n$message = \"\";\r\n\r\nif ($_SERVER[\"REQUEST_METHOD\"] == \"POST\") {\r\n    $name = $_POST[\"name\"];\r\n    $city = $_POST[\"city\"];\r\n    $phoneno = $_POST[\"phoneno\"];\r\n\r\n    $message = \"Details submitted successfully!\";\r\n}\r\n?>\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>User Details</title>\r\n    <link rel=\"stylesheet\" href=\"style.css\">\r\n</head>\r\n<body>\r\n    <div class=\"container\">\r\n        <h2>User Details Form</h2>\r\n        <p>Welcome, <b><?php echo htmlspecialchars($_SESSION[\"username\"]); ?></b></p>\r\n        <p class=\"warning\">You have 60 seconds of inactivity before your session expires.</p>\r\n\r\n        <?php\r\n        if ($message != \"\") {\r\n            echo \"<p class='success'>$message</p>\";\r\n        }\r\n        ?>\r\n\r\n        <form method=\"post\" action=\"\">\r\n            <label>Name:</label>\r\n            <input type=\"text\" name=\"name\" required>\r\n\r\n            <label>City:</label>\r\n            <input type=\"text\" name=\"city\" required>\r\n\r\n            <label>Phone Number:</label>\r\n            <input type=\"text\" name=\"phoneno\" required>\r\n\r\n            <input type=\"submit\" value=\"Submit\">\r\n        </form>\r\n        <br>\r\n        <a href=\"logout.php\">Logout</a>\r\n    </div>\r\n</body>\r\n</html>\r\n"
+          "name": "index.html",
+          "path": "tasks/task6a/index.html",
+          "size": "2.9 KB",
+          "type": "html",
+          "extension": "html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Login and User Details</title>\n<style>\nbody {\nfont-family: Arial, sans-serif;\nbackground-color: #f4f4f4;\ndisplay: flex;\nflex-direction: column;\nalign-items: center;\njustify-content: center;\nheight: 100vh;\n}\n.container {\nbackground: white;\npadding: 20px;\nborder-radius: 8px;\nbox-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\nwidth: 300px;\ntext-align: center;\nmargin-bottom: 20px;\n}\ninput {\nwidth: 80%;\npadding: 10px;\nmargin-bottom: 10px;\nborder: 1px solid #ccc;\nborder-radius: 4px;\n}\nbutton {\npadding: 10px 15px;\nbackground: #28a745;\ncolor: white;\nborder: none;\ncursor: pointer;\nborder-radius: 4px;\n}\n#userForm, #userTable {\ndisplay: none;\n}\ntable {\nwidth: 300px;\nborder-collapse: collapse;\nbackground: white;\nborder-radius: 8px;\nbox-shadow: 0 0 10px rgba(0, 0, 0, 0.1);\n}\nth, td {\nborder: 1px solid #ccc;\npadding: 8px;\ntext-align: left;\n}\n</style>\n</head>\n<body>\n<div class=\"container\" id=\"loginForm\">\n<h2>Login</h2>\n<input type=\"text\" id=\"username\" placeholder=\"Username\">\n<input type=\"password\" id=\"password\" placeholder=\"Password\">\n<button onclick=\"login()\">Login</button>\n</div>\n<div class=\"container\" id=\"userForm\">\n<h2>User Details</h2>\n<input type=\"text\" id=\"name\" placeholder=\"Name\">\n<input type=\"text\" id=\"city\" placeholder=\"City\">\n<input type=\"text\" id=\"phone\" placeholder=\"Phone No\">\n<button onclick=\"submitDetails()\">Submit</button>\n</div>\n<table id=\"userTable\">\n<thead>\n<tr>\n<th>Name</th>\n<th>City</th>\n<th>Phone No</th>\n</tr>\n</thead>\n<tbody id=\"userDetails\"></tbody>\n</table>\n<script>\nlet sessionTimeout;\nfunction login() {\nlet username = document.getElementById(\"username\").value;\nlet password = document.getElementById(\"password\").value;\nif (username === \"admin\" && password === \"admin\") {\ndocument.getElementById(\"loginForm\").style.display = \"none\";\ndocument.getElementById(\"userForm\").style.display = \"block\";\nstartSessionTimer();\n} else {\nalert(\"Invalid credentials!\");\n}\n}\nfunction startSessionTimer() {\nclearTimeout(sessionTimeout);\nsessionTimeout = setTimeout(() => {\nalert(\"Session expired! Please log in again.\");\ndocument.getElementById(\"userForm\").style.display = \"none\";\ndocument.getElementById(\"loginForm\").style.display = \"block\";\n}, 30000); // 30 seconds session timeout\n}\nfunction submitDetails() {\nlet name = document.getElementById(\"name\").value;\nlet city = document.getElementById(\"city\").value;\nlet phone = document.getElementById(\"phone\").value;\nif (name === \"\" || city === \"\" || phone === \"\") {\nalert(\"Please fill all fields.\");\nreturn;\n}\nlet tableRow = document.createElement(\"tr\");\ntableRow.innerHTML = `<td>${name}</td><td>${city}</td><td>${phone}</td>`;\ndocument.getElementById(\"userDetails\").appendChild(tableRow);\ndocument.getElementById(\"userForm\").style.display = \"none\";\ndocument.getElementById(\"userTable\").style.display = \"block\";\nclearTimeout(sessionTimeout);\n}\n</script>\n</body>\n</html>\n"
         },
         {
-          "name": "6a_login.php",
-          "path": "tasks/task6a/6a_login.php",
-          "size": "1.1 KB",
-          "type": "php",
-          "extension": "php",
-          "content": "<?php\r\nsession_start();\r\n\r\n$error = \"\";\r\n\r\nif ($_SERVER[\"REQUEST_METHOD\"] == \"POST\") {\r\n    $username = $_POST[\"username\"];\r\n    $password = $_POST[\"password\"];\r\n\r\n    if ($username == \"admin\" && $password == \"12345\") {\r\n        $_SESSION[\"username\"] = $username;\r\n\r\n        $_SESSION[\"last_activity\"] = time();\r\n\r\n        header(\"Location: 6a_details.php\");\r\n        exit();\r\n    } else {\r\n        $error = \"Invalid username or password!\";\r\n    }\r\n}\r\n?>\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>Login Form</title>\r\n    <link rel=\"stylesheet\" href=\"style.css\">\r\n</head>\r\n<body>\r\n    <div class=\"container\">\r\n        <h2>Login Form</h2>\r\n        <?php\r\n        if ($error != \"\") {\r\n            echo \"<p class='error'>$error</p>\";\r\n        }\r\n        ?>\r\n        <form method=\"post\" action=\"\">\r\n            <label>Username:</label>\r\n            <input type=\"text\" name=\"username\" required>\r\n\r\n            <label>Password:</label>\r\n            <input type=\"password\" name=\"password\" required>\r\n\r\n            <input type=\"submit\" value=\"Login\">\r\n        </form>\r\n    </div>\r\n</body>\r\n</html>\r\n"
-        },
-        {
-          "name": "output_screenshot.png",
-          "path": "tasks/task6a/output_screenshot.png",
-          "size": "99.4 KB",
+          "name": "output_screenshot1.png",
+          "path": "tasks/task6a/output_screenshot1.png",
+          "size": "13.7 KB",
           "type": "image",
           "extension": "png",
           "content": null
         },
         {
-          "name": "style.css",
-          "path": "tasks/task6a/style.css",
-          "size": "774 B",
-          "type": "css",
-          "extension": "css",
-          "content": "body {\r\n    font-family: Arial, sans-serif;\r\n    background-color: #f2f2f2;\r\n}\r\n.container {\r\n    width: 400px;\r\n    margin: 80px auto;\r\n    padding: 25px;\r\n    background-color: white;\r\n    border-radius: 10px;\r\n    box-shadow: 0 0 10px gray;\r\n}\r\nh2 {\r\n    text-align: center;\r\n}\r\nlabel {\r\n    display: block;\r\n    margin-top: 15px;\r\n    margin-bottom: 5px;\r\n}\r\ninput[type=\"text\"],\r\ninput[type=\"password\"] {\r\n    width: 95%;\r\n    padding: 10px;\r\n}\r\ninput[type=\"submit\"] {\r\n    width: 100%;\r\n    padding: 10px;\r\n    margin-top: 20px;\r\n    background-color: blue;\r\n    color: white;\r\n    border: none;\r\n    cursor: pointer;\r\n}\r\n.error {\r\n    color: red;\r\n}\r\n.warning {\r\n    color: orange;\r\n    font-weight: bold;\r\n}\r\n.success {\r\n    color: green;\r\n    font-weight: bold;\r\n}\r\n"
+          "name": "output_screenshot2.png",
+          "path": "tasks/task6a/output_screenshot2.png",
+          "size": "13.4 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot3.png",
+          "path": "tasks/task6a/output_screenshot3.png",
+          "size": "99.4 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
         },
         {
           "name": "Task 6A material.docx",
@@ -475,31 +475,39 @@ window.LAB_DATA = {
       ],
       "folderPath": "tasks/task6b",
       "zipPath": "tasks/task6b.zip",
-      "filesCount": 4,
+      "filesCount": 5,
       "files": [
         {
           "name": "6b_cookies.php",
           "path": "tasks/task6b/6b_cookies.php",
-          "size": "1.3 KB",
+          "size": "1.0 KB",
           "type": "php",
           "extension": "php",
-          "content": "<?php\r\n\r\nif (isset($_POST['setCookie'])) {\r\n    setcookie(\"user\", $_POST['username'], time() + (86400 * 30), \"/\"); \r\n    echo \"Cookie set successfully!<br>\";\r\n}\r\n\r\nif (isset($_POST['getCookie'])) {\r\n    if (isset($_COOKIE['user'])) {\r\n        echo \"Stored Cookie Value: \" . htmlspecialchars($_COOKIE['user']) . \"<br>\";\r\n    } else {\r\n        echo \"Cookie not available or deleted!<br>\";\r\n    }\r\n}\r\n\r\nif (isset($_POST['deleteCookie'])) {\r\n    setcookie(\"user\", \"\", time() - 3600, \"/\"); \r\n    echo \"Cookie deleted successfully!<br>\";\r\n}\r\n?>\r\n<!DOCTYPE html>\r\n<html lang=\"en\">\r\n<head>\r\n    <meta charset=\"UTF-8\">\r\n    <title>Cookie Example</title>\r\n    <link rel=\"stylesheet\" href=\"style.css\">\r\n</head>\r\n<body>\r\n    <div class=\"container\">\r\n        <h2>PHP Cookie Management</h2>\r\n        <form method=\"post\">\r\n            <label>Enter Username:</label>\r\n            <input type=\"text\" name=\"username\" required>\r\n            <button type=\"submit\" name=\"setCookie\">Set Cookie</button>\r\n        </form>\r\n        <form method=\"post\" style=\"margin-top: 10px;\">\r\n            <button type=\"submit\" name=\"getCookie\">Get Cookie</button>\r\n        </form>\r\n        <form method=\"post\" style=\"margin-top: 10px;\">\r\n            <button type=\"submit\" name=\"deleteCookie\">Delete Cookie</button>\r\n        </form>\r\n    </div>\r\n</body>\r\n</html>\r\n"
+          "content": "<?php\n// Set a cookie\nif (isset($_POST['setCookie'])) {\n    setcookie(\"user\", $_POST['username'], time() + (86400 * 30), \"/\"); // Cookie expires in 30 days\n    echo \"Cookie set successfully!<br>\";\n}\n// Retrieve a cookie\nif (isset($_POST['getCookie'])) {\n    if (isset($_COOKIE['user'])) {\n        echo \"Stored Cookie Value: \" . $_COOKIE['user'] . \"<br>\";\n    } else {\n        echo \"Cookie not available or deleted!<br>\";\n    }\n}\n// Delete a cookie\nif (isset($_POST['deleteCookie'])) {\n    setcookie(\"user\", \"\", time() - 3600, \"/\"); // Expire the cookie\n    echo \"Cookie deleted successfully!<br>\";\n}\n?>\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Cookie Example</title>\n</head>\n<body>\n<form method=\"post\">\n<label>Enter Username:</label>\n<input type=\"text\" name=\"username\" required>\n<button type=\"submit\" name=\"setCookie\">Set Cookie</button>\n</form>\n<form method=\"post\">\n<button type=\"submit\" name=\"getCookie\">Get Cookie</button>\n</form>\n<form method=\"post\">\n<button type=\"submit\" name=\"deleteCookie\">Delete Cookie</button>\n</form>\n</body>\n</html>\n"
         },
         {
-          "name": "output_screenshot.jpeg",
-          "path": "tasks/task6b/output_screenshot.jpeg",
-          "size": "43.8 KB",
+          "name": "output_screenshot1.jpeg",
+          "path": "tasks/task6b/output_screenshot1.jpeg",
+          "size": "42.1 KB",
           "type": "image",
           "extension": "jpeg",
           "content": null
         },
         {
-          "name": "style.css",
-          "path": "tasks/task6b/style.css",
-          "size": "774 B",
-          "type": "css",
-          "extension": "css",
-          "content": "body {\r\n    font-family: Arial, sans-serif;\r\n    background-color: #f2f2f2;\r\n}\r\n.container {\r\n    width: 400px;\r\n    margin: 80px auto;\r\n    padding: 25px;\r\n    background-color: white;\r\n    border-radius: 10px;\r\n    box-shadow: 0 0 10px gray;\r\n}\r\nh2 {\r\n    text-align: center;\r\n}\r\nlabel {\r\n    display: block;\r\n    margin-top: 15px;\r\n    margin-bottom: 5px;\r\n}\r\ninput[type=\"text\"],\r\ninput[type=\"password\"] {\r\n    width: 95%;\r\n    padding: 10px;\r\n}\r\ninput[type=\"submit\"] {\r\n    width: 100%;\r\n    padding: 10px;\r\n    margin-top: 20px;\r\n    background-color: blue;\r\n    color: white;\r\n    border: none;\r\n    cursor: pointer;\r\n}\r\n.error {\r\n    color: red;\r\n}\r\n.warning {\r\n    color: orange;\r\n    font-weight: bold;\r\n}\r\n.success {\r\n    color: green;\r\n    font-weight: bold;\r\n}\r\n"
+          "name": "output_screenshot2.jpeg",
+          "path": "tasks/task6b/output_screenshot2.jpeg",
+          "size": "43.0 KB",
+          "type": "image",
+          "extension": "jpeg",
+          "content": null
+        },
+        {
+          "name": "output_screenshot3.png",
+          "path": "tasks/task6b/output_screenshot3.png",
+          "size": "21.1 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
         },
         {
           "name": "Task 6B material.docx",
@@ -531,10 +539,10 @@ window.LAB_DATA = {
         {
           "name": "7a_create_db.php",
           "path": "tasks/task7a/7a_create_db.php",
-          "size": "806 B",
+          "size": "904 B",
           "type": "php",
           "extension": "php",
-          "content": "<?php\r\n\r\n$conn = new mysqli(\"localhost\", \"root\", \"\");\r\nif ($conn->connect_error) {\r\n    die(\"Connection failed: \" . $conn->connect_error);\r\n}\r\necho \"MySQL connection successful!<br><br>\";\r\n\r\n$sql = \"CREATE DATABASE IF NOT EXISTS userdatabasenew\";\r\nif ($conn->query($sql) === TRUE) {\r\n    echo \"Database created successfully!<br><br>\";\r\n} else {\r\n    die(\"Database creation failed: \" . $conn->error);\r\n}\r\n\r\n$conn->select_db(\"userdatabasenew\");\r\n\r\n$sql = \"CREATE TABLE IF NOT EXISTS users (\r\n    id INT AUTO_INCREMENT PRIMARY KEY,\r\n    username VARCHAR(50) NOT NULL,\r\n    password VARCHAR(255) NOT NULL,\r\n    email VARCHAR(100) NOT NULL\r\n)\";\r\nif ($conn->query($sql) === TRUE) {\r\n    echo \"Table created successfully!\";\r\n} else {\r\n    echo \"Table creation failed: \" . $conn->error;\r\n}\r\n\r\n$conn->close();\r\n?>\r\n"
+          "content": "<?php\n// Step 1: Connect to MySQL\n$conn = new mysqli(\"localhost\", \"root\", \"\");\nif ($conn->connect_error) {\n    die(\"Connection failed: \" . $conn->connect_error);\n}\necho \"MySQL connection successful!<br><br>\";\n// Step 2: Create database\n$sql = \"CREATE DATABASE IF NOT EXISTS userdatabasenew\";\nif ($conn->query($sql) === TRUE) {\n    echo \"Database created successfully!<br><br>\";\n} else {\n    die(\"Database creation failed: \" . $conn->error);\n}\n// Step 3: Select database\n$conn->select_db(\"userdatabasenew\");\n// Step 4: Create table\n$sql = \"CREATE TABLE IF NOT EXISTS users (\n    id INT AUTO_INCREMENT PRIMARY KEY,\n    username VARCHAR(50) NOT NULL,\n    password VARCHAR(255) NOT NULL,\n    email VARCHAR(100) NOT NULL\n)\";\nif ($conn->query($sql) === TRUE) {\n    echo \"Table created successfully!\";\n} else {\n    echo \"Table creation failed: \" . $conn->error;\n}\n// Step 5: Close connection\n$conn->close();\n?>\n"
         },
         {
           "name": "db_schema.sql",
@@ -577,15 +585,15 @@ window.LAB_DATA = {
       ],
       "folderPath": "tasks/task7b",
       "zipPath": "tasks/task7b.zip",
-      "filesCount": 4,
+      "filesCount": 5,
       "files": [
         {
           "name": "7b_register.php",
           "path": "tasks/task7b/7b_register.php",
-          "size": "1.2 KB",
+          "size": "949 B",
           "type": "php",
           "extension": "php",
-          "content": "<?php\r\n$conn = new mysqli(\"localhost\", \"root\", \"\", \"userdatabasenew\");\r\nif ($conn->connect_error) {\r\n    die(\"Connection failed: \" . $conn->connect_error);\r\n}\r\n\r\n$message = \"\";\r\nif (isset($_POST['register'])) {\r\n    $username = $_POST['username'];\r\n    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);\r\n    $email = $_POST['email'];\r\n\r\n    $sql = \"INSERT INTO users (username, password, email) VALUES (?, ?, ?)\";\r\n    $stmt = $conn->prepare($sql);\r\n    $stmt->bind_param(\"sss\", $username, $password, $email);\r\n\r\n    if ($stmt->execute()) {\r\n        $message = \"Registration successful!\";\r\n    } else {\r\n        $message = \"Registration failed: \" . $stmt->error;\r\n    }\r\n    $stmt->close();\r\n}\r\n?>\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>User Registration</title>\r\n</head>\r\n<body>\r\n    <h2>User Registration</h2>\r\n    <?php if ($message != \"\") echo \"<p><b>$message</b></p>\"; ?>\r\n    <form method=\"POST\">\r\n        Username: <input type=\"text\" name=\"username\" required><br><br>\r\n        Password: <input type=\"password\" name=\"password\" required><br><br>\r\n        Email: <input type=\"email\" name=\"email\" required><br><br>\r\n        <input type=\"submit\" name=\"register\" value=\"Register\">\r\n    </form>\r\n</body>\r\n</html>\r\n"
+          "content": "<?php\n$conn = new mysqli(\"localhost\", \"root\", \"\", \"userdatabasenew\");\nif ($conn->connect_error) {\n    die(\"Connection failed: \" . $conn->connect_error);\n}\nif (isset($_POST['register'])) {\n    $username = $_POST['username'];\n    $password = password_hash($_POST['password'], PASSWORD_DEFAULT);\n    $email = $_POST['email'];\n    $sql = \"INSERT INTO users (username, password, email)  VALUES (?, ?, ?)\";\n    $stmt = $conn->prepare($sql);\n    $stmt->bind_param(\"sss\", $username, $password, $email);\n    if ($stmt->execute()) {\n        echo \"Registration successful!\";\n    } else {\n        echo \"Registration failed!\";\n    }\n}\n?>\n<h2>User Registration</h2>\n<form method=\"POST\">\n    Username:    <input type=\"text\" name=\"username\" required><br><br>\n    Password:    <input type=\"password\" name=\"password\" required><br><br>\n    Email:    <input type=\"email\" name=\"email\" required><br><br>\n    <input type=\"submit\" name=\"register\" value=\"Register\">\n</form>\n"
         },
         {
           "name": "db_schema.sql",
@@ -596,9 +604,17 @@ window.LAB_DATA = {
           "content": "CREATE DATABASE IF NOT EXISTS userdatabasenew;\r\nUSE userdatabasenew;\r\n\r\nCREATE TABLE IF NOT EXISTS users (\r\n    id INT AUTO_INCREMENT PRIMARY KEY,\r\n    username VARCHAR(50) NOT NULL,\r\n    password VARCHAR(255) NOT NULL,\r\n    email VARCHAR(100) NOT NULL\r\n);\r\n"
         },
         {
-          "name": "output_screenshot.png",
-          "path": "tasks/task7b/output_screenshot.png",
+          "name": "output_screenshot1.png",
+          "path": "tasks/task7b/output_screenshot1.png",
           "size": "49.5 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot2.png",
+          "path": "tasks/task7b/output_screenshot2.png",
+          "size": "460.1 KB",
           "type": "image",
           "extension": "png",
           "content": null
@@ -629,7 +645,7 @@ window.LAB_DATA = {
       ],
       "folderPath": "tasks/task7c",
       "zipPath": "tasks/task7c.zip",
-      "filesCount": 7,
+      "filesCount": 14,
       "files": [
         {
           "name": "authenticate.php",
@@ -650,18 +666,18 @@ window.LAB_DATA = {
         {
           "name": "home.php",
           "path": "tasks/task7c/home.php",
-          "size": "381 B",
+          "size": "251 B",
           "type": "php",
           "extension": "php",
-          "content": "<?php\r\nsession_start();\r\nif (!isset($_SESSION['username'])) {\r\n    header(\"Location: login.php\");\r\n    exit();\r\n}\r\n?>\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>Home</title>\r\n</head>\r\n<body>\r\n    <h2>Welcome to Home Page</h2>\r\n    <?php\r\n    echo \"Welcome \" . htmlspecialchars($_SESSION['username']);\r\n    ?>\r\n    <br><br>\r\n    <a href=\"logout.php\">Logout</a>\r\n</body>\r\n</html>\r\n"
+          "content": "<?php\nsession_start();\nif (!isset($_SESSION['username'])) {\n    header(\"Location: login.php\");\n    exit();\n}\n?>\n<h2>Welcome to Home Page</h2>\n<?php\necho \"Welcome \" . htmlspecialchars($_SESSION['username']);\n?>\n<br><br>\n<a href=\"logout.php\">Logout</a>\n"
         },
         {
           "name": "login.php",
           "path": "tasks/task7c/login.php",
-          "size": "395 B",
+          "size": "284 B",
           "type": "php",
           "extension": "php",
-          "content": "<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>User Login</title>\r\n</head>\r\n<body>\r\n    <h2>User Login</h2>\r\n    <form method=\"POST\" action=\"authenticate.php\">\r\n        Username: <input type=\"text\" name=\"username\" required><br><br>\r\n        Password: <input type=\"password\" name=\"password\" required><br><br>\r\n        <input type=\"submit\" name=\"login\" value=\"Login\">\r\n    </form>\r\n</body>\r\n</html>\r\n"
+          "content": "<h2>User Login</h2>\n<form method=\"POST\" action=\"authenticate.php\">\n    Username:\n    <input type=\"text\" name=\"username\" required>\n    <br><br>\n    Password:\n    <input type=\"password\" name=\"password\" required>\n    <br><br>\n    <input type=\"submit\" name=\"login\" value=\"Login\">\n</form>\n"
         },
         {
           "name": "logout.php",
@@ -672,9 +688,65 @@ window.LAB_DATA = {
           "content": "<?php\r\nsession_start();\r\nsession_unset();\r\nsession_destroy();\r\necho \"You have logged out successfully!\";\r\n?>\r\n<br><br>\r\n<a href=\"login.php\">Login Again</a>\r\n"
         },
         {
-          "name": "output_screenshot.png",
-          "path": "tasks/task7c/output_screenshot.png",
-          "size": "460.1 KB",
+          "name": "output_screenshot1.png",
+          "path": "tasks/task7c/output_screenshot1.png",
+          "size": "31.7 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot2.png",
+          "path": "tasks/task7c/output_screenshot2.png",
+          "size": "32.1 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot3.png",
+          "path": "tasks/task7c/output_screenshot3.png",
+          "size": "31.6 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot4.png",
+          "path": "tasks/task7c/output_screenshot4.png",
+          "size": "28.9 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot5.png",
+          "path": "tasks/task7c/output_screenshot5.png",
+          "size": "30.6 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot6.png",
+          "path": "tasks/task7c/output_screenshot6.png",
+          "size": "32.4 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot7.png",
+          "path": "tasks/task7c/output_screenshot7.png",
+          "size": "26.9 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot8.png",
+          "path": "tasks/task7c/output_screenshot8.png",
+          "size": "29.1 KB",
           "type": "image",
           "extension": "png",
           "content": null
@@ -704,12 +776,44 @@ window.LAB_DATA = {
       ],
       "folderPath": "tasks/task8a",
       "zipPath": "tasks/task8a.zip",
-      "filesCount": 3,
+      "filesCount": 7,
       "files": [
         {
-          "name": "output_screenshot.png",
-          "path": "tasks/task8a/output_screenshot.png",
+          "name": "output_screenshot1.png",
+          "path": "tasks/task8a/output_screenshot1.png",
           "size": "457.8 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot2.png",
+          "path": "tasks/task8a/output_screenshot2.png",
+          "size": "35.0 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot3.png",
+          "path": "tasks/task8a/output_screenshot3.png",
+          "size": "37.0 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot4.png",
+          "path": "tasks/task8a/output_screenshot4.png",
+          "size": "38.3 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot5.png",
+          "path": "tasks/task8a/output_screenshot5.png",
+          "size": "474.9 KB",
           "type": "image",
           "extension": "png",
           "content": null
@@ -725,10 +829,10 @@ window.LAB_DATA = {
         {
           "name": "Task 8a.php",
           "path": "tasks/task8a/Task 8a.php",
-          "size": "1.2 KB",
+          "size": "994 B",
           "type": "php",
           "extension": "php",
-          "content": "<?php\r\n\r\n$conn = new mysqli(\"localhost\", \"root\", \"\", \"userdatabasenew\");\r\n\r\nif ($conn->connect_error) {\r\n    die(\"Connection failed: \" . $conn->connect_error);\r\n}\r\n\r\n$message = \"\";\r\n\r\nif (isset($_POST['update'])) {\r\n    $id = $_POST['id'];\r\n    $username = $_POST['username'];\r\n    $email = $_POST['email'];\r\n\r\n    $sql = \"UPDATE users SET username=?, email=? WHERE id=?\";\r\n    $stmt = $conn->prepare($sql);\r\n    $stmt->bind_param(\"ssi\", $username, $email, $id);\r\n\r\n    if ($stmt->execute()) {\r\n        $message = \"User information updated successfully!\";\r\n    } else {\r\n        $message = \"Error updating user: \" . $stmt->error;\r\n    }\r\n    $stmt->close();\r\n}\r\n$conn->close();\r\n?>\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>Update User Information</title>\r\n</head>\r\n<body>\r\n    <h2>Update User Information</h2>\r\n    <?php if ($message != \"\") echo \"<p><b>$message</b></p>\"; ?>\r\n    <form method=\"post\">\r\n        Enter User ID:\r\n        <input type=\"number\" name=\"id\" required><br><br>\r\n\r\n        Enter New Username:\r\n        <input type=\"text\" name=\"username\" required><br><br>\r\n\r\n        Enter New Email:\r\n        <input type=\"email\" name=\"email\" required><br><br>\r\n\r\n        <input type=\"submit\" name=\"update\" value=\"Update User\">\r\n    </form>\r\n</body>\r\n</html>\r\n"
+          "content": "<?php\n// Connect to database\n$conn = new mysqli(\"localhost\", \"root\", \"\", \"userdatabasenew\");\n// Check connection\nif ($conn->connect_error) {\n    die(\"Connection failed: \" . $conn->connect_error);\n}\n// Update user information\nif (isset($_POST['update'])) {\n    $id = $_POST['id'];\n    $username = $_POST['username'];\n    $email = $_POST['email'];\n    $sql = \"UPDATE users SET username=?, email=? WHERE id=?\";\n    $stmt = $conn->prepare($sql);\n    $stmt->bind_param(\"ssi\", $username, $email, $id);\n    if ($stmt->execute()) {\n        echo \"User information updated successfully!\";\n    } else {\n        echo \"Error updating user.\";\n    }\n    $stmt->close();\n}\n$conn->close();\n?>\n<form method=\"post\">\n    Enter User ID:\n    <input type=\"number\" name=\"id\" required><br><br>\n    Enter New Username:\n    <input type=\"text\" name=\"username\" required><br><br>\n    Enter New Email:\n    <input type=\"email\" name=\"email\" required><br><br>\n    <input type=\"submit\" name=\"update\" value=\"Update User\">\n</form>\n"
         }
       ]
     },
@@ -747,12 +851,36 @@ window.LAB_DATA = {
       ],
       "folderPath": "tasks/task8b",
       "zipPath": "tasks/task8b.zip",
-      "filesCount": 3,
+      "filesCount": 6,
       "files": [
         {
-          "name": "output_screenshot.png",
-          "path": "tasks/task8b/output_screenshot.png",
-          "size": "474.9 KB",
+          "name": "output_screenshot1.png",
+          "path": "tasks/task8b/output_screenshot1.png",
+          "size": "25.7 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot2.png",
+          "path": "tasks/task8b/output_screenshot2.png",
+          "size": "26.9 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot3.png",
+          "path": "tasks/task8b/output_screenshot3.png",
+          "size": "29.7 KB",
+          "type": "image",
+          "extension": "png",
+          "content": null
+        },
+        {
+          "name": "output_screenshot4.png",
+          "path": "tasks/task8b/output_screenshot4.png",
+          "size": "425.9 KB",
           "type": "image",
           "extension": "png",
           "content": null
@@ -768,10 +896,10 @@ window.LAB_DATA = {
         {
           "name": "Task 8b.php",
           "path": "tasks/task8b/Task 8b.php",
-          "size": "1.1 KB",
+          "size": "829 B",
           "type": "php",
           "extension": "php",
-          "content": "<?php\r\n\r\n$conn = new mysqli(\"localhost\", \"root\", \"\", \"userdatabasenew\");\r\n\r\nif ($conn->connect_error) {\r\n    die(\"Connection failed: \" . $conn->connect_error);\r\n}\r\n\r\n$message = \"\";\r\n\r\nif (isset($_POST['delete'])) {\r\n    $id = $_POST['id'];\r\n\r\n    $sql = \"DELETE FROM users WHERE id=?\";\r\n    $stmt = $conn->prepare($sql);\r\n    $stmt->bind_param(\"i\", $id);\r\n\r\n    if ($stmt->execute()) {\r\n        if ($stmt->affected_rows > 0) {\r\n            $message = \"User deleted successfully!\";\r\n        } else {\r\n            $message = \"User ID not found.\";\r\n        }\r\n    } else {\r\n        $message = \"Error deleting user: \" . $stmt->error;\r\n    }\r\n    $stmt->close();\r\n}\r\n$conn->close();\r\n?>\r\n<!DOCTYPE html>\r\n<html>\r\n<head>\r\n    <title>Delete User Information</title>\r\n</head>\r\n<body>\r\n    <h2>Delete User Information</h2>\r\n    <?php if ($message != \"\") echo \"<p><b>$message</b></p>\"; ?>\r\n    <form method=\"post\">\r\n        Enter User ID:\r\n        <input type=\"number\" name=\"id\" required><br><br>\r\n\r\n        <input type=\"submit\" name=\"delete\" value=\"Delete User\">\r\n    </form>\r\n</body>\r\n</html>\r\n"
+          "content": "<?php\n// Connect to database\n$conn = new mysqli(\"localhost\", \"root\", \"\", \"userdatabasenew\");\n// Check connection\nif ($conn->connect_error) {\n    die(\"Connection failed: \" . $conn->connect_error);\n}\n// Delete user information\nif (isset($_POST['delete'])) {\n    $id = $_POST['id'];\n    $sql = \"DELETE FROM users WHERE id=?\";\n    $stmt = $conn->prepare($sql);\n    $stmt->bind_param(\"i\", $id);\n    if ($stmt->execute()) {\n        if ($stmt->affected_rows > 0) {\n            echo \"User deleted successfully!\";\n        } else {\n            echo \"User ID not found.\";\n        }\n    } else {\n        echo \"Error deleting user.\";\n    }\n    $stmt->close();\n}\n$conn->close();\n?>\n<form method=\"post\">\n    Enter User ID:\n    <input type=\"number\" name=\"id\" required><br><br>\n    <input type=\"submit\" name=\"delete\" value=\"Delete User\">\n</form>\n"
         }
       ]
     },

@@ -5,17 +5,9 @@ if (!isset($_SESSION['username'])) {
     exit();
 }
 ?>
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Home</title>
-</head>
-<body>
-    <h2>Welcome to Home Page</h2>
-    <?php
-    echo "Welcome " . htmlspecialchars($_SESSION['username']);
-    ?>
-    <br><br>
-    <a href="logout.php">Logout</a>
-</body>
-</html>
+<h2>Welcome to Home Page</h2>
+<?php
+echo "Welcome " . htmlspecialchars($_SESSION['username']);
+?>
+<br><br>
+<a href="logout.php">Logout</a>

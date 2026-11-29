@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SQL &amp; PL/SQL Query Finder</title>
+  <title>DBMS Lab</title>
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="../favicon.png" />
@@ -110,22 +110,6 @@
       word-break: break-word;
       line-height: 1.55;
       tab-size: 2;
-    }
-
-    textarea.sql-editor {
-      width: 100%;
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      border: 1px solid var(--border-strong);
-      border-radius: 0.5rem;
-      padding: 0.875rem;
-      line-height: 1.55;
-      resize: vertical;
-      outline: none;
-    }
-
-    textarea.sql-editor:focus {
-      border-color: var(--text-primary);
     }
   </style>
 </head>
@@ -276,7 +260,7 @@
   <!-- Footer -->
   <footer class="border-t border-subtle py-4 mt-8">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-      <span>SQL &amp; PL/SQL Query Finder</span>
+      <span>DBMS Lab</span>
       <span>Oracle 10g XE SQL Commands Compatible</span>
     </div>
   </footer>
@@ -321,54 +305,81 @@
       'use strict';
 
       /* =========================================================================
-       * 1. SCHEMA REGISTRY (Parent-first order: DEPT -> EMP -> JOB_HIST)
+       * 1. SCHEMA REGISTRY (Parent-first order for FK dependencies)
        *    Every seed uses a single INSERT ALL ... SELECT 1 FROM dual;
        * ========================================================================= */
-      const TABLE_ORDER = ['DEPT', 'EMP', 'JOB_HIST', 'EMPLOYEES', 'STUDENT'];
+      const TABLE_ORDER = ['DEPT', 'EMP', 'MANAGER', 'JOB_HISTORY', 'EMP1', 'EMP2', 'EMPLOYEES', 'STUDENT'];
 
       const SCHEMAS = {
         DEPT: {
           name: 'DEPT',
           rowCount: 5,
           description: 'Department master table (DEPTNO primary key).',
-          create: `CREATE TABLE dept (\n  deptno NUMBER(2) CONSTRAINT dept_pk PRIMARY KEY,\n  dname  VARCHAR2(15),\n  loc    VARCHAR2(15)\n);`,
-          seed: `INSERT ALL\n  INTO dept VALUES (10, 'Executive',  'HYD')\n  INTO dept VALUES (20, 'Marketing',  'PUNE')\n  INTO dept VALUES (30, 'Production', 'MUMBAI')\n  INTO dept VALUES (33, 'Despatch',   'VZG')\n  INTO dept VALUES (40, 'Packaging',  'BLR')\nSELECT 1 FROM dual;`,
+          create: `CREATE TABLE dept (\n  deptno NUMBER(2) PRIMARY KEY,\n  dname  VARCHAR2(15),\n  loc    VARCHAR2(15)\n);`,
+          seed: `INSERT ALL\n  INTO dept VALUES (10, 'Executive',  'Hyd')\n  INTO dept VALUES (20, 'Marketing',  'Blr')\n  INTO dept VALUES (30, 'Production', 'Mum')\n  INTO dept VALUES (33, 'Despatch',   'Del')\n  INTO dept VALUES (40, 'Packaging',  'Chn')\nSELECT 1 FROM dual;`,
           truncate: `TRUNCATE TABLE dept;`,
           drop: `DROP TABLE dept CASCADE CONSTRAINTS;`
         },
         EMP: {
           name: 'EMP',
-          rowCount: 11,
-          description: 'Employee table referencing DEPT(DEPTNO).',
-          create: `CREATE TABLE emp (\n  empno      NUMBER(6) CONSTRAINT emp_id_pk PRIMARY KEY CHECK (empno > 100),\n  ename      VARCHAR2(20),\n  job        VARCHAR2(15),\n  mgr        NUMBER(4),\n  deptno     NUMBER(3) CONSTRAINT emp_deptno_fk REFERENCES dept(deptno),\n  sal        NUMBER(7,2) DEFAULT 5000 NOT NULL,\n  commission NUMBER(6),\n  dob        DATE,\n  doj        DATE,\n  hire_date  DATE,\n  jobid      NUMBER(10)\n);`,
-          seed: `INSERT ALL\n  INTO emp VALUES (7000, 'King',      'President',  7500, 20, 10000,  500, TO_DATE('12-JAN-88','DD-MON-YY'), TO_DATE('12-JAN-95','DD-MON-YY'), TO_DATE('12-JAN-95','DD-MON-YY'), 2)\n  INTO emp VALUES (7200, 'Whalen',    'Supervisor', 7580, 10,  8000,  200, TO_DATE('04-FEB-91','DD-MON-YY'), TO_DATE('04-FEB-98','DD-MON-YY'), TO_DATE('04-FEB-98','DD-MON-YY'), 1)\n  INTO emp VALUES (7500, 'OConnell',  'Manager',    NULL, 30,  9000, 1000, TO_DATE('07-JUL-89','DD-MON-YY'), TO_DATE('07-JUL-96','DD-MON-YY'), TO_DATE('07-JUL-96','DD-MON-YY'), 1)\n  INTO emp VALUES (7580, 'Jane',      'SWManager',  NULL, 10,  8000, 1000, TO_DATE('09-DEC-91','DD-MON-YY'), TO_DATE('09-DEC-98','DD-MON-YY'), TO_DATE('09-DEC-98','DD-MON-YY'), 3)\n  INTO emp VALUES (7599, 'Mary',      'Advisor',    7500, 33,  9000,  300, TO_DATE('13-FEB-89','DD-MON-YY'), TO_DATE('13-FEB-97','DD-MON-YY'), TO_DATE('13-FEB-97','DD-MON-YY'), 2)\n  INTO emp VALUES (7600, 'Birch',     'Clerk',      7800, 20,  6000, NULL, TO_DATE('26-JAN-94','DD-MON-YY'), TO_DATE('26-JAN-00','DD-MON-YY'), TO_DATE('26-JAN-00','DD-MON-YY'), 1)\n  INTO emp VALUES (7650, 'SPaul',     'GM',         7580, 10, 10000,  300, TO_DATE('19-SEP-89','DD-MON-YY'), TO_DATE('19-SEP-96','DD-MON-YY'), TO_DATE('19-SEP-96','DD-MON-YY'), 3)\n  INTO emp VALUES (7680, 'Kochhar',   'AsstHead',   7850, 10, 10000, NULL, TO_DATE('15-AUG-92','DD-MON-YY'), TO_DATE('15-AUG-99','DD-MON-YY'), TO_DATE('15-AUG-99','DD-MON-YY'), 2)\n  INTO emp VALUES (7850, 'Hartstein', 'Manager',    NULL, 20,  5000, 1000, TO_DATE('13-AUG-90','DD-MON-YY'), TO_DATE('13-AUG-97','DD-MON-YY'), TO_DATE('13-AUG-97','DD-MON-YY'), 1)\n  INTO emp VALUES (7700, 'Russell',   'Clerk',      7800, 10,  9000,  300, TO_DATE('29-JAN-93','DD-MON-YY'), TO_DATE('29-JAN-01','DD-MON-YY'), TO_DATE('29-JAN-01','DD-MON-YY'), 1)\n  INTO emp VALUES (7800, 'Grant',     'ExeManager', NULL, 33,  9000, 1000, TO_DATE('18-NOV-91','DD-MON-YY'), TO_DATE('18-NOV-98','DD-MON-YY'), TO_DATE('18-NOV-98','DD-MON-YY'), 3)\nSELECT 1 FROM dual;`,
+          rowCount: 12,
+          description: 'Employee table referencing DEPT(DEPTNO) with MGR, MGRID, DOB, and DOJ.',
+          create: `CREATE TABLE emp (\n  empno      NUMBER(6) PRIMARY KEY,\n  ename      VARCHAR2(20),\n  job        VARCHAR2(15),\n  mgr        NUMBER(4),\n  mgrid      NUMBER(6),\n  deptno     NUMBER(3) REFERENCES dept(deptno),\n  sal        NUMBER(7,2) DEFAULT 5000 NOT NULL,\n  commission NUMBER(6),\n  dob        DATE,\n  doj        DATE\n);`,
+          seed: `INSERT ALL\n  INTO emp VALUES (7000, 'King',      'President',  7500, 2589, 20, 10000,  500, TO_DATE('12-JAN-1988','DD-MON-YYYY'), TO_DATE('12-JAN-1995','DD-MON-YYYY'))\n  INTO emp VALUES (7200, 'Whalen',    'Supervisor', 7580, 5348, 10,  8000,  200, TO_DATE('04-FEB-1991','DD-MON-YYYY'), TO_DATE('04-FEB-1998','DD-MON-YYYY'))\n  INTO emp VALUES (7500, 'OConnell',  'Manager',    NULL, 2580, 30,  9000, 1000, TO_DATE('07-JUL-1989','DD-MON-YYYY'), TO_DATE('07-JUL-1996','DD-MON-YYYY'))\n  INTO emp VALUES (7580, 'Jane',      'SWManager',  NULL, 2589, 10,  8000, 1000, TO_DATE('09-DEC-1991','DD-MON-YYYY'), TO_DATE('09-DEC-1998','DD-MON-YYYY'))\n  INTO emp VALUES (7599, 'Mary',      'Advisor',    7500, 5348, 33,  9000,  300, TO_DATE('13-FEB-1989','DD-MON-YYYY'), TO_DATE('13-FEB-1997','DD-MON-YYYY'))\n  INTO emp VALUES (7600, 'Birch',     'Clerk',      7800, 2580, 20,  6000, NULL, TO_DATE('26-JAN-1994','DD-MON-YYYY'), TO_DATE('26-JAN-2000','DD-MON-YYYY'))\n  INTO emp VALUES (7650, 'SPaul',     'GM',         7580, 2589, 10, 10000,  300, TO_DATE('19-SEP-1989','DD-MON-YYYY'), TO_DATE('19-SEP-1996','DD-MON-YYYY'))\n  INTO emp VALUES (7680, 'Kochhar',   'AsstHead',   7850, 5348, 10, 10000, NULL, TO_DATE('15-AUG-1992','DD-MON-YYYY'), TO_DATE('15-AUG-1999','DD-MON-YYYY'))\n  INTO emp VALUES (7850, 'Hartstein', 'Manager',    NULL, 2580, 20,  5000, 1000, TO_DATE('13-AUG-1990','DD-MON-YYYY'), TO_DATE('13-AUG-1997','DD-MON-YYYY'))\n  INTO emp VALUES (7700, 'Russell',   'Clerk',      7800, 2589, 10,  9000,  300, TO_DATE('29-JAN-1993','DD-MON-YYYY'), TO_DATE('29-JAN-2001','DD-MON-YYYY'))\n  INTO emp VALUES (7800, 'Grant',     'ExeManager', NULL, 5348, 33,  9000, 1000, TO_DATE('18-NOV-1991','DD-MON-YYYY'), TO_DATE('18-NOV-1998','DD-MON-YYYY'))\n  INTO emp VALUES (7788, 'Smith',     'Clerk',      7500, 2589, 20,  3000,  500, TO_DATE('10-JUN-1990','DD-MON-YYYY'), TO_DATE('13-JUN-1993','DD-MON-YYYY'))\nSELECT 1 FROM dual;`,
           truncate: `TRUNCATE TABLE emp;`,
           drop: `DROP TABLE emp CASCADE CONSTRAINTS;`
         },
-        JOB_HIST: {
-          name: 'JOB_HIST',
+        MANAGER: {
+          name: 'MANAGER',
           rowCount: 3,
-          description: 'Job history table for set operator queries.',
-          create: `CREATE TABLE job_hist (\n  empno NUMBER(6),\n  jobid NUMBER(10),\n  job   VARCHAR2(15)\n);`,
-          seed: `INSERT ALL\n  INTO job_hist VALUES (7000, 2, 'President')\n  INTO job_hist VALUES (7200, 1, 'Clerk')\n  INTO job_hist VALUES (7700, 1, 'Clerk')\nSELECT 1 FROM dual;`,
-          truncate: `TRUNCATE TABLE job_hist;`,
-          drop: `DROP TABLE job_hist CASCADE CONSTRAINTS;`
+          description: 'Manager lookup table referenced by EMP.MGRID.',
+          create: `CREATE TABLE manager (\n  mgrid NUMBER(6) PRIMARY KEY,\n  mname VARCHAR2(20)\n);`,
+          seed: `INSERT ALL\n  INTO manager VALUES (2589, 'DAVID')\n  INTO manager VALUES (5348, 'SMITH')\n  INTO manager VALUES (2580, 'ROBERT')\nSELECT 1 FROM dual;`,
+          truncate: `TRUNCATE TABLE manager;`,
+          drop: `DROP TABLE manager CASCADE CONSTRAINTS;`
+        },
+        JOB_HISTORY: {
+          name: 'JOB_HISTORY',
+          rowCount: 3,
+          description: 'Historical job assignments for set operator queries.',
+          create: `CREATE TABLE job_history (\n  empno      NUMBER(6),\n  start_date DATE,\n  end_date   DATE,\n  job        VARCHAR2(15),\n  deptno     NUMBER(3)\n);`,
+          seed: `INSERT ALL\n  INTO job_history VALUES (7788, TO_DATE('01-JAN-2005','DD-MON-YYYY'), TO_DATE('31-DEC-2008','DD-MON-YYYY'), 'Clerk',   20)\n  INTO job_history VALUES (7788, TO_DATE('01-JAN-2009','DD-MON-YYYY'), TO_DATE('31-DEC-2011','DD-MON-YYYY'), 'Analyst', 30)\n  INTO job_history VALUES (7788, TO_DATE('01-JAN-2012','DD-MON-YYYY'), TO_DATE('31-DEC-2014','DD-MON-YYYY'), 'Manager', 10)\nSELECT 1 FROM dual;`,
+          truncate: `TRUNCATE TABLE job_history;`,
+          drop: `DROP TABLE job_history CASCADE CONSTRAINTS;`
+        },
+        EMP1: {
+          name: 'EMP1',
+          rowCount: 3,
+          description: 'Employee table used for Trigger demonstration.',
+          create: `CREATE TABLE emp1 (\n  empno  NUMBER(6) PRIMARY KEY,\n  ename  VARCHAR2(20),\n  deptno NUMBER(3),\n  sal    NUMBER(7,2)\n);`,
+          seed: `INSERT ALL\n  INTO emp1 VALUES (123, 'ram',   10, 15000)\n  INTO emp1 VALUES (124, 'sita',  20, 12000)\n  INTO emp1 VALUES (125, 'arjun', 10,  9000)\nSELECT 1 FROM dual;`,
+          truncate: `TRUNCATE TABLE emp1;`,
+          drop: `DROP TABLE emp1 CASCADE CONSTRAINTS;`
+        },
+        EMP2: {
+          name: 'EMP2',
+          rowCount: 4,
+          description: 'Employee table used for Procedures, Functions, Exceptions, and Packages.',
+          create: `CREATE TABLE emp2 (\n  empno  NUMBER(6) PRIMARY KEY,\n  ename  VARCHAR2(20),\n  deptno NUMBER(3),\n  sal    NUMBER(7,2)\n);`,
+          seed: `INSERT ALL\n  INTO emp2 VALUES (123, 'ram',   10, 3000)\n  INTO emp2 VALUES (124, 'ravi',  10, 2750)\n  INTO emp2 VALUES (125, 'kiran', 10, 3000)\n  INTO emp2 VALUES (126, 'sita',  20, 4500)\nSELECT 1 FROM dual;`,
+          truncate: `TRUNCATE TABLE emp2;`,
+          drop: `DROP TABLE emp2 CASCADE CONSTRAINTS;`
         },
         EMPLOYEES: {
           name: 'EMPLOYEES',
-          rowCount: 8,
-          description: 'HR schema EMPLOYEES table.',
-          create: `CREATE TABLE employees (\n  employee_id    NUMBER(6) PRIMARY KEY,\n  first_name     VARCHAR2(20),\n  last_name      VARCHAR2(25) NOT NULL,\n  email          VARCHAR2(25) NOT NULL,\n  hire_date      DATE NOT NULL,\n  job_id         VARCHAR2(10) NOT NULL,\n  salary         NUMBER(8,2),\n  commission_pct NUMBER(2,2),\n  manager_id     NUMBER(6),\n  department_id  NUMBER(4)\n);`,
-          seed: `INSERT ALL\n  INTO employees VALUES (100, 'Steven',   'King',      'SKING',    TO_DATE('17-JUN-87','DD-MON-YY'), 'AD_PRES',  24000, NULL, NULL, 90)\n  INTO employees VALUES (101, 'Neena',    'Kochhar',   'NKOCHHAR', TO_DATE('21-SEP-89','DD-MON-YY'), 'AD_VP',    17000, NULL,  100, 90)\n  INTO employees VALUES (104, 'Bruce',    'Ernst',     'BERNST',   TO_DATE('21-MAY-98','DD-MON-YY'), 'IT_PROG',   6000, NULL,  103, 60)\n  INTO employees VALUES (157, 'Patrick',  'Sully',     'PSULLY',   TO_DATE('04-MAR-98','DD-MON-YY'), 'SA_REP',    9500, 0.35,  146, 80)\n  INTO employees VALUES (159, 'Lindsey',  'Smith',     'LSMITH',   TO_DATE('10-MAR-98','DD-MON-YY'), 'SA_REP',    8000, 0.30,  146, 80)\n  INTO employees VALUES (193, 'Britney',  'Everett',   'BEVERETT', TO_DATE('03-MAR-05','DD-MON-YY'), 'SH_CLERK',  1800, 0.10,  123, 50)\n  INTO employees VALUES (200, 'Jennifer', 'Whalen',    'JWHALEN',  TO_DATE('17-SEP-87','DD-MON-YY'), 'AD_ASST',   4400, NULL,  101, 10)\n  INTO employees VALUES (201, 'Michael',  'Hartstein', 'MHARTSTE', TO_DATE('17-FEB-98','DD-MON-YY'), 'MK_MAN',   13000, NULL,  100, 20)\nSELECT 1 FROM dual;`,
+          rowCount: 10,
+          description: 'HR schema EMPLOYEES table for nested queries and functions.',
+          create: `CREATE TABLE employees (\n  employee_id    NUMBER(6) PRIMARY KEY,\n  first_name     VARCHAR2(20),\n  last_name      VARCHAR2(25),\n  email          VARCHAR2(25),\n  hire_date      DATE,\n  job_id         VARCHAR2(10),\n  salary         NUMBER(8,2),\n  commission_pct NUMBER(4,2),\n  manager_id     NUMBER(6),\n  department_id  NUMBER(4)\n);`,
+          seed: `INSERT ALL\n  INTO employees VALUES (100, 'Steven',    'King',    'SKING',    TO_DATE('17-JUN-1987','DD-MON-YYYY'), 'AD_PRES', 24000, NULL, NULL, 90)\n  INTO employees VALUES (101, 'Neena',     'Kochhar', 'NKOCHHAR', TO_DATE('21-SEP-1989','DD-MON-YYYY'), 'AD_VP',   17000, NULL,  100, 90)\n  INTO employees VALUES (102, 'Lex',       'De Haan', 'LDEHAAN',  TO_DATE('13-JAN-1993','DD-MON-YYYY'), 'AD_VP',   17000, NULL,  100, 90)\n  INTO employees VALUES (103, 'Alexander', 'Hunold',  'AHUNOLD',  TO_DATE('03-JAN-1998','DD-MON-YYYY'), 'IT_PROG',  9000, NULL,  102, 60)\n  INTO employees VALUES (145, 'John',      'Russell', 'JRUSSEL',  TO_DATE('01-OCT-1998','DD-MON-YYYY'), 'SA_MAN',  14000, 0.40,  100, 80)\n  INTO employees VALUES (157, 'Patrick',   'Sully',   'PSULLY',   TO_DATE('04-MAR-1998','DD-MON-YYYY'), 'SA_REP',   9500, 0.35,  145, 80)\n  INTO employees VALUES (159, 'Lindsey',   'Smith',   'LSMITH',   TO_DATE('10-MAR-1998','DD-MON-YYYY'), 'SA_REP',   8000, 0.30,  145, 80)\n  INTO employees VALUES (175, 'William',   'Jones',   'WJONES',   TO_DATE('15-APR-1998','DD-MON-YYYY'), 'PU_CLERK', 7000, NULL,  100, 30)\n  INTO employees VALUES (176, 'Henry',     'Ford',    'HFORD',    TO_DATE('20-MAY-1997','DD-MON-YYYY'), 'PU_CLERK', 6500, NULL,  100, 30)\n  INTO employees VALUES (200, 'Jennifer',  'Whalen',  'JWHALEN',  TO_DATE('17-SEP-1987','DD-MON-YYYY'), 'AD_ASST',  4400, NULL,  101, 10)\nSELECT 1 FROM dual;`,
           truncate: `TRUNCATE TABLE employees;`,
           drop: `DROP TABLE employees CASCADE CONSTRAINTS;`
         },
         STUDENT: {
           name: 'STUDENT',
-          rowCount: 4,
-          description: 'Student table for TCL and PL/SQL package operations.',
-          create: `CREATE TABLE student (\n  sid   NUMBER(4) PRIMARY KEY,\n  sname VARCHAR2(20),\n  total NUMBER(4)\n);`,
-          seed: `INSERT ALL\n  INTO student VALUES (101, 'sai', 300)\n  INTO student VALUES (102, 'ram', 400)\n  INTO student VALUES (103, 'rai', 500)\n  INTO student VALUES (114, 'rao', 600)\nSELECT 1 FROM dual;`,
+          rowCount: 5,
+          description: 'Student table for practice queries and transactions.',
+          create: `CREATE TABLE student (\n  sid   NUMBER(6) PRIMARY KEY,\n  sname VARCHAR2(20),\n  total NUMBER(5)\n);`,
+          seed: `INSERT ALL\n  INTO student VALUES (10, 'John',    90)\n  INTO student VALUES (20, 'Mike',    92)\n  INTO student VALUES (30, 'Smith',   69)\n  INTO student VALUES (40, 'Robert',  80)\n  INTO student VALUES (50, 'Michael', 73)\nSELECT 1 FROM dual;`,
           truncate: `TRUNCATE TABLE student;`,
           drop: `DROP TABLE student CASCADE CONSTRAINTS;`
         }
@@ -379,18 +390,18 @@
        * ========================================================================= */
       const TASKS = [
         { id: 'all', label: 'All' },
-        { id: 1, label: 'Task 1' },
-        { id: 2, label: 'Task 2' },
-        { id: 3, label: 'Task 3' },
-        { id: 4, label: 'Task 4' },
-        { id: 5, label: 'Task 5' },
-        { id: 6, label: 'Task 6' },
-        { id: 7, label: 'Task 7' },
-        { id: 8, label: 'Task 8' },
-        { id: 9, label: 'Task 9' },
-        { id: 10, label: 'Task 10' },
-        { id: 11, label: 'Task 11' },
-        { id: 12, label: 'Task 12' }
+        { id: 1, label: 'Task 1 (DDL)' },
+        { id: 2, label: 'Task 2 (DML)' },
+        { id: 3, label: 'Task 3 (DQL)' },
+        { id: 4, label: 'Task 4 (Aggregates)' },
+        { id: 5, label: 'Task 5 (Functions)' },
+        { id: 6, label: 'Task 6 (Nested)' },
+        { id: 7, label: 'Task 7 (Joins & Sets)' },
+        { id: 8, label: 'Task 8 (Views)' },
+        { id: 9, label: 'Task 9 (PL/SQL & Cursors)' },
+        { id: 10, label: 'Task 10 (TCL)' },
+        { id: 11, label: 'Task 11 (Triggers & Procs)' },
+        { id: 12, label: 'Task 12 (Exceptions & Packages)' }
       ];
 
       /* =========================================================================
@@ -400,22 +411,22 @@
         // ==================== TASK 1: DDL COMMANDS ====================
         {
           id: 't1_q1', task: 1, taskName: 'Task 1: DDL', qNum: '1.1',
-          question: 'Create table EMP with EMPNO, ENAME, JOB, MGR, DEPTNO, and SAL.',
-          keywords: 'create table emp ddl empno ename job mgr deptno sal desc',
+          question: 'Create table EMP with EMPNO (Primary Key), ENAME, JOB, MGR, DEPTNO, and SAL.',
+          keywords: 'create table emp primary key ddl empno ename job mgr deptno sal desc',
           tables_needed: [],
           steps: [
-            { label: 'Create EMP table', sql: `CREATE TABLE emp (\n  empno  NUMBER(6),\n  ename  VARCHAR2(20),\n  job    VARCHAR2(10),\n  mgr    NUMBER(4),\n  deptno NUMBER(3),\n  sal    NUMBER(7,2)\n);` },
-            { label: 'Verify EMP structure', sql: `DESC emp;` }
+            { label: 'Create EMP table', sql: `CREATE TABLE emp (\n  empno  NUMBER(6) PRIMARY KEY,\n  ename  VARCHAR2(20),\n  job    VARCHAR2(10),\n  mgr    NUMBER(4),\n  deptno NUMBER(3),\n  sal    NUMBER(7,2)\n);` },
+            { label: 'Describe EMP structure', sql: `DESC emp;` }
           ]
         },
         {
           id: 't1_q2', task: 1, taskName: 'Task 1: DDL', qNum: '1.2',
           question: 'Add a numeric column COMMISSION to EMP table with null values allowed.',
-          keywords: 'alter table add column commission numeric null emp ddl',
+          keywords: 'alter table add column commission numeric null number(4) emp ddl',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Add COMMISSION column', sql: `ALTER TABLE emp ADD (commission NUMBER(6));` },
-            { label: 'Verify EMP structure', sql: `DESC emp;` }
+            { label: 'Add COMMISSION column', sql: `ALTER TABLE emp ADD (commission NUMBER(4));` },
+            { label: 'Describe EMP structure', sql: `DESC emp;` }
           ]
         },
         {
@@ -424,28 +435,28 @@
           keywords: 'alter table modify column size width job varchar2 15 emp ddl',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Modify JOB column size', sql: `ALTER TABLE emp MODIFY (job VARCHAR2(15));` },
-            { label: 'Verify EMP structure', sql: `DESC emp;` }
+            { label: 'Modify JOB column width', sql: `ALTER TABLE emp MODIFY (job VARCHAR2(15));` },
+            { label: 'Describe EMP structure', sql: `DESC emp;` }
           ]
         },
         {
           id: 't1_q4', task: 1, taskName: 'Task 1: DDL', qNum: '1.4',
-          question: 'Create DEPT table with DEPTNO as primary key, DNAME, and LOC.',
-          keywords: 'create table dept primary key deptno dname loc ddl',
+          question: 'Create DEPT table with DEPTNO, DNAME, and LOC.',
+          keywords: 'create table dept deptno dname loc ddl',
           tables_needed: [],
           steps: [
-            { label: 'Create DEPT table with PK', sql: `CREATE TABLE dept (\n  deptno NUMBER(2) PRIMARY KEY,\n  dname  VARCHAR2(10),\n  loc    VARCHAR2(10)\n);` },
-            { label: 'Verify DEPT structure', sql: `DESC dept;` }
+            { label: 'Create DEPT table', sql: `CREATE TABLE dept (\n  deptno NUMBER(2),\n  dname  VARCHAR2(10),\n  loc    VARCHAR2(10)\n);` },
+            { label: 'Describe DEPT structure', sql: `DESC dept;` }
           ]
         },
         {
           id: 't1_q5', task: 1, taskName: 'Task 1: DDL', qNum: '1.5',
-          question: 'Add Primary Key on EMPNO and Foreign Key on DEPTNO referencing DEPT to EMP table.',
-          keywords: 'add constraint primary key foreign key empno deptno references dept alter table ddl',
+          question: 'Add Primary Key on DEPT(DEPTNO) and Foreign Key on EMP(DEPTNO) referencing DEPT.',
+          keywords: 'add constraint pk_dept primary key foreign key emp_deptno_fk deptno references dept alter table ddl',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Add Primary Key on EMPNO', sql: `ALTER TABLE emp ADD CONSTRAINT emp_id_pk PRIMARY KEY (empno);` },
-            { label: 'Add Foreign Key on DEPTNO', sql: `ALTER TABLE emp ADD CONSTRAINT emp_deptno_fk FOREIGN KEY (deptno) REFERENCES dept(deptno);` }
+            { label: 'Add Primary Key on DEPT(DEPTNO)', sql: `ALTER TABLE dept ADD CONSTRAINT pk_dept PRIMARY KEY (deptno);` },
+            { label: 'Add Foreign Key on EMP(DEPTNO)', sql: `ALTER TABLE emp ADD CONSTRAINT emp_deptno_fk FOREIGN KEY (deptno) REFERENCES dept(deptno);` }
           ]
         },
         {
@@ -454,7 +465,8 @@
           keywords: 'add check constraint empno greater than 100 emp alter table ddl',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Add CHECK constraint', sql: `ALTER TABLE emp ADD CONSTRAINT emp_no_chk CHECK (empno > 100);` }
+            { label: 'Add CHECK constraint (empno > 100)', sql: `ALTER TABLE emp ADD CHECK (empno > 100);` },
+            { label: 'Describe EMP structure', sql: `DESC emp;` }
           ]
         },
         {
@@ -463,7 +475,7 @@
           keywords: 'not null default 5000 sal modify constraint emp alter table ddl',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Modify SAL with DEFAULT & NOT NULL', sql: `ALTER TABLE emp MODIFY (sal NUMBER(7,2) DEFAULT 5000 NOT NULL);` }
+            { label: 'Modify SAL with DEFAULT 5000 & NOT NULL', sql: `ALTER TABLE emp MODIFY sal DEFAULT 5000 NOT NULL;` }
           ]
         },
         {
@@ -472,8 +484,10 @@
           keywords: 'add dob doj date drop column doj alter table emp ddl',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Add DOB and DOJ columns', sql: `ALTER TABLE emp ADD (dob DATE, doj DATE);` },
-            { label: 'Drop DOJ column', sql: `ALTER TABLE emp DROP COLUMN doj;` }
+            { label: 'Add DOB column', sql: `ALTER TABLE emp ADD (dob DATE);` },
+            { label: 'Add DOJ column', sql: `ALTER TABLE emp ADD (doj DATE);` },
+            { label: 'Drop DOJ column', sql: `ALTER TABLE emp DROP COLUMN doj;` },
+            { label: 'Describe EMP structure', sql: `DESC emp;` }
           ]
         },
         {
@@ -493,49 +507,77 @@
         {
           id: 't2_q1', task: 2, taskName: 'Task 2: DML', qNum: '2.1',
           question: 'Insert 5 records into DEPT table.',
-          keywords: 'insert 5 records rows dept table dml values insert all',
+          keywords: 'insert 5 records rows dept table accounts it sales marketing hyderabad bangalore mumbai vijayawada mangalore dml',
           tables_needed: ['DEPT'],
           steps: [
-            { label: 'Insert 5 DEPT rows (INSERT ALL)', sql: SCHEMAS.DEPT.seed },
+            {
+              label: 'Insert 5 DEPT records (INSERT ALL)',
+              sql: `INSERT ALL\n  INTO dept (deptno, dname, loc) VALUES (10, 'Accounts',  'Hyderabad')\n  INTO dept (deptno, dname, loc) VALUES (20, 'IT',        'Bangalore')\n  INTO dept (deptno, dname, loc) VALUES (30, 'Sales',     'Mumbai')\n  INTO dept (deptno, dname, loc) VALUES (40, 'Marketing', 'Vijayawada')\n  INTO dept (deptno, dname, loc) VALUES (50, 'Sales',     'Mangalore')\nSELECT 1 FROM dual;`
+            },
             { label: 'Verify DEPT records', sql: `SELECT * FROM dept;` }
           ]
         },
         {
           id: 't2_q2', task: 2, taskName: 'Task 2: DML', qNum: '2.2',
-          question: 'Insert 11 records into EMP table.',
-          keywords: 'insert 11 records rows emp table dml values insert all',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'Insert 5 rows into EMP, insert rows into EMP1, truncate EMP1, and drop EMP1.',
+          keywords: 'insert 5 rows emp emp1 truncate drop hanisha alice bob david emma sara tom dml',
+          tables_needed: ['DEPT', 'EMP', 'EMP1'],
           steps: [
-            { label: 'Insert 11 EMP rows (INSERT ALL)', sql: SCHEMAS.EMP.seed },
-            { label: 'Verify EMP records', sql: `SELECT * FROM emp;` }
+            {
+              label: 'Insert 5 rows into EMP (INSERT ALL)',
+              sql: `INSERT ALL\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (19,  'hanisha', 'Manager',  1001, 10, 50000)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (102, 'Alice',   'Clerk',    1001, 10, 20000)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (103, 'Bob',     'Analyst',  1002, 20, 30000)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (104, 'David',   'Salesman', 1003, 30, 25000)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (105, 'Emma',    'Clerk',    1001, 10, 22000)\nSELECT 1 FROM dual;`
+            },
+            {
+              label: 'Insert 2 rows into EMP1 (INSERT ALL)',
+              sql: `INSERT ALL\n  INTO emp1 (empno, ename, job, mgr, deptno, sal) VALUES (201, 'Sara', 'Manager', 2001, 40, 60000)\n  INTO emp1 (empno, ename, job, mgr, deptno, sal) VALUES (202, 'Tom',  'Clerk',   2001, 40, 21000)\nSELECT 1 FROM dual;`
+            },
+            { label: 'Truncate EMP1 table', sql: `TRUNCATE TABLE emp1;` },
+            { label: 'Drop EMP1 table', sql: `DROP TABLE emp1;` }
           ]
         },
         {
           id: 't2_q3', task: 2, taskName: 'Task 2: DML', qNum: '2.3',
-          question: 'Update EMP table to set commission to 1000 for all employees working as Clerk.',
-          keywords: 'update emp set commission 1000 clerk dml',
+          question: 'Insert 11 records into EMP table (classic Scott/Tiger dataset).',
+          keywords: 'insert 11 records rows emp table smith allen ward jones martin blake clark scott king turner james dml commit',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Update Clerk commission to 1000', sql: `UPDATE emp\nSET commission = 1000\nWHERE LOWER(job) LIKE '%clerk%';` }
+            {
+              label: 'Insert 11 EMP records (INSERT ALL)',
+              sql: `INSERT ALL\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7369, 'SMITH',  'CLERK',     7902, 20,  800.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7499, 'ALLEN',  'SALESMAN',  7698, 30, 1600.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7521, 'WARD',   'SALESMAN',  7698, 30, 1250.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7566, 'JONES',  'MANAGER',   7839, 20, 2975.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7654, 'MARTIN', 'SALESMAN',  7698, 30, 1250.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7698, 'BLAKE',  'MANAGER',   7839, 30, 2850.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7782, 'CLARK',  'MANAGER',   7839, 10, 2450.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7788, 'SCOTT',  'ANALYST',   7566, 20, 3000.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7839, 'KING',   'PRESIDENT', NULL, 10, 5000.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7844, 'TURNER', 'SALESMAN',  7698, 30, 1500.00)\n  INTO emp (empno, ename, job, mgr, deptno, sal) VALUES (7900, 'JAMES',  'CLERK',     7698, 30,  950.00)\nSELECT 1 FROM dual;`
+            },
+            { label: 'Commit inserted records', sql: `COMMIT;` },
+            { label: 'Verify EMP records', sql: `SELECT * FROM emp;` }
           ]
         },
         {
           id: 't2_q4', task: 2, taskName: 'Task 2: DML', qNum: '2.4',
-          question: 'Delete records from EMP table whose job is Admin.',
-          keywords: 'delete from emp where job admin dml',
+          question: 'Update EMP table to set commission = 1000 for employees working as Clerk or Manager.',
+          keywords: 'update emp set commission 1000 clerk manager upper job case insensitive dml',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Delete Admin records from EMP', sql: `DELETE FROM emp\nWHERE LOWER(job) LIKE '%admin%';` }
+            { label: 'Update Clerk commission to 1000', sql: `UPDATE emp\nSET commission = 1000\nWHERE UPPER(job) = 'CLERK';` },
+            { label: 'Update Manager commission to 1000 (variation)', sql: `UPDATE emp\nSET commission = 1000\nWHERE UPPER(job) = 'MANAGER';` }
           ]
         },
         {
           id: 't2_q5', task: 2, taskName: 'Task 2: DML', qNum: '2.5',
-          question: 'Delete rows from DEPT table whose DEPTNO is 10.',
-          keywords: 'delete from dept where deptno 10 dml foreign key',
+          question: 'Delete records from EMP table whose job is Admin or Supervisor.',
+          keywords: 'delete from emp where job admin supervisor upper dml',
+          tables_needed: ['DEPT', 'EMP'],
+          steps: [
+            { label: 'Delete Admin records from EMP', sql: `DELETE FROM emp\nWHERE UPPER(job) = 'ADMIN';` },
+            { label: 'Delete Supervisor records from EMP (variation)', sql: `DELETE FROM emp\nWHERE UPPER(job) = 'SUPERVISOR';` }
+          ]
+        },
+        {
+          id: 't2_q6', task: 2, taskName: 'Task 2: DML', qNum: '2.6',
+          question: 'Delete rows from DEPT where DEPTNO = 10 (and variation: delete EMP where EMPNO = 7599).',
+          keywords: 'delete from dept where deptno 10 empno 7599 dml foreign key',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
             { label: 'Delete child rows in EMP (deptno 10)', sql: `DELETE FROM emp WHERE deptno = 10;` },
-            { label: 'Delete parent row in DEPT (deptno 10)', sql: `DELETE FROM dept WHERE deptno = 10;` }
+            { label: 'Delete parent row in DEPT (deptno 10)', sql: `DELETE FROM dept WHERE deptno = 10;` },
+            { label: 'Delete EMP row where empno = 7599 (variation)', sql: `DELETE FROM emp WHERE empno = 7599;` }
           ]
         },
 
@@ -735,11 +777,11 @@
         },
         {
           id: 't5_q5', task: 5, taskName: 'Task 5: SQL Functions', qNum: '5.5',
-          question: 'Display the date two months after hire_date of employees.',
-          keywords: 'after two months 2 months add_months hire_date date function',
+          question: 'Display the date two months after DOJ (hire date) of employees.',
+          keywords: 'after two months 2 months add_months hire_date doj date function',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Add 2 months to HIRE_DATE', sql: `SELECT ename, hire_date, ADD_MONTHS(hire_date, 2) AS after_2_months\nFROM emp;` }
+            { label: 'Add 2 months to DOJ', sql: `SELECT ename, doj, ADD_MONTHS(doj, 2) AS after_2_months\nFROM emp;` }
           ]
         },
         {
@@ -753,11 +795,11 @@
         },
         {
           id: 't5_q7', task: 5, taskName: 'Task 5: SQL Functions', qNum: '5.7',
-          question: 'Display hire date rounded with respect to month and year.',
-          keywords: 'round date month year hire_date dob date function',
+          question: 'Display joining date rounded with respect to month and year.',
+          keywords: 'round date month year hire_date doj dob date function',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Round HIRE_DATE by MONTH and YEAR', sql: `SELECT ename, ROUND(hire_date, 'MONTH') AS round_month, ROUND(hire_date, 'YEAR') AS round_year\nFROM emp;` }
+            { label: 'Round DOJ by MONTH and YEAR', sql: `SELECT ename, ROUND(doj, 'MONTH') AS round_month, ROUND(doj, 'YEAR') AS round_year\nFROM emp;` }
           ]
         },
         {
@@ -773,172 +815,173 @@
         // ==================== TASK 6: NESTED QUERIES ====================
         {
           id: 't6_q1', task: 6, taskName: 'Task 6: Nested Queries', qNum: '6.1',
-          question: 'Display the salary of the 3rd highest paid employee.',
-          keywords: '3rd third highest paid salary max subquery nested',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'Display the salary of the third highest-paid employee.',
+          keywords: '3rd third highest paid salary max subquery nested employees',
+          tables_needed: ['EMPLOYEES'],
           steps: [
-            { label: '3rd highest salary subquery', sql: `SELECT MAX(sal) AS third_highest_sal\nFROM emp\nWHERE sal < (\n  SELECT MAX(sal) FROM emp\n  WHERE sal < (SELECT MAX(sal) FROM emp)\n);` }
+            { label: '3rd highest salary subquery', sql: `SELECT MAX(salary) AS third_highest_salary\nFROM employees\nWHERE salary < (\n  SELECT MAX(salary)\n  FROM employees\n  WHERE salary < (\n    SELECT MAX(salary)\n    FROM employees\n  )\n);` }
           ]
         },
         {
           id: 't6_q2', task: 6, taskName: 'Task 6: Nested Queries', qNum: '6.2',
-          question: 'Display employee names and salary where salary > minimum salary and job starts with I.',
-          keywords: 'greater than minimum salary min sal job starts with I like I% subquery',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'Display employee name and salary where salary > minimum salary and job title starts with I.',
+          keywords: 'greater than minimum salary min salary job_id starts with I like I% subquery employees',
+          tables_needed: ['EMPLOYEES'],
           steps: [
-            { label: 'SAL > MIN(sal) AND job LIKE I%', sql: `SELECT ename, sal\nFROM emp\nWHERE sal > (SELECT MIN(sal) FROM emp)\n  AND job LIKE 'I%';` }
+            { label: 'SALARY > MIN(salary) AND job_id LIKE I%', sql: `SELECT first_name, salary\nFROM employees\nWHERE salary > (\n  SELECT MIN(salary)\n  FROM employees\n)\nAND job_id LIKE 'I%';` }
           ]
         },
         {
           id: 't6_q3', task: 6, taskName: 'Task 6: Nested Queries', qNum: '6.3',
-          question: 'Display employees who earn more than ANY employee in dept 30.',
-          keywords: 'earn more than any dept 30 > any subquery nested',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'Display employees who earn more than ANY employee in department number 30.',
+          keywords: 'earn more than any dept department_id 30 > any subquery nested employees',
+          tables_needed: ['EMPLOYEES'],
           steps: [
-            { label: 'SAL > ANY in dept 30', sql: `SELECT empno, ename, sal, deptno\nFROM emp\nWHERE sal > ANY (SELECT sal FROM emp WHERE deptno = 30);` }
+            { label: 'SALARY > ANY in department 30', sql: `SELECT *\nFROM employees\nWHERE salary > ANY (\n  SELECT salary\n  FROM employees\n  WHERE department_id = 30\n);` }
           ]
         },
         {
           id: 't6_q4', task: 6, taskName: 'Task 6: Nested Queries', qNum: '6.4',
           question: 'Display employees who have the same job as Jones and salary >= Ford.',
-          keywords: 'same job as jones salary greater equal ford subquery nested',
-          tables_needed: ['DEPT', 'EMP'],
+          keywords: 'same job as jones salary greater equal ford last_name subquery nested employees',
+          tables_needed: ['EMPLOYEES'],
           steps: [
-            { label: 'Same job as Jones & SAL >= Ford', sql: `SELECT empno, ename, sal, job\nFROM emp\nWHERE job = (SELECT job FROM emp WHERE ename = 'Jones')\n  AND sal >= (SELECT sal FROM emp WHERE ename = 'Ford');` }
+            { label: 'Same job as Jones & salary >= Ford', sql: `SELECT *\nFROM employees\nWHERE job_id = (\n  SELECT job_id\n  FROM employees\n  WHERE last_name = 'Jones'\n)\nAND salary >= (\n  SELECT salary\n  FROM employees\n  WHERE last_name = 'Ford'\n);` }
           ]
         },
         {
           id: 't6_q5', task: 6, taskName: 'Task 6: Nested Queries', qNum: '6.5',
-          question: 'List employee names whose salary is greater than the maximum salaries of dept 20 and 30.',
-          keywords: 'salary greater than maximum dept 20 30 in 20,30 subquery',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'List employee names with salary greater than the maximum salary of departments 20 and 30.',
+          keywords: 'salary greater than maximum dept 20 30 in 20,30 first_name subquery employees',
+          tables_needed: ['EMPLOYEES'],
           steps: [
-            { label: 'SAL > MAX of dept 20 & 30', sql: `SELECT ename, sal\nFROM emp\nWHERE sal > (SELECT MAX(sal) FROM emp WHERE deptno IN (20, 30));` }
+            { label: 'SALARY > MAX of departments 20 & 30', sql: `SELECT first_name\nFROM employees\nWHERE salary > (\n  SELECT MAX(salary)\n  FROM employees\n  WHERE department_id IN (20, 30)\n);` }
           ]
         },
         {
           id: 't6_q6', task: 6, taskName: 'Task 6: Nested Queries', qNum: '6.6',
-          question: 'Display maximum salaries of departments whose maximum salary is > 9000.',
-          keywords: 'maximum salaries departments max sal > 9000 group by having',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'Display maximum salary of departments where maximum salary > 9000.',
+          keywords: 'maximum salaries departments max salary > 9000 group by having employees',
+          tables_needed: ['EMPLOYEES'],
           steps: [
-            { label: 'Dept max salary > 9000', sql: `SELECT deptno, MAX(sal) AS max_sal\nFROM emp\nGROUP BY deptno\nHAVING MAX(sal) > 9000;` }
+            { label: 'Dept max salary > 9000', sql: `SELECT department_id, MAX(salary) AS max_salary\nFROM employees\nGROUP BY department_id\nHAVING MAX(salary) > 9000;` }
           ]
         },
         {
           id: 't6_q7', task: 6, taskName: 'Task 6: Nested Queries', qNum: '6.7',
-          question: 'Create table EMPLOYEE with the same structure and rows as EMP using CTAS.',
-          keywords: 'create table employee as select ctas copy structure rows emp',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'Create an EMPLOYEE table with the same structure as EMPLOYEES and insert rows using SELECT.',
+          keywords: 'create table employee as select where 1=2 insert into select ctas employees',
+          tables_needed: ['EMPLOYEES'],
           steps: [
-            { label: 'Create EMPLOYEE from EMP', sql: `CREATE TABLE employee AS SELECT * FROM emp;` },
-            { label: 'Verify EMPLOYEE rows', sql: `SELECT * FROM employee;` }
+            { label: 'Create EMPLOYEE structure without rows', sql: `CREATE TABLE employee AS\nSELECT * FROM employees\nWHERE 1 = 2;` },
+            { label: 'Insert all records from EMPLOYEES', sql: `INSERT INTO employee\nSELECT * FROM employees;` },
+            { label: 'Display records in EMPLOYEE', sql: `SELECT * FROM employee;` }
           ]
         },
         {
           id: 't6_q8', task: 6, taskName: 'Task 6: Nested Queries', qNum: '6.8',
-          question: 'Create table MANAGER from EMP holding only manager details.',
+          question: 'Create table MANAGER_EMP from EMP holding only manager details.',
           keywords: 'create table manager from emp ctas where job like manager',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Create MANAGER from EMP', sql: `CREATE TABLE manager AS\nSELECT * FROM emp\nWHERE job LIKE '%Manager%';` },
-            { label: 'Verify MANAGER rows', sql: `SELECT * FROM manager;` }
+            { label: 'Create MANAGER_EMP from EMP', sql: `CREATE TABLE manager_emp AS\nSELECT * FROM emp\nWHERE job LIKE '%Manager%';` },
+            { label: 'Verify MANAGER_EMP rows', sql: `SELECT * FROM manager_emp;` }
           ]
         },
 
         // ==================== TASK 7: JOINS & SET OPERATORS ====================
         {
           id: 't7_q1', task: 7, taskName: 'Task 7: Joins & Set Operators', qNum: '7.1',
-          question: 'Display all employees and departments using LEFT OUTER JOIN.',
+          question: 'Display all employees and departments implementing a LEFT OUTER JOIN.',
           keywords: 'left outer join emp dept deptno',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'LEFT OUTER JOIN EMP & DEPT', sql: `SELECT e.empno, e.ename, d.deptno, d.dname\nFROM emp e\nLEFT OUTER JOIN dept d ON e.deptno = d.deptno;` }
+            { label: 'LEFT OUTER JOIN EMP & DEPT', sql: `SELECT e.empno, e.ename, d.deptno, d.dname\nFROM emp e\nLEFT OUTER JOIN dept d ON (e.deptno = d.deptno);` }
           ]
         },
         {
           id: 't7_q2', task: 7, taskName: 'Task 7: Joins & Set Operators', qNum: '7.2',
-          question: 'Display employee name and department name using FULL OUTER JOIN.',
+          question: 'Display employee name and department name implementing a FULL OUTER JOIN.',
           keywords: 'full outer join ename dname emp dept',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'FULL OUTER JOIN EMP & DEPT', sql: `SELECT e.ename, d.dname\nFROM emp e\nFULL OUTER JOIN dept d ON e.deptno = d.deptno;` }
+            { label: 'FULL OUTER JOIN EMP & DEPT', sql: `SELECT e.ename, d.dname\nFROM emp e\nFULL OUTER JOIN dept d ON (e.deptno = d.deptno);` }
           ]
         },
         {
           id: 't7_q3', task: 7, taskName: 'Task 7: Joins & Set Operators', qNum: '7.3',
-          question: 'Display employee names with their manager name and manager salary (Self Join).',
-          keywords: 'self join manager name manager salary mgr empno',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'Display employee name, salary, and manager name for every employee using MANAGER table.',
+          keywords: 'left join manager mname mgrid ename sal emp',
+          tables_needed: ['DEPT', 'EMP', 'MANAGER'],
           steps: [
-            { label: 'Self Join for Manager details', sql: `SELECT e.ename AS employee, m.ename AS "MGR", m.sal AS "MGRSAL"\nFROM emp e\nJOIN emp m ON e.mgr = m.empno;` }
+            { label: 'LEFT JOIN EMP with MANAGER', sql: `SELECT e.ename, e.sal, m.mname\nFROM emp e\nLEFT JOIN manager m ON e.mgrid = m.mgrid;` }
           ]
         },
         {
           id: 't7_q4', task: 7, taskName: 'Task 7: Joins & Set Operators', qNum: '7.4',
-          question: 'Display name, job, empno, dname, and location for all departments even without employees (Right Outer Join).',
-          keywords: 'right outer join even if no employees deptname loc dname',
+          question: 'Display name, job, empno, deptname, and location for each dept even if there are no employees.',
+          keywords: 'left join dept emp even if no employees dname loc deptno',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'RIGHT OUTER JOIN EMP & DEPT', sql: `SELECT e.empno, e.ename, e.job, d.deptno, d.dname, d.loc\nFROM emp e\nRIGHT OUTER JOIN dept d ON e.deptno = d.deptno;` }
+            { label: 'LEFT JOIN DEPT with EMP', sql: `SELECT e.ename, e.job, e.empno, d.dname, d.loc, d.deptno\nFROM dept d\nLEFT JOIN emp e ON e.deptno = d.deptno;` }
           ]
         },
         {
           id: 't7_q5', task: 7, taskName: 'Task 7: Joins & Set Operators', qNum: '7.5',
-          question: 'Display details of employees who draw the same salary (Self Join).',
-          keywords: 'same salary draw same sal self join duplicate salary',
+          question: 'Display details of employees who draw the same salary.',
+          keywords: 'same salary draw same sal self join duplicate salary order by',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Self Join for same salary', sql: `SELECT DISTINCT e.empno, e.ename, e.job, e.sal\nFROM emp e, emp d\nWHERE e.sal = d.sal\n  AND e.empno <> d.empno;` }
+            { label: 'Self Join for same salary', sql: `SELECT e1.ename, e1.sal\nFROM emp e1\nJOIN emp e2 ON e1.sal = e2.sal AND e1.empno <> e2.empno\nORDER BY e1.sal;` }
           ]
         },
         {
           id: 't7_q6', task: 7, taskName: 'Task 7: Joins & Set Operators', qNum: '7.6',
-          question: 'Display employees who did not change their job at least once (MINUS).',
-          keywords: 'minus set operator did not change job jobid',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'Display employees who did not change their job at least once (MINUS with JOB_HISTORY).',
+          keywords: 'minus set operator did not change job job_history empno ename',
+          tables_needed: ['DEPT', 'EMP', 'JOB_HISTORY'],
           steps: [
-            { label: 'MINUS query for unchanged job', sql: `SELECT empno FROM emp\nMINUS\nSELECT empno FROM emp GROUP BY empno HAVING COUNT(DISTINCT jobid) > 1;` }
+            { label: 'MINUS query with JOB_HISTORY', sql: `SELECT empno, ename FROM emp\nMINUS\nSELECT e.empno, e.ename\nFROM emp e\nJOIN job_history j ON e.empno = j.empno;` }
           ]
         },
         {
           id: 't7_q7', task: 7, taskName: 'Task 7: Joins & Set Operators', qNum: '7.7',
-          question: 'Display employees whose current job_id is the same as their previous one (INTERSECT).',
-          keywords: 'intersect set operator current job same previous job_hist',
-          tables_needed: ['DEPT', 'EMP', 'JOB_HIST'],
+          question: 'Display employees whose current job is the same as their previous one (INTERSECT with JOB_HISTORY).',
+          keywords: 'intersect set operator current job same previous job_history empno job',
+          tables_needed: ['DEPT', 'EMP', 'JOB_HISTORY'],
           steps: [
-            { label: 'INTERSECT current & previous job', sql: `SELECT empno, ename FROM emp\nINTERSECT\nSELECT j.empno, e.ename\nFROM emp e\nJOIN job_hist j ON e.empno = j.empno\nWHERE e.jobid = j.jobid;` }
+            { label: 'INTERSECT current & previous job', sql: `SELECT empno, job FROM emp\nINTERSECT\nSELECT empno, job FROM job_history;` }
           ]
         },
         {
           id: 't7_q8', task: 7, taskName: 'Task 7: Joins & Set Operators', qNum: '7.8',
-          question: 'Display employees with their current and previous job details (UNION).',
-          keywords: 'union set operator current previous job details job_hist',
-          tables_needed: ['DEPT', 'EMP', 'JOB_HIST'],
+          question: 'Display employees with their current and previous job details (UNION with JOB_HISTORY).',
+          keywords: 'union set operator current previous job details job_history job_type',
+          tables_needed: ['DEPT', 'EMP', 'JOB_HISTORY'],
           steps: [
-            { label: 'UNION current & previous jobs', sql: `SELECT empno, ename, job FROM emp\nUNION\nSELECT j.empno, e.ename, j.job\nFROM emp e\nJOIN job_hist j ON e.empno = j.empno;` }
+            { label: 'UNION current & previous jobs', sql: `SELECT e.empno, e.ename, e.job, e.deptno, 'CURRENT JOB' AS job_type\nFROM emp e\nUNION\nSELECT j.empno, e.ename, j.job, j.deptno, 'PREVIOUS JOB' AS job_type\nFROM job_history j\nJOIN emp e ON e.empno = j.empno;` }
           ]
         },
 
         // ==================== TASK 8: VIEWS ====================
         {
           id: 't8_q1', task: 8, taskName: 'Task 8: Views', qNum: '8.1',
-          question: 'Create a view for dept 10 employees WITH CHECK OPTION.',
-          keywords: 'create view emp_view 10th department with check option',
-          tables_needed: ['EMPLOYEES'],
+          question: 'Create view EMP_VIEW for 10th department employees WITH CHECK OPTION.',
+          keywords: 'create view emp_view 10th department with check option emp',
+          tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Create EMP_VIEW with CHECK OPTION', sql: `CREATE OR REPLACE VIEW emp_view AS\nSELECT employee_id, last_name, salary\nFROM employees\nWHERE department_id = 10\nWITH CHECK OPTION;` },
+            { label: 'Create EMP_VIEW with CHECK OPTION', sql: `CREATE OR REPLACE VIEW emp_view AS\nSELECT empno, ename, sal\nFROM emp\nWHERE deptno = 10\nWITH CHECK OPTION;` },
             { label: 'Query EMP_VIEW', sql: `SELECT * FROM emp_view;` }
           ]
         },
         {
           id: 't8_q2', task: 8, taskName: 'Task 8: Views', qNum: '8.2',
-          question: 'Create a read-only view displaying employee name and department name.',
-          keywords: 'create view read only ename dname emp_dept constraint readonly',
+          question: 'Create read-only view EMP_DEPT displaying employee number and department number.',
+          keywords: 'create view read only emp_dept empno deptno constraint emp_dept_readonly',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Create read-only view EMP_DEPT_RO', sql: `CREATE OR REPLACE VIEW emp_dept_ro AS\nSELECT e.ename, d.dname\nFROM emp e\nJOIN dept d ON e.deptno = d.deptno\nWITH READ ONLY CONSTRAINT emp_dept_readonly;` },
-            { label: 'Query EMP_DEPT_RO', sql: `SELECT * FROM emp_dept_ro;` }
+            { label: 'Create read-only view EMP_DEPT', sql: `CREATE OR REPLACE VIEW emp_dept AS\nSELECT empno, deptno\nFROM emp\nWITH READ ONLY CONSTRAINT emp_dept_readonly;` },
+            { label: 'Query EMP_DEPT', sql: `SELECT * FROM emp_dept;` }
           ]
         },
         {
@@ -952,15 +995,14 @@
         },
         {
           id: 't8_q4', task: 8, taskName: 'Task 8: Views', qNum: '8.4',
-          question: 'Execute DML commands on a view and drop the view.',
-          keywords: 'dml on view insert update delete drop view my_view',
+          question: 'Execute DML commands (INSERT, UPDATE, DELETE) on EMP_VIEW and drop the view.',
+          keywords: 'dml on view insert update delete drop view emp_view 7525 scott',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Create updatable view MY_VIEW', sql: `CREATE OR REPLACE VIEW my_view AS\nSELECT empno, ename, job, mgr, deptno, sal, commission, dob FROM emp;` },
-            { label: 'INSERT through MY_VIEW', sql: `INSERT INTO my_view VALUES (8000, 'Grant2', 'ExeHead', NULL, 10, 19000, 200, TO_DATE('19-DEC-90','DD-MON-YY'));` },
-            { label: 'UPDATE through MY_VIEW', sql: `UPDATE my_view SET sal = 15000 WHERE empno = 8000;` },
-            { label: 'DELETE through MY_VIEW', sql: `DELETE FROM my_view WHERE empno = 8000;` },
-            { label: 'Drop MY_VIEW', sql: `DROP VIEW my_view;` }
+            { label: 'INSERT through EMP_VIEW', sql: `INSERT INTO emp_view VALUES (7525, 'scott', 10000);` },
+            { label: 'UPDATE through EMP_VIEW', sql: `UPDATE emp_view SET sal = 15000 WHERE sal < 11000;` },
+            { label: 'DELETE through EMP_VIEW', sql: `DELETE FROM emp_view WHERE empno = 7525;` },
+            { label: 'Drop EMP_VIEW', sql: `DROP VIEW emp_view;` }
           ]
         },
 
@@ -1059,156 +1101,146 @@
         },
         {
           id: 't9_q11', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.11',
-          question: 'PL/SQL: Retrieve employee name, join date, and designation by employee ID.',
-          keywords: 'plsql retrieve name join date designation employee_id',
-          tables_needed: ['EMPLOYEES'],
+          question: 'PL/SQL: Retrieve employee name, join date (DOJ), and designation (JOB) from EMP by EMPNO.',
+          keywords: 'plsql retrieve name join date doj designation job emp empno',
+          tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Run PL/SQL block (change v_id as needed)', sql: `DECLARE\n  v_id       employees.employee_id%TYPE := 193;\n  v_name     VARCHAR2(25);\n  v_joindate DATE;\n  v_dsgn     employees.job_id%TYPE;\nBEGIN\n  SELECT last_name, hire_date, job_id\n  INTO v_name, v_joindate, v_dsgn\n  FROM employees\n  WHERE employee_id = v_id;\n\n  DBMS_OUTPUT.PUT_LINE('Name: ' || v_name || ' | Join Date: ' || v_joindate || ' | Designation: ' || v_dsgn);\nEND;` }
+            { label: 'Run PL/SQL block (e.g. empno = 7369)', sql: `DECLARE\n  name     VARCHAR2(25);\n  joindate DATE;\n  dsgn     emp.job%TYPE;\nBEGIN\n  SELECT ename, doj, job\n  INTO name, joindate, dsgn\n  FROM emp\n  WHERE empno = &empno;\n\n  DBMS_OUTPUT.PUT_LINE('Name:' || name || ' Join Date:' || joindate || ' Designation:' || dsgn);\nEND;` }
           ]
         },
         {
           id: 't9_q12', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.12',
-          question: 'PL/SQL: Calculate tax for an employee based on salary brackets.',
-          keywords: 'plsql calculate tax employee salary if elsif else',
-          tables_needed: ['EMPLOYEES'],
+          question: 'PL/SQL: Calculate tax for an employee from EMP based on salary brackets.',
+          keywords: 'plsql calculate tax employee salary if elsif else emp empno',
+          tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Run PL/SQL tax calculation block', sql: `DECLARE\n  v_id   employees.employee_id%TYPE := 101;\n  v_sal  NUMBER(8);\n  v_tax  NUMBER(8,2);\n  v_name VARCHAR2(25);\nBEGIN\n  SELECT salary, last_name\n  INTO v_sal, v_name\n  FROM employees\n  WHERE employee_id = v_id;\n\n  IF v_sal < 10000 THEN\n    v_tax := v_sal * 0.10;\n  ELSIF v_sal BETWEEN 10000 AND 20000 THEN\n    v_tax := v_sal * 0.20;\n  ELSE\n    v_tax := v_sal * 0.30;\n  END IF;\n\n  DBMS_OUTPUT.PUT_LINE('Name: ' || v_name || ' | Salary: ' || v_sal || ' | Tax: ' || v_tax);\nEND;` }
+            { label: 'Run PL/SQL tax calculation block (e.g. empno = 7000)', sql: `DECLARE\n  v_sal  NUMBER(8);\n  v_tax  NUMBER(8,3);\n  v_name VARCHAR2(25);\nBEGIN\n  SELECT sal, ename\n  INTO v_sal, v_name\n  FROM emp\n  WHERE empno = &empno;\n\n  IF v_sal < 10000 THEN\n    v_tax := v_sal * 0.1;\n  ELSIF v_sal BETWEEN 10000 AND 20000 THEN\n    v_tax := v_sal * 0.2;\n  ELSE\n    v_tax := v_sal * 0.3;\n  END IF;\n\n  DBMS_OUTPUT.PUT_LINE('Name:' || v_name || ' Salary:' || v_sal || ' Tax:' || v_tax);\nEND;` }
           ]
         },
         {
           id: 't9_q13', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.13',
-          question: 'PL/SQL Cursor: Display top 10 employee details based on salary.',
-          keywords: 'plsql cursor top 10 employee details salary desc rowtype fetch',
-          tables_needed: ['EMPLOYEES'],
+          question: 'PL/SQL Cursor: Display top 10 employee details from EMP based on salary.',
+          keywords: 'plsql cursor top 10 employee details salary desc rowtype fetch emp_cursor',
+          tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Run PL/SQL cursor block', sql: `DECLARE\n  CURSOR c_emp_cursor IS\n    SELECT employee_id, last_name, salary\n    FROM employees\n    ORDER BY salary DESC;\n  v_rec c_emp_cursor%ROWTYPE;\n  v_i   NUMBER(3) := 0;\nBEGIN\n  OPEN c_emp_cursor;\n  LOOP\n    FETCH c_emp_cursor INTO v_rec;\n    EXIT WHEN c_emp_cursor%NOTFOUND OR v_i >= 10;\n    v_i := v_i + 1;\n    DBMS_OUTPUT.PUT_LINE(v_rec.employee_id || '  ' || v_rec.last_name || '  ' || v_rec.salary);\n  END LOOP;\n  CLOSE c_emp_cursor;\nEND;` }
+            { label: 'Run PL/SQL top 10 cursor block', sql: `DECLARE\n  CURSOR emp_cursor IS\n    SELECT empno, ename, sal\n    FROM emp\n    ORDER BY sal DESC;\n  rec emp_cursor%ROWTYPE;\n  i   NUMBER(3) := 0;\nBEGIN\n  OPEN emp_cursor;\n  LOOP\n    i := i + 1;\n    FETCH emp_cursor INTO rec;\n    EXIT WHEN emp_cursor%NOTFOUND OR i > 10;\n    DBMS_OUTPUT.PUT_LINE(rec.empno || ' ' || rec.ename || ' ' || rec.sal);\n  END LOOP;\n  CLOSE emp_cursor;\nEND;` }
           ]
         },
         {
           id: 't9_q14', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.14',
-          question: 'PL/SQL Cursor: Update commission for employees with salary < 2000 by adding 1000.',
-          keywords: 'plsql cursor update commission salary less than 2000 adding 1000',
-          tables_needed: ['EMPLOYEES'],
+          question: 'PL/SQL Cursor: Update commission for all employees in EMP with salary < 5000 by adding 1000.',
+          keywords: 'plsql cursor update commission salary less than 5000 adding 1000 emp c_emp',
+          tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Run PL/SQL cursor update block', sql: `DECLARE\n  CURSOR c_emp IS\n    SELECT employee_id, salary, NVL(commission_pct, 0) AS comm_pct\n    FROM employees\n    WHERE salary < 2000;\n  v_emp      c_emp%ROWTYPE;\n  v_new_comm NUMBER(4,2);\nBEGIN\n  OPEN c_emp;\n  LOOP\n    FETCH c_emp INTO v_emp;\n    EXIT WHEN c_emp%NOTFOUND;\n\n    v_new_comm := ROUND(((v_emp.salary * v_emp.comm_pct) + 1000) / v_emp.salary, 2);\n\n    UPDATE employees\n    SET commission_pct = v_new_comm\n    WHERE employee_id = v_emp.employee_id;\n\n    DBMS_OUTPUT.PUT_LINE('Emp ' || v_emp.employee_id || ': Commission updated from ' || v_emp.comm_pct || ' to ' || v_new_comm);\n  END LOOP;\n  CLOSE c_emp;\nEND;` }
+            { label: 'Run PL/SQL commission update block', sql: `DECLARE\n  CURSOR c_emp IS\n    SELECT empno, sal, commission FROM emp;\n  v_old_comm NUMBER;\n  v_new_comm NUMBER;\nBEGIN\n  FOR r IN c_emp LOOP\n    IF r.commission IS NULL THEN\n      v_old_comm := 0;\n    ELSE\n      v_old_comm := r.commission;\n    END IF;\n\n    v_new_comm := v_old_comm + 1000;\n\n    IF r.sal < 5000 THEN\n      UPDATE emp\n      SET commission = v_new_comm\n      WHERE empno = r.empno;\n\n      DBMS_OUTPUT.PUT_LINE('Commission updated from ' || v_old_comm || ' to ' || v_new_comm || ' for empno ' || r.empno);\n    END IF;\n  END LOOP;\nEND;` }
           ]
         },
 
         // ==================== TASK 10: TCL COMMANDS ====================
         {
           id: 't10_q1', task: 10, taskName: 'Task 10: TCL', qNum: '10.1',
-          question: 'Execute COMMIT command.',
-          keywords: 'tcl commit transaction control',
-          tables_needed: ['STUDENT'],
+          question: 'Create EMP table, insert records, update with COMMIT, and test ROLLBACK.',
+          keywords: 'tcl create table emp mgrid insert update commit rollback 101 ravi 102 sita',
+          tables_needed: [],
           steps: [
-            { label: 'Commit current transaction', sql: `COMMIT;` }
+            { label: 'Create EMP table for TCL', sql: `CREATE TABLE emp (\n  empno  NUMBER(6),\n  ename  VARCHAR2(20),\n  job    VARCHAR2(10),\n  mgrid  NUMBER(6),\n  deptno NUMBER(3),\n  sal    NUMBER(7,2)\n);` },
+            { label: 'Describe EMP structure', sql: `DESC emp;` },
+            { label: 'Insert Ravi (101)', sql: `INSERT INTO emp VALUES (101, 'Ravi', 'Manager', 1001, 10, 50000);` },
+            { label: 'Insert Sita (102)', sql: `INSERT INTO emp VALUES (102, 'Sita', 'Clerk', 1002, 20, 20000);` },
+            { label: 'Update Ravi salary to 55000', sql: `UPDATE emp SET sal = 55000 WHERE empno = 101;` },
+            { label: 'Commit changes', sql: `COMMIT;` },
+            { label: 'Update Sita salary to 3000', sql: `UPDATE emp SET sal = 3000 WHERE empno = 102;` },
+            { label: 'Rollback uncommitted update', sql: `ROLLBACK;` }
           ]
         },
         {
           id: 't10_q2', task: 10, taskName: 'Task 10: TCL', qNum: '10.2',
-          question: 'Execute ROLLBACK command.',
-          keywords: 'tcl rollback transaction control',
-          tables_needed: ['STUDENT'],
+          question: 'Use SAVEPOINT sp1 and execute partial ROLLBACK TO sp1 on EMP.',
+          keywords: 'tcl savepoint sp1 rollback to sp1 update emp 101 102 60000 25000',
+          tables_needed: [],
           steps: [
-            { label: 'Rollback uncommitted changes', sql: `ROLLBACK;` }
+            { label: 'Update Ravi salary to 60000', sql: `UPDATE emp SET sal = 60000 WHERE empno = 101;` },
+            { label: 'Create savepoint sp1', sql: `SAVEPOINT sp1;` },
+            { label: 'Update Sita salary to 25000', sql: `UPDATE emp SET sal = 25000 WHERE empno = 102;` },
+            { label: 'Rollback to sp1', sql: `ROLLBACK TO sp1;` }
           ]
         },
         {
           id: 't10_q3', task: 10, taskName: 'Task 10: TCL', qNum: '10.3',
-          question: 'Create a SAVEPOINT and ROLLBACK TO SAVEPOINT.',
-          keywords: 'tcl savepoint s_1 rollback to savepoint',
-          tables_needed: ['STUDENT'],
+          question: 'Use multiple savepoints (sp1, sp2), DELETE, ROLLBACK TO sp2, and final COMMIT.',
+          keywords: 'tcl multiple savepoints sp1 sp2 insert kiran 103 update delete rollback to sp2 commit',
+          tables_needed: [],
           steps: [
-            { label: 'Create savepoint s_1', sql: `SAVEPOINT s_1;` },
-            { label: 'Rollback to savepoint s_1', sql: `ROLLBACK TO s_1;` }
-          ]
-        },
-        {
-          id: 't10_q4', task: 10, taskName: 'Task 10: TCL', qNum: '10.4',
-          question: 'DML + Savepoint + Rollback workflow on STUDENT (uncheck Autocommit in APEX).',
-          keywords: 'tcl dml update delete savepoint rollback student workflow',
-          tables_needed: ['STUDENT'],
-          steps: [
-            { label: 'Update student 101', sql: `UPDATE student SET total = 350 WHERE sid = 101;` },
-            { label: 'Commit update', sql: `COMMIT;` },
-            { label: 'Create savepoint s_1', sql: `SAVEPOINT s_1;` },
-            { label: 'Delete student 102', sql: `DELETE FROM student WHERE sid = 102;` },
-            { label: 'Verify deletion', sql: `SELECT * FROM student;` },
-            { label: 'Rollback to s_1 (restores 102)', sql: `ROLLBACK TO s_1;` },
-            { label: 'Verify restoration', sql: `SELECT * FROM student;` }
-          ]
-        },
-        {
-          id: 't10_q5', task: 10, taskName: 'Task 10: TCL', qNum: '10.5',
-          question: 'Execute COMMIT, SAVEPOINT, and ROLLBACK TO SAVEPOINT inside a PL/SQL block.',
-          keywords: 'plsql tcl insert commit savepoint sp1 rollback student',
-          tables_needed: ['STUDENT'],
-          steps: [
-            { label: 'Run PL/SQL TCL block', sql: `DECLARE\n  rollno  student.sid%TYPE;\n  snm     student.sname%TYPE;\n  s_marks student.total%TYPE;\nBEGIN\n  rollno  := 301;\n  snm     := 'aman';\n  s_marks := 750;\n  INSERT INTO student VALUES (rollno, snm, s_marks);\n  DBMS_OUTPUT.PUT_LINE('First record inserted and committed.');\n  COMMIT;\n\n  SAVEPOINT sp1;\n\n  rollno  := 302;\n  snm     := 'ankur';\n  s_marks := 800;\n  INSERT INTO student VALUES (rollno, snm, s_marks);\n  DBMS_OUTPUT.PUT_LINE('Second record inserted, rolling back to sp1.');\n\n  ROLLBACK TO sp1;\nEND;` },
-            { label: 'Verify STUDENT (301 kept, 302 rolled back)', sql: `SELECT * FROM student;` }
+            { label: 'Insert Kiran (103)', sql: `INSERT INTO emp VALUES (103, 'Kiran', 'Analyst', 1003, 30, 40000);` },
+            { label: 'Create savepoint sp1', sql: `SAVEPOINT sp1;` },
+            { label: 'Increase dept 10 salary by 5000', sql: `UPDATE emp SET sal = sal + 5000 WHERE deptno = 10;` },
+            { label: 'Create savepoint sp2', sql: `SAVEPOINT sp2;` },
+            { label: 'Delete employee 102', sql: `DELETE FROM emp WHERE empno = 102;` },
+            { label: 'Rollback to sp2 (restores 102)', sql: `ROLLBACK TO sp2;` },
+            { label: 'Commit transaction', sql: `COMMIT;` }
           ]
         },
 
         // ==================== TASK 11: TRIGGERS, PROCEDURES & FUNCTIONS ====================
         {
-          id: 't11_q1', task: 11, taskName: 'Task 11: Triggers, Procs & Funcs', qNum: '11.1',
-          question: 'Create an AFTER UPDATE trigger displaying :OLD and :NEW employee name.',
-          keywords: 'trigger after update for each row old new ename employee name',
-          tables_needed: ['DEPT', 'EMP'],
+          id: 't11_q1', task: 11, taskName: 'Task 11: Triggers, Procs & Funcs', qNum: '11a',
+          question: 'Create an AFTER UPDATE trigger on EMP1 showing old and new employee name.',
+          keywords: 'trigger after update for each row old new ename emp1 t_ename',
+          tables_needed: ['EMP1'],
           steps: [
-            { label: 'Create trigger T_EMP_NAME', sql: `CREATE OR REPLACE TRIGGER t_emp_name\nAFTER UPDATE OF ename ON emp\nFOR EACH ROW\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('Name updated from ' || :OLD.ename || ' to ' || :NEW.ename);\nEND;` },
-            { label: 'Test trigger with UPDATE', sql: `UPDATE emp SET ename = 'Smith' WHERE empno = 7000;` }
+            { label: 'Create trigger T_ENAME on EMP1', sql: `CREATE OR REPLACE TRIGGER t_ename\nAFTER UPDATE OF ename ON emp1\nFOR EACH ROW\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('Name updated from ' || :OLD.ename || ' to ' || :NEW.ename);\nEND;` },
+            { label: 'Test trigger with UPDATE on EMP1', sql: `UPDATE emp1 SET ename = 'krishna' WHERE empno = 123;` }
           ]
         },
         {
-          id: 't11_q2', task: 11, taskName: 'Task 11: Triggers, Procs & Funcs', qNum: '11.2',
-          question: 'Create a PL/SQL procedure for INSERT (1), DELETE (2), and UPDATE (3) on EMP table.',
-          keywords: 'stored procedure proc_dml insert delete update case emp plsql',
-          tables_needed: ['DEPT', 'EMP'],
+          id: 't11_q2', task: 11, taskName: 'Task 11: Triggers, Procs & Funcs', qNum: '11b',
+          question: 'Create a PL/SQL procedure to insert (1), delete (2), and update (3) records in EMP2.',
+          keywords: 'stored procedure proc_dml insert delete update case emp2 plsql',
+          tables_needed: ['EMP2'],
           steps: [
-            { label: 'Create procedure PROC_DML', sql: `CREATE OR REPLACE PROCEDURE proc_dml (\n  p_id   emp.empno%TYPE,\n  p_sal  NUMBER,\n  p_case NUMBER\n) IS\nBEGIN\n  CASE p_case\n    WHEN 1 THEN\n      DBMS_OUTPUT.PUT_LINE('Insertion...');\n      INSERT INTO emp (empno, ename, job, deptno, sal)\n      VALUES (p_id, 'Franco', 'Clerk', 10, p_sal);\n    WHEN 2 THEN\n      DBMS_OUTPUT.PUT_LINE('Deletion...');\n      DELETE FROM emp WHERE empno = p_id;\n    WHEN 3 THEN\n      DBMS_OUTPUT.PUT_LINE('Updation...');\n      UPDATE emp SET sal = p_sal WHERE empno = p_id;\n  END CASE;\n  DBMS_OUTPUT.PUT_LINE('DML operation performed on ' || SQL%ROWCOUNT || ' row(s).');\nEND;` },
-            { label: 'Execute PROC_DML (1=Ins, 2=Del, 3=Upd)', sql: `BEGIN\n  proc_dml(7999, 8500, 1);\nEND;` }
+            { label: 'Create procedure PROC_DML on EMP2', sql: `CREATE OR REPLACE PROCEDURE proc_dml (\n  p_id   emp2.empno%TYPE,\n  p_sal  emp2.sal%TYPE,\n  p_case NUMBER\n) IS\nBEGIN\n  CASE p_case\n    WHEN 1 THEN\n      DBMS_OUTPUT.PUT_LINE('Insertion...');\n      INSERT INTO emp2(empno, ename, sal) VALUES (p_id, 'rama', p_sal);\n    WHEN 2 THEN\n      DBMS_OUTPUT.PUT_LINE('Deletion...');\n      DELETE FROM emp2 WHERE empno = p_id;\n    WHEN 3 THEN\n      DBMS_OUTPUT.PUT_LINE('Updation...');\n      UPDATE emp2 SET sal = p_sal WHERE empno = p_id;\n    ELSE\n      DBMS_OUTPUT.PUT_LINE('Invalid option. Use 1=Insert, 2=Delete, 3=Update.');\n      RETURN;\n  END CASE;\n  DBMS_OUTPUT.PUT_LINE('DML operation performed on ' || SQL%ROWCOUNT || ' row(s).');\nEND;` },
+            { label: 'Execute PROC_DML (1=Ins, 2=Del, 3=Upd)', sql: `DECLARE\n  v_id   emp2.empno%TYPE := &id;\n  v_sal  emp2.sal%TYPE   := &sal;\n  v_case NUMBER          := &case1or2or3;\nBEGIN\n  proc_dml(v_id, v_sal, v_case);\nEND;` }
           ]
         },
         {
-          id: 't11_q3', task: 11, taskName: 'Task 11: Triggers, Procs & Funcs', qNum: '11.3',
-          question: 'Create a PL/SQL function returning the total salary of a given department.',
-          keywords: 'plsql function func_dept return total sum salary department number',
-          tables_needed: ['EMPLOYEES'],
+          id: 't11_q3', task: 11, taskName: 'Task 11: Triggers, Procs & Funcs', qNum: '11c',
+          question: 'Create a PL/SQL function returning the total salary of a given department from EMP2.',
+          keywords: 'plsql function func_dept return total sum salary department number emp2',
+          tables_needed: ['EMP2'],
           steps: [
-            { label: 'Create function FUNC_DEPT', sql: `CREATE OR REPLACE FUNCTION func_dept (p_dept NUMBER)\nRETURN NUMBER IS\n  v_total NUMBER;\nBEGIN\n  SELECT SUM(salary) INTO v_total\n  FROM employees\n  WHERE department_id = p_dept;\n  RETURN NVL(v_total, 0);\nEND;` },
-            { label: 'Execute FUNC_DEPT for dept 90', sql: `DECLARE\n  v_dept  NUMBER := 90;\n  v_total NUMBER;\nBEGIN\n  v_total := func_dept(v_dept);\n  DBMS_OUTPUT.PUT_LINE('Total salary in Department ' || v_dept || ' is ' || v_total);\nEND;` }
+            { label: 'Create function FUNC_DEPT on EMP2', sql: `CREATE OR REPLACE FUNCTION func_dept (d_no NUMBER)\nRETURN NUMBER IS\n  d_total NUMBER;\nBEGIN\n  SELECT SUM(sal) INTO d_total\n  FROM emp2\n  WHERE deptno = d_no;\n  RETURN d_total;\nEND;` },
+            { label: 'Execute FUNC_DEPT (e.g. deptno = 10)', sql: `DECLARE\n  dno     NUMBER := &deptno;\n  d_total NUMBER;\nBEGIN\n  d_total := func_dept(dno);\n  DBMS_OUTPUT.PUT_LINE('Total salary in Department ' || dno || ' is ' || d_total);\nEND;` }
           ]
         },
 
         // ==================== TASK 12: EXCEPTIONS & PACKAGES ====================
         {
-          id: 't12_q1', task: 12, taskName: 'Task 12: Exceptions & Packages', qNum: '12.1',
-          question: 'Handle predefined exceptions (NO_DATA_FOUND, TOO_MANY_ROWS, OTHERS) in PL/SQL.',
-          keywords: 'predefined exception no_data_found too_many_rows others plsql',
-          tables_needed: ['EMPLOYEES'],
+          id: 't12_q1', task: 12, taskName: 'Task 12: Exceptions & Packages', qNum: '12a',
+          question: 'Handle predefined exceptions (NO_DATA_FOUND, TOO_MANY_ROWS, OTHERS) on EMP.',
+          keywords: 'predefined exception no_data_found too_many_rows others emp plsql',
+          tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Run predefined exception block', sql: `DECLARE\n  v_id   NUMBER(6) := 210;\n  v_sal  employees.salary%TYPE;\n  v_name employees.last_name%TYPE;\n  v_job  employees.job_id%TYPE;\nBEGIN\n  SELECT last_name, salary INTO v_name, v_sal\n  FROM employees WHERE employee_id = v_id;\n  DBMS_OUTPUT.PUT_LINE(v_name || '''s salary is ' || v_sal);\n\n  SELECT job_id INTO v_job\n  FROM employees WHERE last_name = v_name;\n  DBMS_OUTPUT.PUT_LINE(v_name || '''s job is ' || v_job);\nEXCEPTION\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE('No employee with ID: ' || v_id);\n  WHEN TOO_MANY_ROWS THEN\n    DBMS_OUTPUT.PUT_LINE('Many employees with Name: ' || v_name);\n  WHEN OTHERS THEN\n    DBMS_OUTPUT.PUT_LINE('Error: ' || SQLERRM);\nEND;` }
+            { label: 'Run predefined exception block (e.g. empno = 7000 or 1345)', sql: `DECLARE\n  v_id   NUMBER(6) := &empno;\n  v_sal  emp.sal%TYPE;\n  v_name emp.ename%TYPE;\n  v_job  emp.job%TYPE;\nBEGIN\n  SELECT ename, sal INTO v_name, v_sal\n  FROM emp WHERE empno = v_id;\n  DBMS_OUTPUT.PUT_LINE(v_name || q'['s salary is ]' || v_sal);\n\n  SELECT job INTO v_job\n  FROM emp WHERE ename = v_name;\n  DBMS_OUTPUT.PUT_LINE(v_name || q'['s job is ]' || v_job);\nEXCEPTION\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE('No employee with ID:' || v_id);\n  WHEN TOO_MANY_ROWS THEN\n    DBMS_OUTPUT.PUT_LINE('Many employees with Name:' || v_name);\n  WHEN OTHERS THEN\n    DBMS_OUTPUT.PUT_LINE('Some other error occurred');\nEND;` }
           ]
         },
         {
-          id: 't12_q2', task: 12, taskName: 'Task 12: Exceptions & Packages', qNum: '12.2',
-          question: 'Handle a user-defined exception when no rows are updated for a department.',
-          keywords: 'user defined exception raise e_nodept sql%notfound plsql',
-          tables_needed: ['EMPLOYEES'],
+          id: 't12_q2', task: 12, taskName: 'Task 12: Exceptions & Packages', qNum: '12b',
+          question: 'Handle a user-defined exception when no rows are updated for a department in EMP2.',
+          keywords: 'user defined exception raise e_nodept sql%notfound emp2 plsql',
+          tables_needed: ['EMP2'],
           steps: [
-            { label: 'Run user-defined exception block', sql: `DECLARE\n  v_dept   NUMBER := 500;\n  e_nodept EXCEPTION;\nBEGIN\n  UPDATE employees\n  SET salary = salary + 1050\n  WHERE department_id = v_dept;\n\n  IF SQL%NOTFOUND THEN\n    RAISE e_nodept;\n  ELSE\n    DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' row(s) updated.');\n  END IF;\nEXCEPTION\n  WHEN e_nodept THEN\n    DBMS_OUTPUT.PUT_LINE('No Department with ID: ' || v_dept);\nEND;` }
+            { label: 'Run user-defined exception block (e.g. deptno = 10 or 50)', sql: `DECLARE\n  v_dept   NUMBER := &deptno;\n  e_nodept EXCEPTION;\nBEGIN\n  UPDATE emp2\n  SET sal = sal + 1050\n  WHERE deptno = v_dept;\n\n  IF SQL%NOTFOUND THEN\n    RAISE e_nodept;\n  ELSE\n    DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' rows updated');\n  END IF;\nEXCEPTION\n  WHEN e_nodept THEN\n    DBMS_OUTPUT.PUT_LINE('No Department with ID:' || v_dept);\nEND;` }
           ]
         },
         {
-          id: 't12_q3', task: 12, taskName: 'Task 12: Exceptions & Packages', qNum: '12.3',
-          question: 'Create Package Specification, Package Body, and execute DML operations on STUDENT.',
-          keywords: 'package specification body pack_dml insert update delete retrieve student plsql',
-          tables_needed: ['STUDENT'],
+          id: 't12_q3', task: 12, taskName: 'Task 12: Exceptions & Packages', qNum: '12c',
+          question: 'Create Package Specification, Package Body, and execute DML operations on EMP2.',
+          keywords: 'package specification body pack_dml insert update delete retrieve emp2 plsql',
+          tables_needed: ['EMP2'],
           steps: [
-            { label: 'Create Package Specification', sql: `CREATE OR REPLACE PACKAGE pack_dml IS\n  PROCEDURE proc_dml(p_id NUMBER, choice NUMBER);\nEND pack_dml;` },
-            { label: 'Create Package Body', sql: `CREATE OR REPLACE PACKAGE BODY pack_dml IS\n  PROCEDURE proc_dml(p_id NUMBER, choice NUMBER) IS\n    v_name  VARCHAR2(20);\n    v_total NUMBER;\n  BEGIN\n    CASE choice\n      WHEN 1 THEN\n        DBMS_OUTPUT.PUT_LINE('Insertion...');\n        INSERT INTO student VALUES (p_id, 'Franco', 90);\n      WHEN 2 THEN\n        DBMS_OUTPUT.PUT_LINE('Deletion...');\n        DELETE FROM student WHERE sid = p_id;\n      WHEN 3 THEN\n        DBMS_OUTPUT.PUT_LINE('Updation...');\n        UPDATE student SET total = total + 1 WHERE sid = p_id;\n      WHEN 4 THEN\n        SELECT sname, total INTO v_name, v_total FROM student WHERE sid = p_id;\n        DBMS_OUTPUT.PUT_LINE('Total marks of ' || v_name || ' is ' || v_total);\n    END CASE;\n    DBMS_OUTPUT.PUT_LINE('Operation performed on ' || SQL%ROWCOUNT || ' row(s).');\n  END proc_dml;\nEND pack_dml;` },
-            { label: 'Execute Package (1=Ins, 2=Del, 3=Upd, 4=Sel)', sql: `BEGIN\n  pack_dml.proc_dml(101, 4);\nEND;` }
+            { label: 'Create Package Specification PACK_DML', sql: `CREATE OR REPLACE PACKAGE pack_dml IS\n  PROCEDURE proc_dml(p_id NUMBER, choice NUMBER);\nEND pack_dml;` },
+            { label: 'Create Package Body PACK_DML on EMP2', sql: `CREATE OR REPLACE PACKAGE BODY pack_dml IS\n  PROCEDURE proc_dml(p_id NUMBER, choice NUMBER) IS\n    v_name VARCHAR2(20);\n    v_sal  NUMBER;\n  BEGIN\n    CASE choice\n      WHEN 1 THEN\n        DBMS_OUTPUT.PUT_LINE('Insertion...');\n        INSERT INTO emp2 VALUES (p_id, 'Franco', 10, 3000);\n      WHEN 2 THEN\n        DBMS_OUTPUT.PUT_LINE('Deletion...');\n        DELETE FROM emp2 WHERE empno = p_id;\n      WHEN 3 THEN\n        DBMS_OUTPUT.PUT_LINE('Updation...');\n        UPDATE emp2 SET sal = sal + 100 WHERE empno = p_id;\n      WHEN 4 THEN\n        SELECT ename, sal INTO v_name, v_sal FROM emp2 WHERE empno = p_id;\n        DBMS_OUTPUT.PUT_LINE('Salary of ' || v_name || ' is ' || v_sal);\n    END CASE;\n    DBMS_OUTPUT.PUT_LINE('DML operation performed on ' || SQL%ROWCOUNT || ' rows');\n  END proc_dml;\nEND pack_dml;` },
+            { label: 'Execute PACK_DML (1=Ins, 2=Del, 3=Upd, 4=Sel)', sql: `BEGIN\n  pack_dml.proc_dml(&empno, &choice1or2or3or4);\nEND;` }
           ]
         }
       ];
@@ -1277,9 +1309,7 @@
       const cardState = {};
       QUERIES.forEach(q => {
         cardState[q.id] = {
-          tab: 'query',
-          editing: false,
-          editedSteps: q.steps.map(s => s.sql)
+          tab: 'query'
         };
       });
 
@@ -1393,7 +1423,7 @@
       /* =========================================================================
        * 8. STEP BLOCK RENDERER
        * ========================================================================= */
-      function renderStepBlock({ stepKey, index, label, sql, editable, cardId, stepIdx }) {
+      function renderStepBlock({ stepKey, index, label, sql, cardId, stepIdx }) {
         const isDone = completedSteps.has(stepKey);
         const stepNumber = index + 1;
         const headerBg = isDone ? 'bg-done' : 'bg-primary';
@@ -1418,10 +1448,7 @@
               >Copy</button>
             </div>
             <div class="p-3.5 bg-code overflow-x-auto">
-              ${editable
-                ? `<textarea data-action="edit-step" data-id="${escapeHtml(cardId)}" data-step-idx="${stepIdx}" rows="${Math.max(3, sql.split('\n').length + 1)}" class="sql-editor font-mono-code text-xs sm:text-[13px]">${escapeHtml(sql)}</textarea>`
-                : `<pre class="sql-pre font-mono-code text-xs sm:text-[13px] text-primary">${escapeHtml(sql)}</pre>`
-              }
+              <pre class="sql-pre font-mono-code text-xs sm:text-[13px] text-primary">${escapeHtml(sql)}</pre>
             </div>
           </div>
         `;
@@ -1466,8 +1493,6 @@
             ).join('')
           : `<span class="px-2 py-0.5 text-[11px] font-mono-code rounded border border-subtle bg-primary text-muted">No table required</span>`;
 
-        const isEdited = st.editedSteps.some((val, idx) => val !== q.steps[idx].sql);
-
         let tabBodyHtml = '';
         if (st.tab === 'query') {
           const stepsHtml = q.steps.map((s, idx) =>
@@ -1475,34 +1500,17 @@
               stepKey: `${q.id}:query:${idx}`,
               index: idx,
               label: s.label,
-              sql: st.editedSteps[idx],
-              editable: st.editing,
+              sql: s.sql,
               cardId: q.id,
               stepIdx: idx
             })
           ).join('');
 
           tabBodyHtml = `
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="mb-3">
               <span class="text-[11px] font-medium text-muted uppercase tracking-wider">
                 ${q.steps.length} ${q.steps.length === 1 ? 'Statement' : 'Separate Statements'} · Run 1 at a time
               </span>
-              <div class="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  data-action="toggle-edit"
-                  data-id="${q.id}"
-                  class="px-2.5 py-1 text-xs font-medium rounded-md border border-subtle bg-primary text-secondary hover-surface cursor-pointer"
-                >${st.editing ? 'Done Editing' : 'Edit'}</button>
-                ${isEdited ? `
-                  <button
-                    type="button"
-                    data-action="reset-edit"
-                    data-id="${q.id}"
-                    class="px-2.5 py-1 text-xs font-medium rounded-md border border-subtle bg-primary text-muted hover-surface cursor-pointer"
-                  >Reset</button>
-                ` : ''}
-              </div>
             </div>
             <div class="space-y-3">${stepsHtml}</div>
           `;
@@ -1521,7 +1529,6 @@
                 index: idx,
                 label: s.label,
                 sql: s.sql,
-                editable: false,
                 cardId: q.id,
                 stepIdx: idx
               })
@@ -1552,7 +1559,6 @@
                 index: idx,
                 label: s.label,
                 sql: s.sql,
-                editable: false,
                 cardId: q.id,
                 stepIdx: idx
               })
@@ -1564,7 +1570,6 @@
                 index: idx,
                 label: s.label,
                 sql: s.sql,
-                editable: false,
                 cardId: q.id,
                 stepIdx: idx
               })
@@ -1626,7 +1631,7 @@
           </div>
 
           <div class="px-4 sm:px-5 py-2.5 border-b border-subtle bg-primary flex flex-wrap items-center gap-1.5">
-            ${tabBtn('query', 'Query')}
+            ${tabBtn('query', 'Query / Solution')}
             ${tabBtn('fresh', 'Fresh Setup')}
             ${tabBtn('reset', 'Table Exists (Reset)')}
           </div>
@@ -1677,13 +1682,6 @@
         if (action === 'switch-tab') {
           cardState[id].tab = btn.dataset.tab;
           reRenderSingleCard(id);
-        } else if (action === 'toggle-edit') {
-          cardState[id].editing = !cardState[id].editing;
-          reRenderSingleCard(id);
-        } else if (action === 'reset-edit') {
-          cardState[id].editedSteps = q.steps.map(s => s.sql);
-          reRenderSingleCard(id);
-          showToast('Reset to default');
         } else if (action === 'copy-step') {
           const stepKey = btn.dataset.stepKey;
           const stepIdx = Number(btn.dataset.stepIdx);
@@ -1692,7 +1690,7 @@
 
           let sqlToCopy = '';
           if (mode === 'query') {
-            sqlToCopy = cardState[id].editedSteps[stepIdx];
+            sqlToCopy = q.steps[stepIdx].sql;
           } else if (mode === 'fresh') {
             sqlToCopy = getFreshSetupSteps(q.tables_needed)[stepIdx].sql;
           } else if (mode === 'trunc') {
@@ -1704,16 +1702,6 @@
           completedSteps.add(stepKey);
           copyText(sqlToCopy, null);
           reRenderSingleCard(id);
-        }
-      });
-
-      cardsContainer.addEventListener('input', (e) => {
-        const ta = e.target.closest('textarea[data-action="edit-step"]');
-        if (!ta) return;
-        const id = ta.dataset.id;
-        const idx = Number(ta.dataset.stepIdx);
-        if (cardState[id]) {
-          cardState[id].editedSteps[idx] = ta.value;
         }
       });
 
@@ -1862,7 +1850,7 @@
       });
 
       /* =========================================================================
-       * 13. THEME TOGGLE (Synced with SL & Java Portals)
+       * 13. THEME TOGGLE
        * ========================================================================= */
       const themeToggleBtn = document.getElementById('themeToggleBtn');
       const themeIconSun = document.getElementById('themeIconSun');

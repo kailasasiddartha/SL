@@ -882,16 +882,6 @@
             { label: 'Display records in EMPLOYEE', sql: `SELECT * FROM employee;` }
           ]
         },
-        {
-          id: 't6_q8', task: 6, taskName: 'Task 6: Nested Queries', qNum: '6.8',
-          question: 'Create table MANAGER_EMP from EMP holding only manager details.',
-          keywords: 'create table manager from emp ctas where job like manager',
-          tables_needed: ['DEPT', 'EMP'],
-          steps: [
-            { label: 'Create MANAGER_EMP from EMP', sql: `CREATE TABLE manager_emp AS\nSELECT * FROM emp\nWHERE job LIKE '%Manager%';` },
-            { label: 'Verify MANAGER_EMP rows', sql: `SELECT * FROM manager_emp;` }
-          ]
-        },
 
         // ==================== TASK 7: JOINS & SET OPERATORS ====================
         {
@@ -999,112 +989,19 @@
         },
         {
           id: 't8_q4', task: 8, taskName: 'Task 8: Views', qNum: '8.4',
-          question: 'Execute DML commands (INSERT, DELETE, UPDATE) on EMP_VIEW and drop the view.',
-          keywords: 'dml on view insert delete update drop view emp_view 7525 scott 7900',
+          question: 'Execute the DML commands (INSERT, DELETE, UPDATE) on the views created.',
+          keywords: 'dml on view insert delete update emp_view 7525 scott 7900',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
             { label: 'INSERT through EMP_VIEW', sql: `INSERT INTO emp_view VALUES (7525, 'scott', 10000);` },
-            { label: 'DELETE through EMP_VIEW (empno = 7900 or 7525)', sql: `DELETE FROM emp_view WHERE empno = 7900;` },
-            { label: 'UPDATE through EMP_VIEW', sql: `UPDATE emp_view SET sal = 15000 WHERE sal < 11000;` },
-            { label: 'Drop EMP_VIEW', sql: `DROP VIEW emp_view;` }
+            { label: 'DELETE through EMP_VIEW (empno = 7900)', sql: `DELETE FROM emp_view WHERE empno = 7900;` },
+            { label: 'UPDATE through EMP_VIEW', sql: `UPDATE emp_view SET sal = 15000 WHERE sal < 11000;` }
           ]
         },
 
-        // ==================== TASK 9: INDEXES, SEQUENCES & PL/SQL ====================
+        // ==================== TASK 9: PL/SQL & CURSORS ====================
         {
-          id: 't9_q1', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.1',
-          question: 'Create a function-based index on UPPER(ename).',
-          keywords: 'create index function based upper ename emp_index',
-          tables_needed: ['DEPT', 'EMP'],
-          steps: [
-            { label: 'Create function-based index', sql: `CREATE INDEX emp_index ON emp (UPPER(ename));` }
-          ]
-        },
-        {
-          id: 't9_q2', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.2',
-          question: 'Create an index during table creation using USING INDEX.',
-          keywords: 'create table using index primary key emp2 emp_idx',
-          tables_needed: [],
-          steps: [
-            { label: 'Create EMP2 with named PK index', sql: `CREATE TABLE emp2 (\n  empno NUMBER(6) PRIMARY KEY USING INDEX (CREATE INDEX emp_idx ON emp2(empno)),\n  ename VARCHAR2(20),\n  job   VARCHAR2(20)\n);` }
-          ]
-        },
-        {
-          id: 't9_q3', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.3',
-          question: 'Create a table with a default primary key index.',
-          keywords: 'default primary key index emp3 create table',
-          tables_needed: [],
-          steps: [
-            { label: 'Create EMP3 with default PK index', sql: `CREATE TABLE emp3 (\n  empno NUMBER(6) PRIMARY KEY,\n  ename VARCHAR2(20),\n  job   VARCHAR2(10)\n);` }
-          ]
-        },
-        {
-          id: 't9_q4', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.4',
-          question: 'Display all indexes from USER_INDEXES.',
-          keywords: 'display user_indexes index_name table_name',
-          tables_needed: [],
-          steps: [
-            { label: 'Query USER_INDEXES', sql: `SELECT index_name, table_name\nFROM user_indexes;` }
-          ]
-        },
-        {
-          id: 't9_q5', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.5',
-          question: 'Display indexed columns for EMPLOYEES from USER_IND_COLUMNS.',
-          keywords: 'display user_ind_columns column_name index_name employees',
-          tables_needed: ['EMPLOYEES'],
-          steps: [
-            { label: 'Query USER_IND_COLUMNS', sql: `SELECT table_name, index_name, column_name\nFROM user_ind_columns\nWHERE table_name = 'EMPLOYEES';` }
-          ]
-        },
-        {
-          id: 't9_q6', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.6',
-          question: 'Drop an index (emp_index).',
-          keywords: 'drop index emp_index',
-          tables_needed: ['DEPT', 'EMP'],
-          steps: [
-            { label: 'Drop EMP_INDEX', sql: `DROP INDEX emp_index;` }
-          ]
-        },
-        {
-          id: 't9_q7', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.7',
-          question: 'Create a Sequence starting at 50, incrementing by 10, maxvalue 100, nocache.',
-          keywords: 'create sequence my_seq start with increment by maxvalue nocache',
-          tables_needed: [],
-          steps: [
-            { label: 'Create MY_SEQ sequence', sql: `CREATE SEQUENCE my_seq\nSTART WITH 50\nINCREMENT BY 10\nMAXVALUE 100\nNOCACHE;` }
-          ]
-        },
-        {
-          id: 't9_q8', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.8',
-          question: 'Fetch NEXTVAL and CURRVAL from a Sequence.',
-          keywords: 'sequence nextval currval dual my_seq',
-          tables_needed: [],
-          steps: [
-            { label: 'Fetch NEXTVAL', sql: `SELECT my_seq.NEXTVAL FROM dual;` },
-            { label: 'Fetch CURRVAL', sql: `SELECT my_seq.CURRVAL FROM dual;` }
-          ]
-        },
-        {
-          id: 't9_q9', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.9',
-          question: 'Insert a record into DEPT using a Sequence.',
-          keywords: 'insert into dept using sequence my_seq nextval',
-          tables_needed: ['DEPT'],
-          steps: [
-            { label: 'Insert using MY_SEQ.NEXTVAL', sql: `INSERT INTO dept VALUES (my_seq.NEXTVAL, 'Support', 'DEL');` },
-            { label: 'Verify DEPT rows', sql: `SELECT * FROM dept;` }
-          ]
-        },
-        {
-          id: 't9_q10', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.10',
-          question: 'Drop a Sequence (my_seq).',
-          keywords: 'drop sequence my_seq',
-          tables_needed: [],
-          steps: [
-            { label: 'Drop MY_SEQ sequence', sql: `DROP SEQUENCE my_seq;` }
-          ]
-        },
-        {
-          id: 't9_q11', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.11',
+          id: 't9_q1', task: 9, taskName: 'Task 9: PL/SQL & Cursors', qNum: '9.1',
           question: 'Write a PL/SQL code to retrieve the employee name, hire date (DOJ), and designation (JOB) of an employee whose number is given as input.',
           keywords: 'plsql retrieve name hire date join date doj designation job emp empno id',
           tables_needed: ['DEPT', 'EMP'],
@@ -1113,7 +1010,7 @@
           ]
         },
         {
-          id: 't9_q12', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.12',
+          id: 't9_q2', task: 9, taskName: 'Task 9: PL/SQL & Cursors', qNum: '9.2',
           question: 'Write a PL/SQL code to calculate tax of an employee.',
           keywords: 'plsql calculate tax employee salary if elsif else emp empno id',
           tables_needed: ['DEPT', 'EMP'],
@@ -1122,7 +1019,7 @@
           ]
         },
         {
-          id: 't9_q13', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.13',
+          id: 't9_q3', task: 9, taskName: 'Task 9: PL/SQL & Cursors', qNum: '9.3',
           question: 'Write a PL/SQL program to display top ten employee details based on salary using cursors.',
           keywords: 'plsql cursor top 10 ten employee details salary desc rowtype fetch c_emp_cursor',
           tables_needed: ['DEPT', 'EMP'],
@@ -1131,7 +1028,7 @@
           ]
         },
         {
-          id: 't9_q14', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.14',
+          id: 't9_q4', task: 9, taskName: 'Task 9: PL/SQL & Cursors', qNum: '9.4',
           question: 'Write a PL/SQL program to update the commission values for all employees with salary less than 2000 by adding 1000 to the existing values.',
           keywords: 'plsql update commission comm salary less than 2000 adding 1000 nvl emp',
           tables_needed: ['DEPT', 'EMP'],

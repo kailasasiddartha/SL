@@ -475,7 +475,8 @@
           keywords: 'not null default 5000 sal modify constraint emp alter table ddl',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Modify SAL with DEFAULT 5000 & NOT NULL', sql: `ALTER TABLE emp MODIFY sal DEFAULT 5000 NOT NULL;` }
+            { label: 'Modify SAL with DEFAULT 5000 & NOT NULL', sql: `ALTER TABLE emp MODIFY sal DEFAULT 5000 NOT NULL;` },
+            { label: 'Describe EMP structure', sql: `DESC emp;` }
           ]
         },
         {
@@ -498,6 +499,8 @@
           steps: [
             { label: 'Create EMP1 as copy of EMP', sql: `CREATE TABLE emp1 AS SELECT * FROM emp;` },
             { label: 'Create EMP2 as copy of EMP', sql: `CREATE TABLE emp2 AS SELECT * FROM emp;` },
+            { label: 'Describe EMP1 structure', sql: `DESC emp1;` },
+            { label: 'Describe EMP2 structure', sql: `DESC emp2;` },
             { label: 'Drop EMP1 table', sql: `DROP TABLE emp1;` },
             { label: 'Truncate EMP2 table', sql: `TRUNCATE TABLE emp2;` }
           ]
@@ -577,7 +580,8 @@
           steps: [
             { label: 'Delete child rows in EMP (deptno 10)', sql: `DELETE FROM emp WHERE deptno = 10;` },
             { label: 'Delete parent row in DEPT (deptno 10)', sql: `DELETE FROM dept WHERE deptno = 10;` },
-            { label: 'Delete EMP row where empno = 7599 (variation)', sql: `DELETE FROM emp WHERE empno = 7599;` }
+            { label: 'Delete EMP row where empno = 7599 (variation)', sql: `DELETE FROM emp WHERE empno = 7599;` },
+            { label: 'Verify remaining EMP rows', sql: `SELECT * FROM emp;` }
           ]
         },
 
@@ -966,11 +970,11 @@
         // ==================== TASK 8: VIEWS ====================
         {
           id: 't8_q1', task: 8, taskName: 'Task 8: Views', qNum: '8.1',
-          question: 'Create view EMP_VIEW for 10th department employees WITH CHECK OPTION.',
+          question: 'Create view EMP_VIEW displaying employee ID, name, and salary of employees in department 10.',
           keywords: 'create view emp_view 10th department with check option emp',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Create EMP_VIEW with CHECK OPTION', sql: `CREATE OR REPLACE VIEW emp_view AS\nSELECT empno, ename, sal\nFROM emp\nWHERE deptno = 10\nWITH CHECK OPTION;` },
+            { label: 'Create EMP_VIEW for dept 10', sql: `CREATE OR REPLACE VIEW emp_view AS\nSELECT empno, ename, sal\nFROM emp\nWHERE deptno = 10;` },
             { label: 'Query EMP_VIEW', sql: `SELECT * FROM emp_view;` }
           ]
         },
@@ -995,13 +999,13 @@
         },
         {
           id: 't8_q4', task: 8, taskName: 'Task 8: Views', qNum: '8.4',
-          question: 'Execute DML commands (INSERT, UPDATE, DELETE) on EMP_VIEW and drop the view.',
-          keywords: 'dml on view insert update delete drop view emp_view 7525 scott',
+          question: 'Execute DML commands (INSERT, DELETE, UPDATE) on EMP_VIEW and drop the view.',
+          keywords: 'dml on view insert delete update drop view emp_view 7525 scott 7900',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
             { label: 'INSERT through EMP_VIEW', sql: `INSERT INTO emp_view VALUES (7525, 'scott', 10000);` },
+            { label: 'DELETE through EMP_VIEW (empno = 7900 or 7525)', sql: `DELETE FROM emp_view WHERE empno = 7900;` },
             { label: 'UPDATE through EMP_VIEW', sql: `UPDATE emp_view SET sal = 15000 WHERE sal < 11000;` },
-            { label: 'DELETE through EMP_VIEW', sql: `DELETE FROM emp_view WHERE empno = 7525;` },
             { label: 'Drop EMP_VIEW', sql: `DROP VIEW emp_view;` }
           ]
         },
@@ -1101,38 +1105,38 @@
         },
         {
           id: 't9_q11', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.11',
-          question: 'PL/SQL: Retrieve employee name, join date (DOJ), and designation (JOB) from EMP by EMPNO.',
-          keywords: 'plsql retrieve name join date doj designation job emp empno',
+          question: 'Write a PL/SQL code to retrieve the employee name, hire date (DOJ), and designation (JOB) of an employee whose number is given as input.',
+          keywords: 'plsql retrieve name hire date join date doj designation job emp empno id',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Run PL/SQL block (e.g. empno = 7369)', sql: `DECLARE\n  name     VARCHAR2(25);\n  joindate DATE;\n  dsgn     emp.job%TYPE;\nBEGIN\n  SELECT ename, doj, job\n  INTO name, joindate, dsgn\n  FROM emp\n  WHERE empno = &empno;\n\n  DBMS_OUTPUT.PUT_LINE('Name:' || name || ' Join Date:' || joindate || ' Designation:' || dsgn);\nEND;` }
+            { label: 'Run PL/SQL block (e.g. id = 7788)', sql: `DECLARE\n  v_name     VARCHAR2(25);\n  v_joindate DATE;\n  v_dsgn     emp.job%TYPE;\nBEGIN\n  SELECT ename, doj, job\n  INTO v_name, v_joindate, v_dsgn\n  FROM emp\n  WHERE empno = &id;\n\n  DBMS_OUTPUT.PUT_LINE('Employee Name: ' || v_name);\n  DBMS_OUTPUT.PUT_LINE('Hire Date: ' || v_joindate);\n  DBMS_OUTPUT.PUT_LINE('Designation: ' || v_dsgn);\nEND;` }
           ]
         },
         {
           id: 't9_q12', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.12',
-          question: 'PL/SQL: Calculate tax for an employee from EMP based on salary brackets.',
-          keywords: 'plsql calculate tax employee salary if elsif else emp empno',
+          question: 'Write a PL/SQL code to calculate tax of an employee.',
+          keywords: 'plsql calculate tax employee salary if elsif else emp empno id',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Run PL/SQL tax calculation block (e.g. empno = 7000)', sql: `DECLARE\n  v_sal  NUMBER(8);\n  v_tax  NUMBER(8,3);\n  v_name VARCHAR2(25);\nBEGIN\n  SELECT sal, ename\n  INTO v_sal, v_name\n  FROM emp\n  WHERE empno = &empno;\n\n  IF v_sal < 10000 THEN\n    v_tax := v_sal * 0.1;\n  ELSIF v_sal BETWEEN 10000 AND 20000 THEN\n    v_tax := v_sal * 0.2;\n  ELSE\n    v_tax := v_sal * 0.3;\n  END IF;\n\n  DBMS_OUTPUT.PUT_LINE('Name:' || v_name || ' Salary:' || v_sal || ' Tax:' || v_tax);\nEND;` }
+            { label: 'Run PL/SQL tax calculation block (e.g. id = 7000)', sql: `DECLARE\n  v_sal  NUMBER(8);\n  v_tax  NUMBER(8,3);\n  v_name VARCHAR2(25);\nBEGIN\n  SELECT sal, ename\n  INTO v_sal, v_name\n  FROM emp\n  WHERE empno = &id;\n\n  IF v_sal < 10000 THEN\n    v_tax := v_sal * 0.1;\n  ELSIF v_sal BETWEEN 10000 AND 20000 THEN\n    v_tax := v_sal * 0.2;\n  ELSE\n    v_tax := v_sal * 0.3;\n  END IF;\n\n  DBMS_OUTPUT.PUT_LINE('Name: ' || v_name || ' Salary: ' || v_sal || ' Tax: ' || v_tax);\nEND;` }
           ]
         },
         {
           id: 't9_q13', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.13',
-          question: 'PL/SQL Cursor: Display top 10 employee details from EMP based on salary.',
-          keywords: 'plsql cursor top 10 employee details salary desc rowtype fetch emp_cursor',
+          question: 'Write a PL/SQL program to display top ten employee details based on salary using cursors.',
+          keywords: 'plsql cursor top 10 ten employee details salary desc rowtype fetch c_emp_cursor',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Run PL/SQL top 10 cursor block', sql: `DECLARE\n  CURSOR emp_cursor IS\n    SELECT empno, ename, sal\n    FROM emp\n    ORDER BY sal DESC;\n  rec emp_cursor%ROWTYPE;\n  i   NUMBER(3) := 0;\nBEGIN\n  OPEN emp_cursor;\n  LOOP\n    i := i + 1;\n    FETCH emp_cursor INTO rec;\n    EXIT WHEN emp_cursor%NOTFOUND OR i > 10;\n    DBMS_OUTPUT.PUT_LINE(rec.empno || ' ' || rec.ename || ' ' || rec.sal);\n  END LOOP;\n  CLOSE emp_cursor;\nEND;` }
+            { label: 'Run PL/SQL top 10 cursor block', sql: `DECLARE\n  CURSOR c_emp_cursor IS\n    SELECT empno, ename, sal\n    FROM emp\n    ORDER BY sal DESC;\n  v_rec c_emp_cursor%ROWTYPE;\n  v_i   NUMBER(3) := 0;\nBEGIN\n  OPEN c_emp_cursor;\n  LOOP\n    FETCH c_emp_cursor INTO v_rec;\n    v_i := v_i + 1;\n    EXIT WHEN c_emp_cursor%NOTFOUND OR v_i > 10;\n    DBMS_OUTPUT.PUT_LINE(v_rec.empno || ' ' || v_rec.ename || ' ' || v_rec.sal);\n  END LOOP;\n  CLOSE c_emp_cursor;\nEND;` }
           ]
         },
         {
           id: 't9_q14', task: 9, taskName: 'Task 9: Index, Seq & PL/SQL', qNum: '9.14',
-          question: 'PL/SQL Cursor: Update commission for all employees in EMP with salary < 5000 by adding 1000.',
-          keywords: 'plsql cursor update commission salary less than 5000 adding 1000 emp c_emp',
+          question: 'Write a PL/SQL program to update the commission values for all employees with salary less than 2000 by adding 1000 to the existing values.',
+          keywords: 'plsql update commission comm salary less than 2000 adding 1000 nvl emp',
           tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Run PL/SQL commission update block', sql: `DECLARE\n  CURSOR c_emp IS\n    SELECT empno, sal, commission FROM emp;\n  v_old_comm NUMBER;\n  v_new_comm NUMBER;\nBEGIN\n  FOR r IN c_emp LOOP\n    IF r.commission IS NULL THEN\n      v_old_comm := 0;\n    ELSE\n      v_old_comm := r.commission;\n    END IF;\n\n    v_new_comm := v_old_comm + 1000;\n\n    IF r.sal < 5000 THEN\n      UPDATE emp\n      SET commission = v_new_comm\n      WHERE empno = r.empno;\n\n      DBMS_OUTPUT.PUT_LINE('Commission updated from ' || v_old_comm || ' to ' || v_new_comm || ' for empno ' || r.empno);\n    END IF;\n  END LOOP;\nEND;` }
+            { label: 'Run PL/SQL commission update block', sql: `BEGIN\n  UPDATE emp\n  SET commission = NVL(commission, 0) + 1000\n  WHERE sal < 2000;\n\n  DBMS_OUTPUT.PUT_LINE('Commission updated successfully');\nEND;` }
           ]
         },
 
@@ -1140,16 +1144,16 @@
         {
           id: 't10_q1', task: 10, taskName: 'Task 10: TCL', qNum: '10.1',
           question: 'Create EMP table, insert records, update with COMMIT, and test ROLLBACK.',
-          keywords: 'tcl create table emp mgrid insert update commit rollback 101 ravi 102 sita',
+          keywords: 'tcl create table emp mgrid insert update commit rollback 101 ravi 102 sita 30000',
           tables_needed: [],
           steps: [
-            { label: 'Create EMP table for TCL', sql: `CREATE TABLE emp (\n  empno  NUMBER(6),\n  ename  VARCHAR2(20),\n  job    VARCHAR2(10),\n  mgrid  NUMBER(6),\n  deptno NUMBER(3),\n  sal    NUMBER(7,2)\n);` },
+            { label: 'Create EMP table for TCL', sql: `CREATE TABLE emp (\n  empno  NUMBER(6),\n  ename  VARCHAR2(20),\n  job    VARCHAR2(10),\n  mgrid  NUMBER(4),\n  deptno NUMBER(3),\n  sal    NUMBER(7,2)\n);` },
             { label: 'Describe EMP structure', sql: `DESC emp;` },
             { label: 'Insert Ravi (101)', sql: `INSERT INTO emp VALUES (101, 'Ravi', 'Manager', 1001, 10, 50000);` },
             { label: 'Insert Sita (102)', sql: `INSERT INTO emp VALUES (102, 'Sita', 'Clerk', 1002, 20, 20000);` },
             { label: 'Update Ravi salary to 55000', sql: `UPDATE emp SET sal = 55000 WHERE empno = 101;` },
             { label: 'Commit changes', sql: `COMMIT;` },
-            { label: 'Update Sita salary to 3000', sql: `UPDATE emp SET sal = 3000 WHERE empno = 102;` },
+            { label: 'Update Sita salary to 30000', sql: `UPDATE emp SET sal = 30000 WHERE empno = 102;` },
             { label: 'Rollback uncommitted update', sql: `ROLLBACK;` }
           ]
         },
@@ -1184,63 +1188,71 @@
         // ==================== TASK 11: TRIGGERS, PROCEDURES & FUNCTIONS ====================
         {
           id: 't11_q1', task: 11, taskName: 'Task 11: Triggers, Procs & Funcs', qNum: '11a',
-          question: 'Create an AFTER UPDATE trigger on EMP1 showing old and new employee name.',
-          keywords: 'trigger after update for each row old new ename emp1 t_ename',
-          tables_needed: ['EMP1'],
+          question: 'Write a trigger on EMP table that shows the old and new values of employee name when updating ENAME.',
+          keywords: 'trigger before update for each row old new ename emp emp_name_trigger',
+          tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Create trigger T_ENAME on EMP1', sql: `CREATE OR REPLACE TRIGGER t_ename\nAFTER UPDATE OF ename ON emp1\nFOR EACH ROW\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('Name updated from ' || :OLD.ename || ' to ' || :NEW.ename);\nEND;` },
-            { label: 'Test trigger with UPDATE on EMP1', sql: `UPDATE emp1 SET ename = 'krishna' WHERE empno = 123;` }
+            { label: 'Create trigger EMP_NAME_TRIGGER on EMP', sql: `CREATE OR REPLACE TRIGGER emp_name_trigger\nBEFORE UPDATE OF ename ON emp\nFOR EACH ROW\nBEGIN\n  DBMS_OUTPUT.PUT_LINE('Old Name: ' || :OLD.ename);\n  DBMS_OUTPUT.PUT_LINE('New Name: ' || :NEW.ename);\nEND;` },
+            { label: 'Test trigger with UPDATE on EMP', sql: `UPDATE emp\nSET ename = 'RAMESH'\nWHERE empno = 7788;` },
+            { label: 'Verify updated EMP row', sql: `SELECT empno, ename, sal, deptno\nFROM emp\nWHERE empno = 7788;` }
           ]
         },
         {
           id: 't11_q2', task: 11, taskName: 'Task 11: Triggers, Procs & Funcs', qNum: '11b',
-          question: 'Create a PL/SQL procedure to insert (1), delete (2), and update (3) records in EMP2.',
-          keywords: 'stored procedure proc_dml insert delete update case emp2 plsql',
-          tables_needed: ['EMP2'],
+          question: 'Write a PL/SQL procedure to insert (1), delete (2), and update (3) records in the EMP table.',
+          keywords: 'stored procedure emp_operations insert delete update emp plsql',
+          tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Create procedure PROC_DML on EMP2', sql: `CREATE OR REPLACE PROCEDURE proc_dml (\n  p_id   emp2.empno%TYPE,\n  p_sal  emp2.sal%TYPE,\n  p_case NUMBER\n) IS\nBEGIN\n  CASE p_case\n    WHEN 1 THEN\n      DBMS_OUTPUT.PUT_LINE('Insertion...');\n      INSERT INTO emp2(empno, ename, sal) VALUES (p_id, 'rama', p_sal);\n    WHEN 2 THEN\n      DBMS_OUTPUT.PUT_LINE('Deletion...');\n      DELETE FROM emp2 WHERE empno = p_id;\n    WHEN 3 THEN\n      DBMS_OUTPUT.PUT_LINE('Updation...');\n      UPDATE emp2 SET sal = p_sal WHERE empno = p_id;\n    ELSE\n      DBMS_OUTPUT.PUT_LINE('Invalid option. Use 1=Insert, 2=Delete, 3=Update.');\n      RETURN;\n  END CASE;\n  DBMS_OUTPUT.PUT_LINE('DML operation performed on ' || SQL%ROWCOUNT || ' row(s).');\nEND;` },
-            { label: 'Execute PROC_DML (1=Ins, 2=Del, 3=Upd)', sql: `DECLARE\n  v_id   emp2.empno%TYPE := &id;\n  v_sal  emp2.sal%TYPE   := &sal;\n  v_case NUMBER          := &case1or2or3;\nBEGIN\n  proc_dml(v_id, v_sal, v_case);\nEND;` }
+            { label: 'Create procedure EMP_OPERATIONS on EMP', sql: `CREATE OR REPLACE PROCEDURE emp_operations (\n  p_choice NUMBER,\n  p_empno  NUMBER,\n  p_ename  VARCHAR2,\n  p_sal    NUMBER\n) AS\nBEGIN\n  IF p_choice = 1 THEN\n    INSERT INTO emp(empno, ename, sal)\n    VALUES (p_empno, p_ename, p_sal);\n    DBMS_OUTPUT.PUT_LINE('Record Inserted');\n  ELSIF p_choice = 2 THEN\n    DELETE FROM emp\n    WHERE empno = p_empno;\n    DBMS_OUTPUT.PUT_LINE('Record Deleted');\n  ELSIF p_choice = 3 THEN\n    UPDATE emp\n    SET ename = p_ename,\n        sal   = p_sal\n    WHERE empno = p_empno;\n    DBMS_OUTPUT.PUT_LINE('Record Updated');\n  ELSE\n    DBMS_OUTPUT.PUT_LINE('Invalid Choice');\n  END IF;\nEND;` },
+            { label: 'Insert record (choice = 1)', sql: `BEGIN\n  emp_operations(1, 9001, 'RAVI', 25000);\nEND;` },
+            { label: 'Verify inserted record', sql: `SELECT empno, ename, sal\nFROM emp\nWHERE empno = 9001;` },
+            { label: 'Update record (choice = 3)', sql: `BEGIN\n  emp_operations(3, 9001, 'RAMESH', 30000);\nEND;` },
+            { label: 'Delete record (choice = 2)', sql: `BEGIN\n  emp_operations(2, 9001, NULL, NULL);\nEND;` }
           ]
         },
         {
           id: 't11_q3', task: 11, taskName: 'Task 11: Triggers, Procs & Funcs', qNum: '11c',
-          question: 'Create a PL/SQL function returning the total salary of a given department from EMP2.',
-          keywords: 'plsql function func_dept return total sum salary department number emp2',
-          tables_needed: ['EMP2'],
+          question: 'Write a PL/SQL function that accepts the department number and returns the total salary of employees working in that department.',
+          keywords: 'plsql function total_dept_salary return total sum salary department number emp',
+          tables_needed: ['DEPT', 'EMP'],
           steps: [
-            { label: 'Create function FUNC_DEPT on EMP2', sql: `CREATE OR REPLACE FUNCTION func_dept (d_no NUMBER)\nRETURN NUMBER IS\n  d_total NUMBER;\nBEGIN\n  SELECT SUM(sal) INTO d_total\n  FROM emp2\n  WHERE deptno = d_no;\n  RETURN d_total;\nEND;` },
-            { label: 'Execute FUNC_DEPT (e.g. deptno = 10)', sql: `DECLARE\n  dno     NUMBER := &deptno;\n  d_total NUMBER;\nBEGIN\n  d_total := func_dept(dno);\n  DBMS_OUTPUT.PUT_LINE('Total salary in Department ' || dno || ' is ' || d_total);\nEND;` }
+            { label: 'Create function TOTAL_DEPT_SALARY on EMP', sql: `CREATE OR REPLACE FUNCTION total_dept_salary (\n  p_deptno NUMBER\n) RETURN NUMBER IS\n  v_total NUMBER;\nBEGIN\n  SELECT NVL(SUM(sal), 0)\n  INTO v_total\n  FROM emp\n  WHERE deptno = p_deptno;\n  RETURN v_total;\nEND;` },
+            { label: 'Execute TOTAL_DEPT_SALARY (e.g. deptno = 20)', sql: `DECLARE\n  v_total NUMBER;\nBEGIN\n  v_total := total_dept_salary(&deptno);\n  DBMS_OUTPUT.PUT_LINE('Total Salary: ' || v_total);\nEND;` }
           ]
         },
 
         // ==================== TASK 12: EXCEPTIONS & PACKAGES ====================
         {
           id: 't12_q1', task: 12, taskName: 'Task 12: Exceptions & Packages', qNum: '12a',
-          question: 'Handle predefined exceptions (NO_DATA_FOUND, TOO_MANY_ROWS, OTHERS) on EMP.',
-          keywords: 'predefined exception no_data_found too_many_rows others emp plsql',
-          tables_needed: ['DEPT', 'EMP'],
+          question: 'Write a PL/SQL program to handle predefined exceptions (ZERO_DIVIDE) using the EXCEPTION block.',
+          keywords: 'predefined exception zero_divide divide by zero exception block plsql',
+          tables_needed: [],
           steps: [
-            { label: 'Run predefined exception block (e.g. empno = 7000 or 1345)', sql: `DECLARE\n  v_id   NUMBER(6) := &empno;\n  v_sal  emp.sal%TYPE;\n  v_name emp.ename%TYPE;\n  v_job  emp.job%TYPE;\nBEGIN\n  SELECT ename, sal INTO v_name, v_sal\n  FROM emp WHERE empno = v_id;\n  DBMS_OUTPUT.PUT_LINE(v_name || q'['s salary is ]' || v_sal);\n\n  SELECT job INTO v_job\n  FROM emp WHERE ename = v_name;\n  DBMS_OUTPUT.PUT_LINE(v_name || q'['s job is ]' || v_job);\nEXCEPTION\n  WHEN NO_DATA_FOUND THEN\n    DBMS_OUTPUT.PUT_LINE('No employee with ID:' || v_id);\n  WHEN TOO_MANY_ROWS THEN\n    DBMS_OUTPUT.PUT_LINE('Many employees with Name:' || v_name);\n  WHEN OTHERS THEN\n    DBMS_OUTPUT.PUT_LINE('Some other error occurred');\nEND;` }
+            { label: 'Run ZERO_DIVIDE exception block', sql: `DECLARE\n  v_num1   NUMBER := 100;\n  v_num2   NUMBER := 0;\n  v_result NUMBER;\nBEGIN\n  v_result := v_num1 / v_num2;\n  DBMS_OUTPUT.PUT_LINE('Result: ' || v_result);\nEXCEPTION\n  WHEN ZERO_DIVIDE THEN\n    DBMS_OUTPUT.PUT_LINE('Error: Cannot divide by zero');\nEND;` }
           ]
         },
         {
           id: 't12_q2', task: 12, taskName: 'Task 12: Exceptions & Packages', qNum: '12b',
-          question: 'Handle a user-defined exception when no rows are updated for a department in EMP2.',
-          keywords: 'user defined exception raise e_nodept sql%notfound emp2 plsql',
-          tables_needed: ['EMP2'],
+          question: 'Write a PL/SQL program to handle a user-defined exception when an employee salary is less than 5000.',
+          keywords: 'user defined exception raise low_salary salary less than 5000 plsql',
+          tables_needed: [],
           steps: [
-            { label: 'Run user-defined exception block (e.g. deptno = 10 or 50)', sql: `DECLARE\n  v_dept   NUMBER := &deptno;\n  e_nodept EXCEPTION;\nBEGIN\n  UPDATE emp2\n  SET sal = sal + 1050\n  WHERE deptno = v_dept;\n\n  IF SQL%NOTFOUND THEN\n    RAISE e_nodept;\n  ELSE\n    DBMS_OUTPUT.PUT_LINE(SQL%ROWCOUNT || ' rows updated');\n  END IF;\nEXCEPTION\n  WHEN e_nodept THEN\n    DBMS_OUTPUT.PUT_LINE('No Department with ID:' || v_dept);\nEND;` }
+            { label: 'Run LOW_SALARY user-defined exception block', sql: `DECLARE\n  v_sal      NUMBER := 3000;\n  low_salary EXCEPTION;\nBEGIN\n  IF v_sal < 5000 THEN\n    RAISE low_salary;\n  ELSE\n    DBMS_OUTPUT.PUT_LINE('Salary is valid');\n  END IF;\nEXCEPTION\n  WHEN low_salary THEN\n    DBMS_OUTPUT.PUT_LINE('Error: Salary is less than 5000');\nEND;` }
           ]
         },
         {
           id: 't12_q3', task: 12, taskName: 'Task 12: Exceptions & Packages', qNum: '12c',
-          question: 'Create Package Specification, Package Body, and execute DML operations on EMP2.',
-          keywords: 'package specification body pack_dml insert update delete retrieve emp2 plsql',
-          tables_needed: ['EMP2'],
+          question: 'Write a PL/SQL program to create a package specification and package body to perform INSERT, UPDATE, DELETE and RETRIEVE operations on the EMPLOYEES table.',
+          keywords: 'package specification body emp_package insert update delete retrieve employees plsql',
+          tables_needed: [],
           steps: [
-            { label: 'Create Package Specification PACK_DML', sql: `CREATE OR REPLACE PACKAGE pack_dml IS\n  PROCEDURE proc_dml(p_id NUMBER, choice NUMBER);\nEND pack_dml;` },
-            { label: 'Create Package Body PACK_DML on EMP2', sql: `CREATE OR REPLACE PACKAGE BODY pack_dml IS\n  PROCEDURE proc_dml(p_id NUMBER, choice NUMBER) IS\n    v_name VARCHAR2(20);\n    v_sal  NUMBER;\n  BEGIN\n    CASE choice\n      WHEN 1 THEN\n        DBMS_OUTPUT.PUT_LINE('Insertion...');\n        INSERT INTO emp2 VALUES (p_id, 'Franco', 10, 3000);\n      WHEN 2 THEN\n        DBMS_OUTPUT.PUT_LINE('Deletion...');\n        DELETE FROM emp2 WHERE empno = p_id;\n      WHEN 3 THEN\n        DBMS_OUTPUT.PUT_LINE('Updation...');\n        UPDATE emp2 SET sal = sal + 100 WHERE empno = p_id;\n      WHEN 4 THEN\n        SELECT ename, sal INTO v_name, v_sal FROM emp2 WHERE empno = p_id;\n        DBMS_OUTPUT.PUT_LINE('Salary of ' || v_name || ' is ' || v_sal);\n    END CASE;\n    DBMS_OUTPUT.PUT_LINE('DML operation performed on ' || SQL%ROWCOUNT || ' rows');\n  END proc_dml;\nEND pack_dml;` },
-            { label: 'Execute PACK_DML (1=Ins, 2=Del, 3=Upd, 4=Sel)', sql: `BEGIN\n  pack_dml.proc_dml(&empno, &choice1or2or3or4);\nEND;` }
+            { label: 'Create EMPLOYEES table for EMP_PACKAGE (if needed)', sql: `CREATE TABLE employees (\n  employee_id   NUMBER(6) PRIMARY KEY,\n  first_name    VARCHAR2(20),\n  last_name     VARCHAR2(25),\n  job           VARCHAR2(20),\n  manager_id    NUMBER(6),\n  department_id NUMBER(4),\n  salary        NUMBER(8,2)\n);` },
+            { label: 'Create Package Specification EMP_PACKAGE', sql: `CREATE OR REPLACE PACKAGE emp_package AS\n  PROCEDURE insert_emp(\n    p_id      NUMBER,\n    p_fname   VARCHAR2,\n    p_lname   VARCHAR2,\n    p_job     VARCHAR2,\n    p_manager NUMBER,\n    p_dept    NUMBER,\n    p_sal     NUMBER\n  );\n  PROCEDURE update_emp(\n    p_id    NUMBER,\n    p_fname VARCHAR2,\n    p_lname VARCHAR2,\n    p_job   VARCHAR2,\n    p_sal   NUMBER\n  );\n  PROCEDURE delete_emp(\n    p_id NUMBER\n  );\n  PROCEDURE retrieve_emp(\n    p_id NUMBER\n  );\nEND emp_package;` },
+            { label: 'Create Package Body EMP_PACKAGE', sql: `CREATE OR REPLACE PACKAGE BODY emp_package AS\n  PROCEDURE insert_emp(\n    p_id      NUMBER,\n    p_fname   VARCHAR2,\n    p_lname   VARCHAR2,\n    p_job     VARCHAR2,\n    p_manager NUMBER,\n    p_dept    NUMBER,\n    p_sal     NUMBER\n  ) IS\n  BEGIN\n    INSERT INTO employees\n    VALUES (p_id, p_fname, p_lname, p_job, p_manager, p_dept, p_sal);\n    DBMS_OUTPUT.PUT_LINE('Record Inserted');\n  END insert_emp;\n\n  PROCEDURE update_emp(\n    p_id    NUMBER,\n    p_fname VARCHAR2,\n    p_lname VARCHAR2,\n    p_job   VARCHAR2,\n    p_sal   NUMBER\n  ) IS\n  BEGIN\n    UPDATE employees\n    SET first_name = p_fname,\n        last_name  = p_lname,\n        job        = p_job,\n        salary     = p_sal\n    WHERE employee_id = p_id;\n    DBMS_OUTPUT.PUT_LINE('Record Updated');\n  END update_emp;\n\n  PROCEDURE delete_emp(\n    p_id NUMBER\n  ) IS\n  BEGIN\n    DELETE FROM employees\n    WHERE employee_id = p_id;\n    DBMS_OUTPUT.PUT_LINE('Record Deleted');\n  END delete_emp;\n\n  PROCEDURE retrieve_emp(\n    p_id NUMBER\n  ) IS\n    v_fname employees.first_name%TYPE;\n    v_lname employees.last_name%TYPE;\n    v_job   employees.job%TYPE;\n    v_sal   employees.salary%TYPE;\n  BEGIN\n    SELECT first_name, last_name, job, salary\n    INTO v_fname, v_lname, v_job, v_sal\n    FROM employees\n    WHERE employee_id = p_id;\n    DBMS_OUTPUT.PUT_LINE('First Name: ' || v_fname);\n    DBMS_OUTPUT.PUT_LINE('Last Name: ' || v_lname);\n    DBMS_OUTPUT.PUT_LINE('Job: ' || v_job);\n    DBMS_OUTPUT.PUT_LINE('Salary: ' || v_sal);\n  EXCEPTION\n    WHEN NO_DATA_FOUND THEN\n      DBMS_OUTPUT.PUT_LINE('Employee Not Found');\n  END retrieve_emp;\nEND emp_package;` },
+            { label: 'Execute EMP_PACKAGE.INSERT_EMP', sql: `BEGIN\n  emp_package.insert_emp(9001, 'RAVI', 'KUMAR', 'CLERK', 7839, 10, 25000);\nEND;` },
+            { label: 'Execute EMP_PACKAGE.UPDATE_EMP', sql: `BEGIN\n  emp_package.update_emp(9001, 'RAMESH', 'KUMAR', 'MANAGER', 30000);\nEND;` },
+            { label: 'Execute EMP_PACKAGE.RETRIEVE_EMP', sql: `BEGIN\n  emp_package.retrieve_emp(9001);\nEND;` },
+            { label: 'Execute EMP_PACKAGE.DELETE_EMP', sql: `BEGIN\n  emp_package.delete_emp(9001);\nEND;` }
           ]
         }
       ];

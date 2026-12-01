@@ -1,77 +1,89 @@
 import javax.swing.*;
 import java.awt.*;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
+import java.awt.event.*;
 
-public class calculator extends JFrame implements ActionListener {
-    JTextField display;
-    double firstNumber;
-    String operation;
+public class calculator {
+    public static void main(String[] args) {
 
-    public calculator() {
-        setTitle("Simple Calculator");
-        setSize(300, 400);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLayout(new BorderLayout());
+        JFrame frame = new JFrame("Simple Calculator");
 
-        display = new JTextField();
-        display.setEditable(false);
-        display.setFont(new Font("Arial", Font.PLAIN, 24));
-        add(display, BorderLayout.NORTH);
+        JTextField num1 = new JTextField(10);
+        JTextField num2 = new JTextField(10);
+        JTextField result = new JTextField(10);
+        result.setEditable(false);
 
-        JPanel panel = new JPanel();
-        panel.setLayout(new GridLayout(4, 4));
+        JButton add = new JButton("+");
+        JButton sub = new JButton("-");
+        JButton mul = new JButton("*");
+        JButton div = new JButton("/");
 
-        String[] labels = {
-            "7", "8", "9", "/",
-            "4", "5", "6", "*",
-            "1", "2", "3", "-",
-            "0", "C", "=", "+"
+        JLabel l1 = new JLabel("First Number:");
+        JLabel l2 = new JLabel("Second Number:");
+        JLabel l3 = new JLabel("Result:");
+
+        ActionListener calculate = new ActionListener() {
+            public void actionPerformed(ActionEvent e) {
+
+                try {
+                    double a = Double.parseDouble(num1.getText());
+                    double b = Double.parseDouble(num2.getText());
+                    double r = 0;
+
+                    String op = e.getActionCommand();
+
+                    switch (op) {
+                        case "+":
+                            r = a + b;
+                            break;
+
+                        case "-":
+                            r = a - b;
+                            break;
+
+                        case "*":
+                            r = a * b;
+                            break;
+
+                        case "/":
+                            if (b == 0) {
+                                result.setText("Cannot divide by zero");
+                                return;
+                            }
+                            r = a / b;
+                            break;
+                    }
+
+                    result.setText(String.valueOf(r));
+
+                } catch (NumberFormatException ex) {
+                    result.setText("Enter valid numbers");
+                }
+            }
         };
 
-        for (String label : labels) {
-            JButton button = new JButton(label);
-            button.addActionListener(this);
-            panel.add(button);
-        }
-        add(panel, BorderLayout.CENTER);
-    }
+        add.addActionListener(calculate);
+        sub.addActionListener(calculate);
+        mul.addActionListener(calculate);
+        div.addActionListener(calculate);
 
-    public void actionPerformed(ActionEvent e) {
-        String command = e.getActionCommand();
+        frame.setLayout(new FlowLayout());
 
-        if (command.matches("\\d")) {
-            display.setText(display.getText() + command);
-        } else if (command.equals("C")) {
-            display.setText("");
-            firstNumber = 0;
-            operation = null;
-        } else if (command.equals("=")) {
-            if (operation != null && !display.getText().isEmpty()) {
-                double second = Double.parseDouble(display.getText());
-                display.setText(String.valueOf(calculate(firstNumber, second, operation)));
-                operation = null;
-            }
-        } else {
-            if (!display.getText().isEmpty()) {
-                firstNumber = Double.parseDouble(display.getText());
-                operation = command;
-                display.setText("");
-            }
-        }
-    }
+        frame.add(l1);
+        frame.add(num1);
 
-    double calculate(double a, double b, String op) {
-        switch (op) {
-            case "+": return a + b;
-            case "-": return a - b;
-            case "*": return a * b;
-            case "/": return a / b;
-            default: return 0;
-        }
-    }
+        frame.add(l2);
+        frame.add(num2);
 
-    public static void main(String[] args) {
-        new calculator().setVisible(true);
+        frame.add(l3);
+        frame.add(result);
+
+        frame.add(add);
+        frame.add(sub);
+        frame.add(mul);
+        frame.add(div);
+
+        frame.setSize(350, 250);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setVisible(true);
     }
 }

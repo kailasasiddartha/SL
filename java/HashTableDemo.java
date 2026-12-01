@@ -1,10 +1,11 @@
-import java.util.Hashtable;
-import java.util.Scanner;
+
+import java.util.*;
 
 public class HashTableDemo {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        Hashtable<String, String> hashtable = new Hashtable<>();
+
+        Hashtable<String, String> ht = new Hashtable<>();
 
         int n = sc.nextInt();
         sc.nextLine();
@@ -12,12 +13,17 @@ public class HashTableDemo {
         for (int i = 0; i < n; i++) {
             String key = sc.nextLine();
             String value = sc.nextLine();
-            hashtable.put(key, value);
+
+            ht.put(key, value);
         }
 
         System.out.println("Hashtable contents:");
-        for (String key : hashtable.keySet()) {
-            System.out.println("Key: " + key + " Value: " + hashtable.get(key));
+
+        for (Map.Entry<String, String> entry : ht.entrySet()) {
+            System.out.println("Key: " + entry.getKey() +
+                               " Value: " + entry.getValue());
         }
+
+        sc.close();
     }
 }

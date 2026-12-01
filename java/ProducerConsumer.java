@@ -1,91 +1,101 @@
-import java.util.LinkedList;
-import java.util.Queue;
 import java.util.Scanner;
 
+class ProducerConsumer {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        //System.out.println("Enter the buffer capacity: ");
+        int capacity = scanner.nextInt();
+
+        Buffer buffer = new Buffer(capacity); 
+        Producer producer = new Producer(buffer);
+        Consumer consumer = new Consumer(buffer);
+
+        Thread producerThread = new Thread(producer);
+        Thread consumerThread = new Thread(consumer);
+
+        producerThread.start();
+        consumerThread.start();
+    }
+}
+
 class Buffer {
-    private final Queue<Integer> queue = new LinkedList<>();
-    private final int capacity;
+    private int[] buffer;
+    private int count;
+    private int in;
+    private int out;
+    private int capacity;
 
     public Buffer(int capacity) {
         this.capacity = capacity;
+        this.buffer = new int[capacity];
+        this.count = 0;
+        this.in = 0;
+        this.out = 0;
     }
 
-    public synchronized void produce(int item) throws InterruptedException {
-        while (queue.size() == capacity) {
+    public synchronized void produce(int value) throws InterruptedException {
+        while (count == capacity) {
             wait();
         }
-        queue.add(item);
-        System.out.println("Produced " + item);
-        notify();
+        buffer[in] = value;
+        in = (in + 1) % capacity;
+        count++;
+        System.out.println("Produced " + value);
+        notifyAll();
     }
 
-    public synchronized void consume() throws InterruptedException {
-        while (queue.isEmpty()) {
+    public synchronized int consume() throws InterruptedException {
+        while (count == 0) {
             wait();
         }
-        int item = queue.poll();
-        System.out.println("Consumed " + item);
-        notify();
+        int value = buffer[out];
+        out = (out + 1) % capacity;
+        count--;
+        System.out.println("Consumed " + value);
+        notifyAll();
+        return value;
     }
 }
 
 class Producer implements Runnable {
-    private final Buffer buffer;
-    private final int maxItems;
+    private Buffer buffer;
 
-    public Producer(Buffer buffer, int maxItems) {
+    public Producer(Buffer buffer) {
         this.buffer = buffer;
-        this.maxItems = maxItems;
     }
 
     @Override
     public void run() {
-        try {
-            for (int i = 0; i < maxItems; i++) {
-                buffer.produce(i);
+        int value = 0;
+        while (true) {
+            try {
+                buffer.produce(value++);
+                Thread.sleep(500); 
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
             }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
         }
     }
 }
 
 class Consumer implements Runnable {
-    private final Buffer buffer;
-    private final int maxItems;
+    private Buffer buffer;
 
-    public Consumer(Buffer buffer, int maxItems) {
+    public Consumer(Buffer buffer) {
         this.buffer = buffer;
-        this.maxItems = maxItems;
     }
 
-    @Override
+   
     public void run() {
-        try {
-            for (int i = 0; i < maxItems; i++) {
+        while (true) {
+            try {
                 buffer.consume();
+                Thread.sleep(1000); 
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
             }
-        } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
         }
-    }
-}
-
-public class ProducerConsumer {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        
-        if (scanner.hasNextInt()) {
-            int capacity = scanner.nextInt();
-            Buffer buffer = new Buffer(capacity);
-            int itemsToProcess = 7; 
-
-            Thread producerThread = new Thread(new Producer(buffer, itemsToProcess));
-            Thread consumerThread = new Thread(new Consumer(buffer, itemsToProcess));
-
-            producerThread.start();
-            consumerThread.start();
-        }
-        scanner.close();
     }
 }

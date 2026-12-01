@@ -1,53 +1,87 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-
-public class Mouse_Event extends JFrame implements MouseListener, MouseMotionListener {
-    JTextArea textArea;
-
-    public Mouse_Event() {
-        setTitle("Mouse Event Example");
-        setSize(400, 300);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLocationRelativeTo(null);
-
-        textArea = new JTextArea();
-        textArea.setEditable(false);
-        textArea.setFont(new Font("Arial", Font.PLAIN, 16));
-        textArea.addMouseListener(this);
-        textArea.addMouseMotionListener(this);
-        add(new JScrollPane(textArea), BorderLayout.CENTER);
+public class Mouse_Event implements MouseListener,ActionListener
+{
+    static JFrame frame;
+    static JTextField text;
+    //Driver function
+    public static void main(String[] args)
+    {
+        //Create a Frame
+        frame=new JFrame("Mouse Event");
+        frame.setBackground(Color.white);
+        frame.setSize(500,500);
+        frame.setLayout(null);
+        //Create a TextField
+        text=new JTextField();
+        text.setBounds(0,0,500,50);
+        frame.add(text);
+        //Create a exit button to close the frame
+        JButton exit=new JButton("Exit");
+        exit.setBounds(220,235,60,30);
+        frame.add(exit);
+        //Create an object of the class Mouse_Event
+        Mouse_Event obj=new Mouse_Event();
+        //Associate MouseListener with the frame
+        frame.addMouseListener(obj);
+        //Associate ActionListener with button exit
+        exit.addActionListener(obj);
+        //Display frame
+        frame.setVisible(true);
     }
-
-    public void mouseClicked(MouseEvent e) {
-        textArea.setText("Mouse Clicked at (" + e.getX() + ", " + e.getY() + ")\n");
+    //function to dispose the frame on click of exit button
+    public void actionPerformed(ActionEvent e)
+    {
+        frame.dispose();
     }
-
-    public void mousePressed(MouseEvent e) {
-        textArea.setText("Mouse Pressed at (" + e.getX() + ", " + e.getY() + ")\n");
+    //function to get co-ordinates from where cursor entered the frame
+    
+    public void mouseEntered(MouseEvent e)
+    {
+        text.setText("");
+        text.setText("Mouse Entered the frame from point ");
+        text.setText(text.getText()+e.getX()+" "+e.getY());
     }
-
-    public void mouseReleased(MouseEvent e) {
-        textArea.setText("Mouse Released at (" + e.getX() + ", " + e.getY() + ")\n");
+    //function to get co-ordinates from where cursor exited the frame
+    
+    public void mouseExited(MouseEvent e)
+    {
+        text.setText("");
+        text.setText("Mouse Exited the frame from point ");    
+        text.setText(text.getText()+e.getX()+" "+e.getY());
     }
-
-    public void mouseEntered(MouseEvent e) {
-        textArea.setText("Mouse Entered the component\n");
+    //function to get co-ordinates where mouse was released
+    
+    public void mouseReleased(MouseEvent e)
+    {
+        text.setText("");
+        String button="Right";
+        if(e.getButton()==MouseEvent.BUTTON1)
+            button="Left";
+        text.setText(button+" Button Released at point ");
+        text.setText(text.getText()+e.getX()+" "+e.getY());
     }
-
-    public void mouseExited(MouseEvent e) {
-        textArea.setText("Mouse Exited the component\n");
+    //function to get co-ordinates where and which button of mouse was pressed
+    
+    public void mousePressed(MouseEvent e)
+    {
+        text.setText("");
+        String button="Right";
+        if(e.getButton()==MouseEvent.BUTTON1)
+            button="Left";
+        text.setText(button+" Button Pressed at point ");
+        text.setText(text.getText()+e.getX()+" "+e.getY());     
     }
-
-    public void mouseDragged(MouseEvent e) {
-        textArea.setText("Mouse Dragged at (" + e.getX() + ", " + e.getY() + ")\n");
-    }
-
-    public void mouseMoved(MouseEvent e) {
-        textArea.setText("Mouse Moved at (" + e.getX() + ", " + e.getY() + ")\n");
-    }
-
-    public static void main(String[] args) {
-        new Mouse_Event().setVisible(true);
+    //function to get co-ordinates where and which button of mouse was clicked
+    
+    public void mouseClicked(MouseEvent e)
+    {
+        text.setText("");
+        String button="Right";
+        if(e.getButton()==MouseEvent.BUTTON1)
+            button="Left";
+        text.setText(button+" Button Clicked at point ");
+        text.setText(text.getText()+e.getX()+" "+e.getY());    
     }
 }

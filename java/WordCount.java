@@ -1,39 +1,34 @@
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.Scanner;
-
 public class WordCount {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFoundException {
         Scanner scanner = new Scanner(System.in);
-        String fileName = scanner.nextLine().trim();
-
-        int charCount = -1;
-        int wordCount = 0;
-        int lineCount = 0;
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
-            String line;
-            while ((line = reader.readLine()) != null) {
-                lineCount++;
-
-                charCount += line.length() + 1;
-
-                String trimmed = line.trim();
-                if (!trimmed.isEmpty()) {
-                    String[] words = trimmed.split("\\s+");
-                    wordCount += words.length;
-                }
+        String fileName = scanner.nextLine();
+        
+        File file = new File(fileName);
+        Scanner filereader = new Scanner(file);
+        int Characters=0;
+        int words=0;
+        int lineNumber = 0;
+        while (filereader.hasNextLine()) {
+            String line = filereader.nextLine();
+            Characters+=line.length();
+            lineNumber++;
+            if (filereader.hasNextLine()){
+                Characters++;
             }
-
-            System.out.println("\nThe number of characters is " + charCount);
-            System.out.println("The number of words is " + wordCount);
-            System.out.println("The number of lines is " + lineCount);
-
-        } catch (IOException e) {
-            System.out.println("Error reading file: " + e.getMessage());
-        } finally {
-            scanner.close();
+            String trimmed=line.trim();
+            if(!trimmed.isEmpty()){
+                String word[]=trimmed.split("\\s+");
+                words+=word.length;
+            }
         }
+        
+        filereader.close();
+        scanner.close();
+        System.out.println("\nThe number of characters is " + Characters);
+        System.out.println("The number of words is " + words);
+        System.out.println("The number of lines is " + lineNumber);
     }
 }

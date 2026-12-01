@@ -1953,24 +1953,29 @@ DURGA,521,344,PASS
 ASHOK,532,344,PASS
 MADHU,543,344,PASS
 `;
-fs.writeFileSync(path.join(javaDir, 'Table.txt'), tableTxtContent, 'utf8');
+const tableTxtPathInit = path.join(javaDir, 'Table.txt');
+if (!fs.existsSync(tableTxtPathInit)) {
+    fs.writeFileSync(tableTxtPathInit, tableTxtContent, 'utf8');
+}
 
-// 1. Write all .java files into java/
-console.log(`--- Writing ${javaSolutions.length} Java files directly into java/ folder ---`);
+// 1. Ensure all .java files exist in java/ (preserve existing on-disk edits)
+console.log(`--- Checking ${javaSolutions.length} Java files in java/ folder ---`);
 
 javaSolutions.forEach(item => {
-    // Write in root of java/
     const directPath = path.join(javaDir, item.filename);
-    fs.writeFileSync(directPath, item.code, 'utf8');
-    console.log(`Saved: ${item.filename} (Task ${item.taskNumber})`);
+    if (!fs.existsSync(directPath)) {
+        fs.writeFileSync(directPath, item.code, 'utf8');
+        console.log(`Created: ${item.filename} (Task ${item.taskNumber})`);
+    }
 });
 
-// 3. Construct Data structure for java-data.js and java-data.json
+// 3. Construct Data structure for java-data.js and java-data.json from disk
 console.log('--- Building java-data.js and java-data.json (No Zips) ---');
 
 const builtTasks = javaSolutions.map(item => {
     const directPath = path.join(javaDir, item.filename);
     const stats = fs.statSync(directPath);
+    const codeContent = fs.readFileSync(directPath, 'utf8');
 
     const files = [
         {
@@ -1979,20 +1984,21 @@ const builtTasks = javaSolutions.map(item => {
             size: formatBytes(stats.size),
             type: "java",
             extension: "java",
-            content: item.code
+            content: codeContent
         }
     ];
 
     if (item.id === 'task-12c') {
         const tableTxtPath = path.join(javaDir, 'Table.txt');
         const txtStats = fs.statSync(tableTxtPath);
+        const txtContent = fs.readFileSync(tableTxtPath, 'utf8');
         files.push({
             name: "Table.txt",
             path: "java/Table.txt",
             size: formatBytes(txtStats.size),
             type: "txt",
             extension: "txt",
-            content: tableTxtContent
+            content: txtContent
         });
     }
 

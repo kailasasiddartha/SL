@@ -297,7 +297,13 @@ public class sort {
             
             Arrays.sort(names);
             
-            System.out.println("Names in Sorted Order:" + String.join(",", names));
+            System.out.print("Names in Sorted Order:");
+            for (int i = 0; i < n; i++) {
+                System.out.print(names[i]);
+                if (i < n - 1) {
+                    System.out.print(",");
+                }
+            }
         }
         
         sc.close();
@@ -323,11 +329,6 @@ import java.util.StringTokenizer;
 public class token {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        if (!sc.hasNextLine()) {
-            sc.close();
-            return;
-        }
-
         String line = sc.nextLine();
         StringTokenizer st = new StringTokenizer(line);
         
@@ -335,33 +336,24 @@ public class token {
         System.out.println("Total Number of tokens:" + totalTokens);
 
         int sum = 0;
-        StringBuilder integersDisplay = new StringBuilder();
-
         while (st.hasMoreTokens()) {
             String token = st.nextToken();
             try {
-                int value = Integer.parseInt(token);
-                integersDisplay.append(value).append(" ");
-                sum += value;
+                int num = Integer.parseInt(token);
+                System.out.print(num+" ");
+                sum += num;
             } catch (NumberFormatException e) {
-                if (integersDisplay.length() > 0) {
-                    System.out.println(integersDisplay.toString());
-                }
+                System.out.println();
                 System.out.println("non integer is encountered. terminated.");
                 sc.close();
                 return;
             }
         }
-
-        if (integersDisplay.length() > 0) {
-            System.out.println(integersDisplay.toString());
-        }
+        System.out.println();
         System.out.println("Sum of tokens :" + sum);
-
         sc.close();
     }
-}
-`
+}`
   },
   {
     taskNumber: "3A",
@@ -686,33 +678,24 @@ public class DynamicMethod {
     code: `import java.util.Scanner;
 
 interface Exam {
-    void percent_cal();
+    void percentage_call();
 }
 
-
-class Student {
-    String name;
+class Student implements Exam {
     int rollno;
-    int marks1;
-    int marks2;
+    String name;
+    int marks1, marks2;
+    double percentage;
 
-    Student(String name, int rollno, int marks1, int marks2) {
-        this.name = name;
+    Student(int rollno, String name, int marks1, int marks2) {
         this.rollno = rollno;
+        this.name = name;
         this.marks1 = marks1;
         this.marks2 = marks2;
     }
-}
-
-class Result extends Student implements Exam {
-    double percentage;
-
-    Result(String name, int rollno, int marks1, int marks2) {
-        super(name, rollno, marks1, marks2);
-    }
 
     @Override
-    public void percent_cal() {
+    public void percentage_call() {
         percentage = (marks1 + marks2) / 2.0;
     }
 
@@ -727,21 +710,21 @@ class Result extends Student implements Exam {
 
 public class MultipleInheritance {
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
+        Scanner sc = new Scanner(System.in);
 
-        String name = scanner.nextLine();
-        int rollno = scanner.nextInt();
-        int marks1 = scanner.nextInt();
-        int marks2 = scanner.nextInt();
+        String name = sc.nextLine();
+        int rollno = sc.nextInt();
+        int marks1 = sc.nextInt();
+        int marks2 = sc.nextInt();
 
-        Result studentResult = new Result(name, rollno, marks1, marks2);
-        studentResult.percent_cal();
-        studentResult.display();
+        Student s = new Student(rollno, name, marks1, marks2);
 
-        scanner.close();
+        s.percentage_call();
+        s.display();
+
+        sc.close();
     }
-}
-`
+}`
   },
   {
     taskNumber: "4D",

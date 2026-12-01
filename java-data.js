@@ -173,10 +173,10 @@ window.JAVA_LAB_DATA = {
         {
           "name": "sort.java",
           "path": "java/sort.java",
-          "size": "576 B",
+          "size": "742 B",
           "type": "java",
           "extension": "java",
-          "content": "import java.util.Arrays;\nimport java.util.Scanner;\n\npublic class sort {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            String[] names = new String[n];\n            \n            for (int i = 0; i < n; i++) {\n                names[i] = sc.next();\n            }\n            \n            Arrays.sort(names);\n            \n            System.out.println(\"Names in Sorted Order:\" + String.join(\",\", names));\n        }\n        \n        sc.close();\n    }\n}\n"
+          "content": "import java.util.Arrays;\nimport java.util.Scanner;\n\npublic class sort {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n        if (sc.hasNextInt()) {\n            int n = sc.nextInt();\n            String[] names = new String[n];\n            \n            for (int i = 0; i < n; i++) {\n                names[i] = sc.next();\n            }\n            \n            Arrays.sort(names);\n            \n            System.out.print(\"Names in Sorted Order:\");\n            for (int i = 0; i < n; i++) {\n                System.out.print(names[i]);\n                if (i < n - 1) {\n                    System.out.print(\",\");\n                }\n            }\n        }\n        \n        sc.close();\n    }\n}\n"
         }
       ]
     },
@@ -202,10 +202,10 @@ window.JAVA_LAB_DATA = {
         {
           "name": "token.java",
           "path": "java/token.java",
-          "size": "1.3 KB",
+          "size": "980 B",
           "type": "java",
           "extension": "java",
-          "content": "import java.util.Scanner;\nimport java.util.StringTokenizer;\n\npublic class token {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        if (!sc.hasNextLine()) {\n            sc.close();\n            return;\n        }\n\n        String line = sc.nextLine();\n        StringTokenizer st = new StringTokenizer(line);\n        \n        int totalTokens = st.countTokens();\n        System.out.println(\"Total Number of tokens:\" + totalTokens);\n\n        int sum = 0;\n        StringBuilder integersDisplay = new StringBuilder();\n\n        while (st.hasMoreTokens()) {\n            String token = st.nextToken();\n            try {\n                int value = Integer.parseInt(token);\n                integersDisplay.append(value).append(\" \");\n                sum += value;\n            } catch (NumberFormatException e) {\n                if (integersDisplay.length() > 0) {\n                    System.out.println(integersDisplay.toString());\n                }\n                System.out.println(\"non integer is encountered. terminated.\");\n                sc.close();\n                return;\n            }\n        }\n\n        if (integersDisplay.length() > 0) {\n            System.out.println(integersDisplay.toString());\n        }\n        System.out.println(\"Sum of tokens :\" + sum);\n\n        sc.close();\n    }\n}\n"
+          "content": "import java.util.Scanner;\nimport java.util.StringTokenizer;\n\npublic class token {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        String line = sc.nextLine();\n        StringTokenizer st = new StringTokenizer(line);\n        \n        int totalTokens = st.countTokens();\n        System.out.println(\"Total Number of tokens:\" + totalTokens);\n\n        int sum = 0;\n        while (st.hasMoreTokens()) {\n            String token = st.nextToken();\n            try {\n                int num = Integer.parseInt(token);\n                System.out.print(num+\" \");\n                sum += num;\n            } catch (NumberFormatException e) {\n                System.out.println();\n                System.out.println(\"non integer is encountered. terminated.\");\n                sc.close();\n                return;\n            }\n        }\n        System.out.println();\n        System.out.println(\"Sum of tokens :\" + sum);\n        sc.close();\n    }\n}"
         }
       ]
     },
@@ -401,10 +401,10 @@ window.JAVA_LAB_DATA = {
         {
           "name": "MultipleInheritance.java",
           "path": "java/MultipleInheritance.java",
-          "size": "1.4 KB",
+          "size": "1.2 KB",
           "type": "java",
           "extension": "java",
-          "content": "import java.util.Scanner;\n\ninterface Exam {\n    void percent_cal();\n}\n\n\nclass Student {\n    String name;\n    int rollno;\n    int marks1;\n    int marks2;\n\n    Student(String name, int rollno, int marks1, int marks2) {\n        this.name = name;\n        this.rollno = rollno;\n        this.marks1 = marks1;\n        this.marks2 = marks2;\n    }\n}\n\nclass Result extends Student implements Exam {\n    double percentage;\n\n    Result(String name, int rollno, int marks1, int marks2) {\n        super(name, rollno, marks1, marks2);\n    }\n\n    @Override\n    public void percent_cal() {\n        percentage = (marks1 + marks2) / 2.0;\n    }\n\n    void display() {\n        System.out.println(\"Name of Student: \" + name);\n        System.out.println(\"Roll No. of Student: \" + rollno);\n        System.out.println(\"Marks of Subject 1: \" + marks1);\n        System.out.println(\"Marks of Subject 2: \" + marks2);\n        System.out.println(\"Percentage: \" + percentage + \"%\");\n    }\n}\n\npublic class MultipleInheritance {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        String name = scanner.nextLine();\n        int rollno = scanner.nextInt();\n        int marks1 = scanner.nextInt();\n        int marks2 = scanner.nextInt();\n\n        Result studentResult = new Result(name, rollno, marks1, marks2);\n        studentResult.percent_cal();\n        studentResult.display();\n\n        scanner.close();\n    }\n}\n"
+          "content": "import java.util.Scanner;\n\ninterface Exam {\n    void percentage_call();\n}\n\nclass Student implements Exam {\n    int rollno;\n    String name;\n    int marks1, marks2;\n    double percentage;\n\n    Student(int rollno, String name, int marks1, int marks2) {\n        this.rollno = rollno;\n        this.name = name;\n        this.marks1 = marks1;\n        this.marks2 = marks2;\n    }\n\n    @Override\n    public void percentage_call() {\n        percentage = (marks1 + marks2) / 2.0;\n    }\n\n    void display() {\n        System.out.println(\"Name of Student: \" + name);\n        System.out.println(\"Roll No. of Student: \" + rollno);\n        System.out.println(\"Marks of Subject 1: \" + marks1);\n        System.out.println(\"Marks of Subject 2: \" + marks2);\n        System.out.println(\"Percentage: \" + percentage + \"%\");\n    }\n}\n\npublic class MultipleInheritance {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n\n        String name = sc.nextLine();\n        int rollno = sc.nextInt();\n        int marks1 = sc.nextInt();\n        int marks2 = sc.nextInt();\n\n        Student s = new Student(rollno, name, marks1, marks2);\n\n        s.percentage_call();\n        s.display();\n\n        sc.close();\n    }\n}"
         }
       ]
     },

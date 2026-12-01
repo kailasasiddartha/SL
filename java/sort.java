@@ -15,7 +15,13 @@ public class sort {
             
             Arrays.sort(names);
             
-            System.out.println("Names in Sorted Order:" + String.join(",", names));
+            System.out.print("Names in Sorted Order:");
+            for (int i = 0; i < n; i++) {
+                System.out.print(names[i]);
+                if (i < n - 1) {
+                    System.out.print(",");
+                }
+            }
         }
         
         sc.close();

@@ -250,7 +250,11 @@ public class palindrome {
         
         if (sc.hasNextLine()) {
             String str = sc.nextLine();
-            String reversed = new StringBuilder(str).reverse().toString();
+            String reversed = "";
+            
+            for (int i = str.length() - 1; i >= 0; i--) {
+                reversed += str.charAt(i);
+            }
             
             if (str.equals(reversed)) {
                 System.out.println("string " + str + " is palindrome");
@@ -2041,7 +2045,6 @@ const javaLabData = {
 
 const jsonStr = JSON.stringify(javaLabData, null, 2);
 fs.writeFileSync(path.join(rootDir, 'java-data.json'), jsonStr, 'utf8');
-fs.writeFileSync(path.join(javaDir, 'data.json'), jsonStr, 'utf8');
 
 const jsContent = `/**
  * Java Programming Laboratory Portal Data
@@ -2050,6 +2053,5 @@ const jsContent = `/**
 window.JAVA_LAB_DATA = ${jsonStr};
 `;
 fs.writeFileSync(path.join(rootDir, 'java-data.js'), jsContent, 'utf8');
-fs.writeFileSync(path.join(javaDir, 'data.js'), jsContent, 'utf8');
 
 console.log(`PASS: Generated java-data.js & java-data.json with ${builtTasks.length} tasks!`);

@@ -140,10 +140,10 @@
         {
           "name": "palindrome.java",
           "path": "java/palindrome.java",
-          "size": "582 B",
+          "size": "669 B",
           "type": "java",
           "extension": "java",
-          "content": "import java.util.Scanner;\n\npublic class palindrome {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n        if (sc.hasNextLine()) {\n            String str = sc.nextLine();\n            String reversed = new StringBuilder(str).reverse().toString();\n            \n            if (str.equals(reversed)) {\n                System.out.println(\"string \" + str + \" is palindrome\");\n            } else {\n                System.out.println(\"string \" + str + \" is not palindrome\");\n            }\n        }\n        \n        sc.close();\n    }\n}\n"
+          "content": "import java.util.Scanner;\n\npublic class palindrome {\n    public static void main(String[] args) {\n        Scanner sc = new Scanner(System.in);\n        \n        if (sc.hasNextLine()) {\n            String str = sc.nextLine();\n            String reversed = \"\";\n            \n            for (int i = str.length() - 1; i >= 0; i--) {\n                reversed += str.charAt(i);\n            }\n            \n            if (str.equals(reversed)) {\n                System.out.println(\"string \" + str + \" is palindrome\");\n            } else {\n                System.out.println(\"string \" + str + \" is not palindrome\");\n            }\n        }\n        \n        sc.close();\n    }\n}\n"
         }
       ]
     },

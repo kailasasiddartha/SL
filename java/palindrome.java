@@ -6,7 +6,11 @@ public class palindrome {
         
         if (sc.hasNextLine()) {
             String str = sc.nextLine();
-            String reversed = new StringBuilder(str).reverse().toString();
+            String reversed = "";
+            
+            for (int i = str.length() - 1; i >= 0; i--) {
+                reversed += str.charAt(i);
+            }
             
             if (str.equals(reversed)) {
                 System.out.println("string " + str + " is palindrome");

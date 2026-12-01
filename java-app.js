@@ -153,13 +153,13 @@ function renderTasks(taskList) {
         const taskCardBorder = 'border-[#E5E5E5] dark:border-[#262626] hover:border-[#A3A3A3] dark:hover:border-[#525252]';
 
         return `
-            <div class="bg-white dark:bg-[#171717] border ${taskCardBorder} rounded-xl p-5 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 group">
-                <div class="space-y-3">
+            <div class="bg-white dark:bg-[#171717] border ${taskCardBorder} rounded-xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-150 sm:hover:-translate-y-0.5 group min-w-0">
+                <div class="space-y-3 min-w-0">
                     
                     <!-- Card Top: Task Number, Group Badge & File Count -->
-                    <div class="flex items-start justify-between gap-2">
-                        <div class="flex items-center gap-2">
-                            <span class="px-2.5 py-1 rounded-md bg-[#111111] text-white dark:bg-white dark:text-[#111111] font-mono font-bold text-xs tracking-wider">
+                    <div class="flex items-start justify-between gap-2 min-w-0">
+                        <div class="flex flex-wrap items-center gap-2 min-w-0">
+                            <span class="px-2.5 py-1 rounded-md bg-[#111111] text-white dark:bg-white dark:text-[#111111] font-mono font-bold text-xs tracking-wider shrink-0">
                                 TASK ${task.taskNumber}
                             </span>
                             <span class="text-[11px] font-medium text-[#777777] dark:text-[#A3A3A3] truncate max-w-[140px] sm:max-w-[180px]">
@@ -181,7 +181,7 @@ function renderTasks(taskList) {
 
                     <!-- Full Question Text -->
                     <div class="pt-1">
-                        <p class="text-xs text-[#333333] dark:text-[#CCCCCC] leading-relaxed bg-[#F5F5F5] dark:bg-[#111111] p-3 rounded-lg border border-[#E5E5E5] dark:border-[#262626]">
+                        <p class="text-xs text-[#333333] dark:text-[#CCCCCC] leading-relaxed bg-[#F5F5F5] dark:bg-[#111111] p-3 rounded-lg border border-[#E5E5E5] dark:border-[#262626] break-words">
                             ${escapeHtml(task.question)}
                         </p>
                     </div>
@@ -201,7 +201,7 @@ function renderTasks(taskList) {
                     <!-- 1. Copy Code Button -->
                     <button 
                         onclick="quickCopyTaskCode('${task.id}', this)"
-                        class="flex-1 py-2 px-2.5 bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#262626] dark:hover:bg-[#333333] text-[#111111] dark:text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-[#E5E5E5] dark:border-[#333333] shadow-sm group/copy"
+                        class="flex-1 min-h-[38px] py-2 px-2.5 bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#262626] dark:hover:bg-[#333333] text-[#111111] dark:text-white rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-[#E5E5E5] dark:border-[#333333] shadow-sm group/copy"
                         title="Copy ${task.files[0].name} code directly"
                     >
                         <svg class="w-3.5 h-3.5 text-[#777777] dark:text-[#A3A3A3] group-hover/copy:text-[#111111] dark:group-hover/copy:text-white transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
@@ -211,7 +211,7 @@ function renderTasks(taskList) {
                     <!-- 2. View Code / Open Viewer -->
                     <button 
                         onclick="openTaskModal('${task.id}')"
-                        class="flex-1 py-2 px-2.5 bg-[#111111] hover:bg-black dark:bg-white dark:hover:bg-[#F5F5F5] text-white dark:text-[#111111] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+                        class="flex-1 min-h-[38px] py-2 px-2.5 bg-[#111111] hover:bg-black dark:bg-white dark:hover:bg-[#F5F5F5] text-white dark:text-[#111111] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
                         title="View syntax-highlighted Java code"
                     >
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>

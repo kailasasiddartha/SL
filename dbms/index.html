@@ -61,14 +61,25 @@
       box-sizing: border-box;
     }
 
+    html {
+      -webkit-text-size-adjust: 100%;
+      overflow-x: clip;
+    }
+
     body {
       background-color: var(--bg-primary);
       color: var(--text-primary);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       margin: 0;
       padding: 0;
+      overflow-x: clip;
+      max-width: 100%;
       -webkit-font-smoothing: antialiased;
       transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    button, a {
+      touch-action: manipulation;
     }
 
     .font-mono-code {
@@ -117,25 +128,26 @@
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-30 bg-primary border-b border-subtle">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-3">
-      <div class="flex items-center gap-3">
-        <div class="w-8 h-8 rounded-lg btn-accent flex items-center justify-center font-mono-code text-xs font-semibold tracking-tight select-none">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        <div class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg btn-accent flex items-center justify-center font-mono-code text-xs font-semibold tracking-tight select-none shrink-0">
           SQL
         </div>
-        <div>
-          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-primary leading-tight">
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-primary leading-tight truncate">
             DBMS Lab
           </h1>
-          <p class="text-xs text-muted leading-tight mt-0.5">
+          <p class="hidden sm:block text-xs text-muted leading-tight mt-0.5">
+            Oracle 10g XE Single-Statement Runner
           </p>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-2">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
         <!-- Switch to SL Lab -->
         <a
           href="../index.html"
-          class="px-3 py-2 text-xs font-medium rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-medium rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors flex items-center gap-1.5"
           title="Switch to Scripting Languages Lab Portal"
         >
           <img src="../sl-logo.png" alt="SL" class="w-3.5 h-3.5 rounded object-contain" />
@@ -145,7 +157,7 @@
         <!-- Switch to Java Lab -->
         <a
           href="../java.html"
-          class="px-3 py-2 text-xs font-medium rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors flex items-center gap-1.5"
+          class="px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-medium rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors flex items-center gap-1.5"
           title="Switch to Java Programming Lab Portal"
         >
           <span class="w-3.5 h-3.5 rounded btn-accent font-mono-code font-bold text-[9px] flex items-center justify-center">J</span>
@@ -155,7 +167,7 @@
         <button
           id="openSchemaBtn"
           type="button"
-          class="px-3 py-2 text-xs font-medium rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors flex items-center gap-1.5 cursor-pointer"
+          class="px-2.5 sm:px-3 py-1.5 sm:py-2 text-xs font-medium rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors flex items-center gap-1.5 cursor-pointer"
         >
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <ellipse cx="12" cy="5" rx="9" ry="3"></ellipse>
@@ -169,7 +181,7 @@
         <button
           id="themeToggleBtn"
           type="button"
-          class="p-2 rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors cursor-pointer"
+          class="p-1.5 sm:p-2 rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors cursor-pointer"
           title="Toggle Light / Dark Theme"
           aria-label="Toggle Theme"
         >
@@ -182,7 +194,7 @@
           id="btnScrollTop"
           type="button"
           onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
-          class="p-2 rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors cursor-pointer"
+          class="p-1.5 sm:p-2 rounded-lg border border-subtle bg-secondary text-primary hover-surface transition-colors cursor-pointer"
           title="Scroll to Top"
           aria-label="Scroll to Top"
         >
@@ -190,9 +202,12 @@
         </button>
       </div>
     </div>
+  </header>
 
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-5">
     <!-- Search Bar & Task Filter Pills -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-3.5 space-y-3">
+    <div class="rounded-xl border border-subtle bg-secondary p-3.5 sm:p-4 mb-4 sm:mb-5 space-y-3">
       <div class="relative">
         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -205,19 +220,18 @@
           type="text"
           autocomplete="off"
           spellcheck="false"
-          autofocus
-          placeholder="Search questions, SQL commands, or tasks... (e.g. '3rd highest', 'left join', 'cursor', 'trigger', 'savepoint')"
-          class="w-full pl-10 pr-24 py-2.5 text-sm rounded-lg border border-subtle bg-secondary text-primary placeholder:text-muted focus:outline-none focus:border-strong transition-colors"
+          placeholder="Search questions, SQL commands, or tasks... (e.g. '3rd highest', 'left join', 'cursor', 'trigger')"
+          class="w-full pl-10 pr-16 sm:pr-24 py-2.5 text-base sm:text-sm rounded-lg border border-subtle bg-primary text-primary placeholder:text-muted focus:outline-none focus:border-strong transition-colors"
         />
         <div class="absolute inset-y-0 right-0 pr-2.5 flex items-center gap-1.5">
           <button
             id="clearSearchBtn"
             type="button"
-            class="hidden px-2 py-1 text-[11px] font-medium rounded border border-subtle bg-primary text-secondary hover-surface cursor-pointer"
+            class="hidden px-2 py-1 text-xs font-medium rounded border border-subtle bg-secondary text-secondary hover-surface cursor-pointer"
           >
             Clear
           </button>
-          <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono-code rounded border border-subtle bg-primary text-muted">
+          <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[11px] font-mono-code rounded border border-subtle bg-secondary text-muted">
             /
           </kbd>
         </div>
@@ -227,10 +241,7 @@
         <!-- Rendered by JS -->
       </div>
     </div>
-  </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5">
     <div class="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-muted">
       <div id="resultCount" class="font-medium text-secondary">Loading queries...</div>
       <div class="flex items-center gap-3">
@@ -259,7 +270,7 @@
 
   <!-- Footer -->
   <footer class="border-t border-subtle py-4 mt-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
       <span>DBMS Lab</span>
       <span>Oracle 10g XE SQL Commands Compatible</span>
     </div>
@@ -268,25 +279,25 @@
   <!-- Slide-Over Schema Reference Drawer -->
   <div id="schemaModal" class="hidden fixed inset-0 z-50 flex justify-end bg-black/50">
     <div class="w-full max-w-2xl bg-primary h-full flex flex-col border-l border-subtle">
-      <div class="px-5 py-4 border-b border-subtle flex items-center justify-between">
-        <div>
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 border-b border-subtle flex items-center justify-between gap-2">
+        <div class="min-w-0">
           <h2 class="text-sm font-semibold text-primary">Schema Reference</h2>
           <p class="text-xs text-muted mt-0.5">Single-statement CREATE, INSERT ALL, TRUNCATE, and DROP scripts.</p>
         </div>
         <button
           id="closeSchemaBtn"
           type="button"
-          class="px-2.5 py-1.5 text-xs font-medium rounded-lg border border-subtle bg-secondary text-primary hover-surface cursor-pointer"
+          class="shrink-0 px-2.5 py-1.5 text-xs font-medium rounded-lg border border-subtle bg-secondary text-primary hover-surface cursor-pointer"
         >
           Close (Esc)
         </button>
       </div>
 
-      <div id="schemaTablePills" class="px-5 py-3 border-b border-subtle flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+      <div id="schemaTablePills" class="px-4 sm:px-5 py-3 border-b border-subtle flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
         <!-- Rendered by JS -->
       </div>
 
-      <div id="schemaModalBody" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <div id="schemaModalBody" class="flex-1 min-h-0 overflow-y-auto p-4 sm:p-5 space-y-4">
         <!-- Rendered by JS -->
       </div>
     </div>
@@ -295,7 +306,7 @@
   <!-- Toast Notification -->
   <div
     id="toast"
-    class="fixed bottom-5 right-5 z-50 px-3.5 py-2 rounded-lg btn-accent text-xs font-medium opacity-0 pointer-events-none transition-opacity duration-200 border border-subtle"
+    class="fixed bottom-4 right-4 max-w-[calc(100vw-2rem)] z-50 px-3.5 py-2 rounded-lg btn-accent text-xs font-medium opacity-0 pointer-events-none transition-opacity duration-200 border border-subtle"
   >
     Copied
   </div>
@@ -1340,12 +1351,12 @@
 
         return `
           <div class="rounded-lg border border-subtle overflow-hidden ${isDone ? 'border-strong' : ''}">
-            <div class="px-3.5 py-2 border-b border-subtle ${headerBg} flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2 min-w-0">
+            <div class="px-3 sm:px-3.5 py-2 border-b border-subtle ${headerBg} flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0 flex-1">
                 <span class="px-2 py-0.5 text-[11px] font-mono-code font-semibold rounded ${badgeStyle} shrink-0">
                   Step ${stepNumber}${isDone ? ' ✓' : ''}
                 </span>
-                <span class="text-xs font-medium text-primary truncate">${escapeHtml(label)}</span>
+                <span class="text-xs font-medium text-primary break-words min-w-0">${escapeHtml(label)}</span>
               </div>
               <button
                 type="button"
@@ -1353,10 +1364,10 @@
                 data-step-key="${escapeHtml(stepKey)}"
                 data-id="${escapeHtml(cardId)}"
                 data-step-idx="${stepIdx}"
-                class="px-3 py-1 text-xs font-medium rounded-md btn-accent cursor-pointer shrink-0"
+                class="px-3 py-1.5 sm:py-1 text-xs font-medium rounded-md btn-accent cursor-pointer shrink-0"
               >Copy</button>
             </div>
-            <div class="p-3.5 bg-code overflow-x-auto">
+            <div class="p-3 sm:p-3.5 bg-code overflow-x-auto">
               <pre class="sql-pre font-mono-code text-xs sm:text-[13px] text-primary">${escapeHtml(sql)}</pre>
             </div>
           </div>
@@ -1516,7 +1527,7 @@
               data-action="switch-tab"
               data-id="${q.id}"
               data-tab="${key}"
-              class="px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
+              class="shrink-0 whitespace-nowrap px-2.5 sm:px-3 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
                 active ? 'btn-accent' : 'text-secondary hover-surface'
               }"
             >${label}</button>
@@ -1524,7 +1535,7 @@
         };
 
         return `
-          <div class="p-4 sm:p-5 border-b border-subtle">
+          <div class="p-3.5 sm:p-5 border-b border-subtle">
             <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
               <div class="flex flex-wrap items-center gap-1.5">
                 <span class="px-2 py-0.5 text-[11px] font-semibold rounded badge-mono">${escapeHtml(q.taskName)}</span>
@@ -1534,18 +1545,18 @@
                 ${tablesBadges}
               </div>
             </div>
-            <h3 class="text-sm sm:text-[15px] font-semibold text-primary leading-snug">
+            <h3 class="text-sm sm:text-[15px] font-semibold text-primary leading-snug break-words">
               ${escapeHtml(q.question)}
             </h3>
           </div>
 
-          <div class="px-4 sm:px-5 py-2.5 border-b border-subtle bg-primary flex flex-wrap items-center gap-1.5">
+          <div class="px-3.5 sm:px-5 py-2.5 border-b border-subtle bg-primary flex items-center gap-1.5 overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible">
             ${tabBtn('query', 'Query / Solution')}
             ${tabBtn('fresh', 'Fresh Setup')}
             ${tabBtn('reset', 'Table Exists (Reset)')}
           </div>
 
-          <div class="p-4 sm:p-5">
+          <div class="p-3.5 sm:p-5">
             ${tabBodyHtml}
           </div>
         `;
@@ -1668,6 +1679,7 @@
         const tag = document.activeElement ? document.activeElement.tagName : '';
         if (e.key === '/' && tag !== 'INPUT' && tag !== 'TEXTAREA' && !isModalOpen) {
           e.preventDefault();
+          searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
           searchInput.focus();
           searchInput.select();
         }

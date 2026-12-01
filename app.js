@@ -158,8 +158,8 @@ function renderTasks(taskList) {
         const taskCardBorder = 'border-[#E5E5E5] dark:border-[#262626] hover:border-[#A3A3A3] dark:hover:border-[#525252]';
 
         return `
-            <div class="bg-white dark:bg-[#171717] border ${taskCardBorder} rounded-xl p-5 flex flex-col justify-between transition-all duration-150 hover:-translate-y-0.5 group">
-                <div class="space-y-3">
+            <div class="bg-white dark:bg-[#171717] border ${taskCardBorder} rounded-xl p-4 sm:p-5 flex flex-col justify-between transition-all duration-150 sm:hover:-translate-y-0.5 group min-w-0">
+                <div class="space-y-3 min-w-0">
                     
                     <!-- Card Top: Task Number, Title & Tags -->
                     <div class="flex items-start justify-between gap-2">
@@ -183,7 +183,7 @@ function renderTasks(taskList) {
 
                     <!-- Full Question Text -->
                     <div class="pt-1">
-                        <p class="text-xs text-[#333333] dark:text-[#CCCCCC] leading-relaxed bg-[#F5F5F5] dark:bg-[#111111] p-3 rounded-lg border border-[#E5E5E5] dark:border-[#262626]">
+                        <p class="text-xs text-[#333333] dark:text-[#CCCCCC] leading-relaxed bg-[#F5F5F5] dark:bg-[#111111] p-3 rounded-lg border border-[#E5E5E5] dark:border-[#262626] break-words">
                             ${escapeHtml(task.question)}
                         </p>
                     </div>
@@ -204,7 +204,7 @@ function renderTasks(taskList) {
                     <a 
                         href="${task.zipPath}" 
                         download="task${task.taskNumber}.zip"
-                        class="flex-1 py-2 px-2.5 bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#262626] dark:hover:bg-[#333333] text-[#111111] dark:text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors border border-[#E5E5E5] dark:border-[#333333]"
+                        class="flex-1 min-h-[38px] py-2 px-2.5 bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#262626] dark:hover:bg-[#333333] text-[#111111] dark:text-white rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-colors border border-[#E5E5E5] dark:border-[#333333]"
                         title="Download ${task.zipPath} directly"
                     >
                         <svg class="w-3.5 h-3.5 text-[#777777] dark:text-[#A3A3A3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
@@ -214,7 +214,7 @@ function renderTasks(taskList) {
                     <!-- 2. View / Open Folder -->
                     <button 
                         onclick="openTaskModal('${task.id}')"
-                        class="flex-1 py-2 px-2.5 bg-[#111111] hover:bg-black dark:bg-white dark:hover:bg-[#F5F5F5] text-white dark:text-[#111111] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
+                        class="flex-1 min-h-[38px] py-2 px-2.5 bg-[#111111] hover:bg-black dark:bg-white dark:hover:bg-[#F5F5F5] text-white dark:text-[#111111] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors shadow-sm"
                         title="Open file switcher to preview code & assets in browser"
                     >
                         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
@@ -563,9 +563,9 @@ function updateFilterChipUI() {
     document.querySelectorAll('.filter-chip').forEach(chip => {
         const filterVal = chip.getAttribute('data-filter');
         if (filterVal === currentFilter) {
-            chip.className = 'filter-chip active px-3 py-1 rounded-full bg-[#111111] dark:bg-white text-white dark:text-[#111111] font-semibold text-xs transition-colors border border-[#111111] dark:border-white shadow-sm';
+            chip.className = 'filter-chip active shrink-0 whitespace-nowrap px-2.5 py-1.5 sm:py-1 rounded-lg bg-[#111111] dark:bg-white text-white dark:text-[#111111] font-semibold text-xs transition-colors border border-[#111111] dark:border-white shadow-sm';
         } else {
-            chip.className = 'filter-chip px-3 py-1 rounded-full bg-[#F5F5F5] dark:bg-[#1F1F1F] text-[#555555] dark:text-[#A3A3A3] hover:text-[#111111] dark:hover:text-white hover:bg-[#EBEBEB] dark:hover:bg-[#2A2A2A] text-xs transition-colors border border-[#E5E5E5] dark:border-[#333333]';
+            chip.className = 'filter-chip shrink-0 whitespace-nowrap px-2.5 py-1.5 sm:py-1 rounded-lg bg-white dark:bg-[#111111] text-[#777777] dark:text-[#A3A3A3] hover:text-[#111111] dark:hover:text-white hover:bg-[#EBEBEB] dark:hover:bg-[#222222] text-xs transition-colors border border-[#E5E5E5] dark:border-[#333333]';
         }
     });
 }

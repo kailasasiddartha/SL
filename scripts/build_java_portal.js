@@ -738,7 +738,8 @@ public class MultipleInheritance {
     question: "Experiment 4(d): Demonstrate private, public, protected, and default access modifiers in Java classes and their visibility across classes.",
     aim: "To verify encapsulation boundaries and access privileges of class members.",
     tags: ["Java", "OOP", "Access Modifiers", "Encapsulation"],
-    code: `import java.util.Scanner;
+    code: `
+import java.util.Scanner;
 
 class A {
     private int a;
@@ -756,16 +757,9 @@ class A {
 }
 
 class B {
-    A objA = new A();
-
-    public void setAndDisplay(int a, int b, int c, int d) {
-        objA.setA(a);
-        
-        objA.b = b;
-        objA.c = c;
-        objA.d = d;
-
-        objA.print();
+    A obj = new A();
+    void display(){
+    obj.print();
     }
 }
 
@@ -777,14 +771,20 @@ public class AccessSpecifier {
         int b = scanner.nextInt();
         int c = scanner.nextInt();
         int d = scanner.nextInt();
-
-        B objB = new B();
-        objB.setAndDisplay(a, b, c, d);
-
+        A objA = new A();
+        objA.setA(a);
+        objA.b = b;
+        objA.c = c;
+        objA.d = d;
+        B objb = new B();
+        objb.obj.setA(a);
+        objb.obj.b=b;
+        objb.obj.c=c;
+        objb.obj.d=d;
+        objb.display();
         scanner.close();
     }
-}
-`
+}`
   },
   {
     taskNumber: "5A",
@@ -847,32 +847,28 @@ public class FileInformation {
     question: "Experiment 5(b): Read a text file line-by-line using BufferedReader and FileReader, outputting each line with its corresponding line number.",
     aim: "To perform buffered line-oriented file reading using java.io streams.",
     tags: ["Java", "File I/O", "BufferedReader", "FileReader"],
-    code: `import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+    code: `import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.Scanner;
-
 public class FileReading {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFoundException {
         Scanner scanner = new Scanner(System.in);
-        String fileName = scanner.nextLine().trim();
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
-            String line;
-            int lineNumber = 1;
-
-            while ((line = reader.readLine()) != null) {
-                System.out.println(lineNumber + " " + line);
-                lineNumber++;
-            }
-        } catch (IOException e) {
-            System.out.println("Error reading fil: " + e.getMessage());
-        } finally {
-            scanner.close();
+        String fileName = scanner.nextLine();
+        
+        File file = new File(fileName);
+        Scanner filereader = new Scanner(file);
+        
+        int lineNumber = 1;
+        while (filereader.hasNextLine()) {
+            String line = filereader.nextLine();
+            System.out.println(lineNumber + " " + line);
+            lineNumber++;
         }
+        
+        filereader.close();
+        scanner.close();
     }
-}
-`
+}`
   },
   {
     taskNumber: "5C",

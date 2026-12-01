@@ -425,10 +425,10 @@
         {
           "name": "AccessSpecifier.java",
           "path": "java/AccessSpecifier.java",
-          "size": "844 B",
+          "size": "887 B",
           "type": "java",
           "extension": "java",
-          "content": "import java.util.Scanner;\n\nclass A {\n    private int a;\n    public int b;\n    protected int c;\n    int d;\n\n    public void setA(int a) {\n        this.a = a;\n    }\n\n    public void print() {\n        System.out.println(a + \" \" + b + \" \" + c + \" \" + d);\n    }\n}\n\nclass B {\n    A objA = new A();\n\n    public void setAndDisplay(int a, int b, int c, int d) {\n        objA.setA(a);\n        \n        objA.b = b;\n        objA.c = c;\n        objA.d = d;\n\n        objA.print();\n    }\n}\n\npublic class AccessSpecifier {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        int a = scanner.nextInt();\n        int b = scanner.nextInt();\n        int c = scanner.nextInt();\n        int d = scanner.nextInt();\n\n        B objB = new B();\n        objB.setAndDisplay(a, b, c, d);\n\n        scanner.close();\n    }\n}\n"
+          "content": "\nimport java.util.Scanner;\n\nclass A {\n    private int a;\n    public int b;\n    protected int c;\n    int d;\n\n    public void setA(int a) {\n        this.a = a;\n    }\n\n    public void print() {\n        System.out.println(a + \" \" + b + \" \" + c + \" \" + d);\n    }\n}\n\nclass B {\n    A obj = new A();\n    void display(){\n    obj.print();\n    }\n}\n\npublic class AccessSpecifier {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        int a = scanner.nextInt();\n        int b = scanner.nextInt();\n        int c = scanner.nextInt();\n        int d = scanner.nextInt();\n        A objA = new A();\n        objA.setA(a);\n        objA.b = b;\n        objA.c = c;\n        objA.d = d;\n        B objb = new B();\n        objb.obj.setA(a);\n        objb.obj.b=b;\n        objb.obj.c=c;\n        objb.obj.d=d;\n        objb.display();\n        scanner.close();\n    }\n}"
         }
       ]
     },
@@ -481,10 +481,10 @@
         {
           "name": "FileReading.java",
           "path": "java/FileReading.java",
-          "size": "767 B",
+          "size": "670 B",
           "type": "java",
           "extension": "java",
-          "content": "import java.io.BufferedReader;\nimport java.io.FileReader;\nimport java.io.IOException;\nimport java.util.Scanner;\n\npublic class FileReading {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n        String fileName = scanner.nextLine().trim();\n\n        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {\n            String line;\n            int lineNumber = 1;\n\n            while ((line = reader.readLine()) != null) {\n                System.out.println(lineNumber + \" \" + line);\n                lineNumber++;\n            }\n        } catch (IOException e) {\n            System.out.println(\"Error reading fil: \" + e.getMessage());\n        } finally {\n            scanner.close();\n        }\n    }\n}\n"
+          "content": "import java.io.File;\nimport java.io.FileNotFoundException;\nimport java.util.Scanner;\npublic class FileReading {\n    public static void main(String[] args) throws FileNotFoundException {\n        Scanner scanner = new Scanner(System.in);\n        String fileName = scanner.nextLine();\n        \n        File file = new File(fileName);\n        Scanner filereader = new Scanner(file);\n        \n        int lineNumber = 1;\n        while (filereader.hasNextLine()) {\n            String line = filereader.nextLine();\n            System.out.println(lineNumber + \" \" + line);\n            lineNumber++;\n        }\n        \n        filereader.close();\n        scanner.close();\n    }\n}"
         }
       ]
     },

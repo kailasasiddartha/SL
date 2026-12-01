@@ -1,25 +1,22 @@
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.Scanner;
-
 public class FileReading {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws FileNotFoundException {
         Scanner scanner = new Scanner(System.in);
-        String fileName = scanner.nextLine().trim();
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(fileName))) {
-            String line;
-            int lineNumber = 1;
-
-            while ((line = reader.readLine()) != null) {
-                System.out.println(lineNumber + " " + line);
-                lineNumber++;
-            }
-        } catch (IOException e) {
-            System.out.println("Error reading fil: " + e.getMessage());
-        } finally {
-            scanner.close();
+        String fileName = scanner.nextLine();
+        
+        File file = new File(fileName);
+        Scanner filereader = new Scanner(file);
+        
+        int lineNumber = 1;
+        while (filereader.hasNextLine()) {
+            String line = filereader.nextLine();
+            System.out.println(lineNumber + " " + line);
+            lineNumber++;
         }
+        
+        filereader.close();
+        scanner.close();
     }
 }

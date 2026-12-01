@@ -1,3 +1,4 @@
+
 import java.util.Scanner;
 
 class A {
@@ -16,16 +17,9 @@ class A {
 }
 
 class B {
-    A objA = new A();
-
-    public void setAndDisplay(int a, int b, int c, int d) {
-        objA.setA(a);
-        
-        objA.b = b;
-        objA.c = c;
-        objA.d = d;
-
-        objA.print();
+    A obj = new A();
+    void display(){
+    obj.print();
     }
 }
 
@@ -37,10 +31,17 @@ public class AccessSpecifier {
         int b = scanner.nextInt();
         int c = scanner.nextInt();
         int d = scanner.nextInt();
-
-        B objB = new B();
-        objB.setAndDisplay(a, b, c, d);
-
+        A objA = new A();
+        objA.setA(a);
+        objA.b = b;
+        objA.c = c;
+        objA.d = d;
+        B objb = new B();
+        objb.obj.setA(a);
+        objb.obj.b=b;
+        objb.obj.c=c;
+        objb.obj.d=d;
+        objb.display();
         scanner.close();
     }
 }

@@ -593,10 +593,10 @@
         {
           "name": "MultiThread.java",
           "path": "java/MultiThread.java",
-          "size": "1.1 KB",
+          "size": "1016 B",
           "type": "java",
           "extension": "java",
-          "content": "class First_Thread implements Runnable\n{\n    int i=0;\npublic void run()\n{\nwhile(i<5)\n{\ntry\n{\nSystem.out.println(\"Good Morning\"); \ni++;\nThread.sleep(1000);\n}\ncatch(InterruptedException e)\n{\nSystem.out.println(\"First Thread is interrupted when sleeping\");\n}\n}\n}\n}\nclass Second_Thread implements Runnable\n{\n int i=0;\npublic void run()\n{\nwhile(i<5)\n{\ntry\n{\nSystem.out.println(\"Hello\"); i++;\nThread.sleep(2000);\n}\ncatch(InterruptedException e)\n{\nSystem.out.println(\"Second Thread is interrupted when sleeping\");\n}}\n}}\nclass Third_Thread implements Runnable\n{\npublic void run()\n{\n    int i=0;\nwhile(i<5)\n{\ntry\n{\nSystem.out.println(\"Welcome\"); i++;\nThread.sleep(3000);\n}\ncatch(InterruptedException e)\n{\nSystem.out.println(\"Third Thread is interrupted when sleeping\");\n}\n}\n}\n}\npublic class MultiThread\n{\npublic static void main(String[] args)\n{\nFirst_Thread ft=new First_Thread(); \nSecond_Thread st = new Second_Thread(); \nThird_Thread tt=new Third_Thread();\nThread thread1=new Thread(ft); \nthread1.start();\nThread thread2=new Thread(st); \nthread2.start();\nThread thread3=new Thread(tt);\nthread3.start();\n}\n}"
+          "content": "class MessageThread implements Runnable {\n    private String message;\n    private int delay;\n\n    MessageThread(String message, int delay) {\n        this.message = message;\n        this.delay = delay;\n    }\n\n    public void run() {\n        try {\n            while (true) {\n                System.out.println(message);\n                Thread.sleep(delay);\n            }\n        } catch (InterruptedException e) {\n            System.out.println(message + \" thread interrupted\");\n            Thread.currentThread().interrupt();\n        }\n    }\n}\n\npublic class MultiThread {\n    public static void main(String[] args) {\n        MessageThread t1 = new MessageThread(\"Good Morning\", 1000);\n        MessageThread t2 = new MessageThread(\"Hello\", 2000);\n        MessageThread t3 = new MessageThread(\"Welcome\", 3000);\n\n        Thread thread1 = new Thread(t1);\n        Thread thread2 = new Thread(t2);\n        Thread thread3 = new Thread(t3);\n\n        thread1.start();\n        thread2.start();\n        thread3.start();\n    }\n}\n"
         }
       ]
     },

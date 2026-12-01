@@ -1076,10 +1076,10 @@ window.LAB_DATA = {
           "name": "date-time.php",
           "folder": null,
           "path": "tasks/task10/date-time.php",
-          "size": "82 B",
+          "size": "120 B",
           "type": "php",
           "extension": "php",
-          "content": "<?php\r\n\r\necho \"Current Server Date and Time: \";\r\necho date(\"d-m-Y h:i:s A\");\r\n?>\r\n"
+          "content": "<?php\ndate_default_timezone_set('Asia/Kolkata');\necho \"Current Server Date and Time: \";\necho date(\"d-m-Y h:i:s A\");\n\n?>\n"
         },
         {
           "name": "TASK 10 SL for record.docx",

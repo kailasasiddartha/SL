@@ -1,50 +1,45 @@
 import java.util.Scanner;
-
 interface Exam {
-    void percentage_call();
+    void percent_cal();
 }
-
-class Student implements Exam {
-    int rollno;
+class Student {
     String name;
-    int marks1, marks2;
-    double percentage;
-
-    Student(int rollno, String name, int marks1, int marks2) {
-        this.rollno = rollno;
-        this.name = name;
-        this.marks1 = marks1;
-        this.marks2 = marks2;
+    int roll_no, mark1, mark2;
+    Student(String n, int r, int m1, int m2) {
+        name = n;
+        roll_no = r;
+        mark1 = m1;
+        mark2 = m2;
     }
-
-    @Override
-    public void percentage_call() {
-        percentage = (marks1 + marks2) / 2.0;
-    }
-
     void display() {
         System.out.println("Name of Student: " + name);
-        System.out.println("Roll No. of Student: " + rollno);
-        System.out.println("Marks of Subject 1: " + marks1);
-        System.out.println("Marks of Subject 2: " + marks2);
-        System.out.println("Percentage: " + percentage + "%");
+        System.out.println("Roll No. of Student: " + roll_no);
+        System.out.println("Marks of Subject 1: " + mark1);
+        System.out.println("Marks of Subject 2: " + mark2);
     }
 }
-
-public class MultipleInheritance {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        String name = sc.nextLine();
-        int rollno = sc.nextInt();
-        int marks1 = sc.nextInt();
-        int marks2 = sc.nextInt();
-
-        Student s = new Student(rollno, name, marks1, marks2);
-
-        s.percentage_call();
-        s.display();
-
-        sc.close();
+class Result extends Student implements Exam {
+    Result(String n, int r, int m1, int m2) {
+        super(n, r, m1, m2);
+    }
+    public void percent_cal() {
+        int total = (mark1 + mark2);
+        float percent = total * 100.0f / 200;
+        System.out.println("Percentage: " + percent + "%");
+    }
+    void display() {
+        super.display();
     }
 }
+class MultipleInheritance {
+    public static void main(String args[]) {
+        Scanner obj = new Scanner(System.in);
+        String sname = obj.nextLine();
+        int rollno = obj.nextInt();
+        int m1 = obj.nextInt();
+        int m2 = obj.nextInt();
+        Result R = new Result(sname, rollno, m1, m2);
+        R.display();
+        R.percent_cal();
+        obj.close();
+    }}

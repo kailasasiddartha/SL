@@ -1,61 +1,45 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-
-public class factorialSwing {
+public class factorialSwing extends JFrame implements ActionListener {
+    JTextField iTF, oTF;
+    JButton B1;
+        public factorialSwing() {
+        setLayout(new FlowLayout());
+        JLabel inputLabel = new JLabel("Enter an integer:");
+        iTF = new JTextField(10);
+        JLabel outputLabel = new JLabel("Factorial:");
+        oTF = new JTextField(10);
+        oTF.setEditable(false);
+        B1 = new JButton("Compute");
+        add(inputLabel);
+        add(iTF);
+        add(outputLabel);
+        add(oTF);
+        add(B1);
+        B1.addActionListener(this);
+        setTitle("Factorial Calculator");
+        setSize(300, 150);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setVisible(true);
+        setLocationRelativeTo(null);
+    }
+    public void actionPerformed(ActionEvent e) {
+        try {
+            int number = Integer.parseInt(iTF.getText());
+            int result = factorial(number);
+            oTF.setText(String.valueOf(result));
+        } catch (NumberFormatException ex) {
+            oTF.setText("Invalid input");
+        }
+    }
+    public int factorial(int n) {
+        if (n == 0)
+            return 1;
+        else
+            return n * factorial(n - 1);
+    }
     public static void main(String[] args) {
-
-        JFrame frame = new JFrame("Factorial Calculator");
-
-        JLabel label1 = new JLabel("Enter Number:");
-        JTextField input = new JTextField(10);
-
-        JLabel label2 = new JLabel("Factorial:");
-        JTextField output = new JTextField(15);
-        output.setEditable(false);
-
-        JButton button = new JButton("Compute");
-
-        button.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-
-                try {
-                    int n = Integer.parseInt(input.getText());
-
-                    if (n < 0) {
-                        output.setText("Invalid Input");
-                        return;
-                    }
-
-                    if (n > 20) {
-                        output.setText("Enter number <= 20");
-                        return;
-                    }
-
-                    long fact = 1;
-
-                    for (int i = 1; i <= n; i++) {
-                        fact = fact * i;
-                    }
-
-                    output.setText(String.valueOf(fact));
-
-                } catch (NumberFormatException ex) {
-                    output.setText("Enter valid integer");
-                }
-            }
-        });
-
-        frame.setLayout(new FlowLayout());
-
-        frame.add(label1);
-        frame.add(input);
-        frame.add(label2);
-        frame.add(output);
-        frame.add(button);
-
-        frame.setSize(350, 180);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setVisible(true);
+        new factorialSwing();
     }
 }

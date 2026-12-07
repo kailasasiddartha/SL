@@ -1,37 +1,73 @@
-class MessageThread implements Runnable {
-    private String message;
-    private int delay;
-
-    MessageThread(String message, int delay) {
-        this.message = message;
-        this.delay = delay;
-    }
-
-    public void run() {
-        try {
-            while (true) {
-                System.out.println(message);
-                Thread.sleep(delay);
-            }
-        } catch (InterruptedException e) {
-            System.out.println(message + " thread interrupted");
-            Thread.currentThread().interrupt();
-        }
-    }
+class First_Thread implements Runnable
+{
+    int i=0;
+public void run()
+{
+while(i<5)
+{
+try
+{
+System.out.println("Good Morning");
+i++;
+Thread.sleep(1000);
 }
-
-public class MultiThread {
-    public static void main(String[] args) {
-        MessageThread t1 = new MessageThread("Good Morning", 1000);
-        MessageThread t2 = new MessageThread("Hello", 2000);
-        MessageThread t3 = new MessageThread("Welcome", 3000);
-
-        Thread thread1 = new Thread(t1);
-        Thread thread2 = new Thread(t2);
-        Thread thread3 = new Thread(t3);
-
-        thread1.start();
-        thread2.start();
-        thread3.start();
-    }
+catch(InterruptedException e)
+{
+System.out.println("First Thread is interrupted when sleeping");
+}
+}
+}
+}
+class Second_Thread implements Runnable
+{
+ int i=0;
+public void run()
+{
+while(i<5)
+{
+try
+{
+System.out.println("Hello");
+ i++;
+Thread.sleep(2000);
+}
+catch(InterruptedException e)
+{
+System.out.println("Second Thread is interrupted when sleeping");
+}}
+}}
+class Third_Thread implements Runnable
+{
+public void run()
+{
+    int i=0;
+while(i<5)
+{
+try
+{
+System.out.println("Welcome");
+i++;
+Thread.sleep(3000);
+}
+catch(InterruptedException e)
+{
+System.out.println("Third Thread is interrupted when sleeping");
+}
+}
+}
+}
+public class MultiThread
+{
+public static void main(String[] args)
+{
+First_Thread ft=new First_Thread();
+Second_Thread st = new Second_Thread();
+Third_Thread tt=new Third_Thread();
+Thread thread1=new Thread(ft);
+thread1.start();
+Thread thread2=new Thread(st);
+thread2.start();
+Thread thread3=new Thread(tt);
+thread3.start();
+}
 }

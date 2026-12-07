@@ -1,57 +1,54 @@
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.*;
-
-public class trafficLight extends JFrame implements ItemListener {
-    JRadioButton redButton, yellowButton, greenButton;
-    ButtonGroup buttonGroup;
-
+public class trafficLight extends JFrame implements ActionListener {
+    private JRadioButton redButton, yellowButton, greenButton;
+    private ButtonGroup bg;
+    private JPanel lp;
     public trafficLight() {
-        setTitle("Traffic Light");
-        setSize(200, 300);
+        setTitle("Traffic Light Simulator");
+        setSize(300, 400);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(new FlowLayout());
-
-        redButton = new JRadioButton("Red", false);
-        yellowButton = new JRadioButton("Yellow", false);
-        greenButton = new JRadioButton("Green", false);
-
-        buttonGroup = new ButtonGroup();
-        buttonGroup.add(redButton);
-        buttonGroup.add(yellowButton);
-        buttonGroup.add(greenButton);
-
-        add(redButton);
-        add(yellowButton);
-        add(greenButton);
-
-        redButton.addItemListener(this);
-        yellowButton.addItemListener(this);
-        greenButton.addItemListener(this);
+        setLocationRelativeTo(null);
+        redButton = new JRadioButton("Red");
+        yellowButton = new JRadioButton("Yellow");
+        greenButton = new JRadioButton("Green");
+        bg = new ButtonGroup();
+        bg.add(redButton);
+        bg.add(yellowButton);
+        bg.add(greenButton);
+        redButton.addActionListener(this);
+        yellowButton.addActionListener(this);
+        greenButton.addActionListener(this);
+        lp = new JPanel();
+        lp.setPreferredSize(new Dimension(200, 200));
+        lp.setBackground(Color.black);
+        Container cp = getContentPane();
+        cp.setLayout(new FlowLayout());
+        cp.add(redButton);
+        cp.add(yellowButton);
+        cp.add(greenButton);
+        cp.add(lp);
+        setVisible(true);
     }
+    @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == redButton) {
+            setLight(Color.red);
+            JOptionPane.showMessageDialog(this, "Stop! (Red light)");
 
-    public void itemStateChanged(ItemEvent e) {
-        repaint();
-    }
-
-    public void paint(Graphics g) {
-        super.paint(g);
-        g.fillRect(50, 60, 80, 180);
-        g.fillRect(80, 240, 20, 130);
-
-        if (redButton.isSelected()) {
-            g.setColor(Color.red);
-            g.fillOval(75, 80, 35, 35);
-        } else if (yellowButton.isSelected()) {
-            g.setColor(Color.yellow);
-            g.fillOval(75, 130, 35, 35);
-        } else if (greenButton.isSelected()) {
-            g.setColor(Color.green);
-            g.fillOval(75, 180, 35, 35);
+        } else if (e.getSource() == yellowButton) {
+            setLight(Color.yellow);
+            JOptionPane.showMessageDialog(this, "Caution! (Yellow light)");
+        } else if (e.getSource() == greenButton) {
+            setLight(Color.green);
+            JOptionPane.showMessageDialog(this, "Go! (Green light)");
         }
     }
-
+    private void setLight(Color color) {
+        lp.setBackground(color);
+    }
     public static void main(String[] args) {
-        new trafficLight().setVisible(true);
+        new trafficLight();
     }
 }

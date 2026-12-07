@@ -1,24 +1,26 @@
 import java.util.Scanner;
-
-public class palindrome {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        
-        if (sc.hasNextLine()) {
-            String str = sc.nextLine();
-            String reversed = "";
-            
-            for (int i = str.length() - 1; i >= 0; i--) {
-                reversed += str.charAt(i);
-            }
-            
-            if (str.equals(reversed)) {
-                System.out.println("string " + str + " is palindrome");
-            } else {
-                System.out.println("string " + str + " is not palindrome");
-            }
-        }
-        
-        sc.close();
+public class palindrome
+{
+public static void main(String[] args)
+{
+    Scanner input=new Scanner(System.in);
+    String s=input.nextLine();
+    if(isPalindrome(s))
+        System.out.println("String "+s +" is palindrome");
+    else
+        System.out.println("String "+s+" is not palindrome");
+}
+public static boolean isPalindrome(String s1)
+{
+    int low=0;
+    int high=s1.length()-1;
+    while(low<high)
+    {
+        if(s1.charAt(low)!=s1.charAt(high))
+        return false;
+        low++;
+        high--;
     }
+    return true;
+}
 }

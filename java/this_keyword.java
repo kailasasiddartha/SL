@@ -1,34 +1,28 @@
-import java.util.Scanner;
-
-public class this_keyword {
-    int x; 
-    void method1(int localVar) {
-        this.x = 100;
-        localVar = 90;
-        System.out.println("Value of Instance variable  :" + this.x);
-        System.out.println("Value of Local variable  :" + localVar);
-    }
-
-
-    void method2() {
-        int z = 40;
-        System.out.println("Value of Instance variable :" + this.x);
-        System.out.println("Value of Local variable z:" + z);
-    }
-
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        
-        int localVal = sc.nextInt();
-        this_keyword obj = new this_keyword();
-        obj.x = sc.nextInt();
-
-        System.out.println("Value of Instance variable in main  :" + obj.x);
-        System.out.println("Value of Local variable in main  :" + localVal);
-
-        obj.method1(localVal);
-        obj.method2();
-
-        sc.close();
-    }
+import java.util.*;
+class this_keyword
+{
+int class_var;
+public static void main(String args[])
+{
+this_keyword  obj = new this_keyword ();
+Scanner s=new Scanner(System.in);
+int x=s.nextInt();
+obj.class_var=s.nextInt();
+System.out.println("Value of Instance variable in main  :" +obj.class_var);
+System.out.println("Value of Local variable in main  :" + x);
+obj.method(x);
+obj.method();
 }
+void method(int y)
+{
+y=90;
+class_var = 100;
+System.out.println("Value of Instance variable  :" + this.class_var);
+System.out.println("Value of Local variable  :" + y);
+}
+void method()
+{
+int z = 40;
+System.out.println("Value of Instance variable :" + this.class_var);
+System.out.println("Value of Local variable z:" + z);
+}}

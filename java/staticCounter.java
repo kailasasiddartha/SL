@@ -1,31 +1,24 @@
-import java.util.Scanner;
-
-class A {
-    static int count;
-
-    A() {
-        count++;
+import java.util.*;
+class Counter2
+{
+    static Scanner obj=new Scanner(System.in);
+    static int count=obj.nextInt();
+    Counter2()
+    {
+    count++;
     }
 }
-
-public class staticCounter {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        if (sc.hasNextInt()) {
-            A.count = sc.nextInt();
-
-            A c1 = new A();
-            System.out.println("c1 count=" + A.count);
-
-            A c2 = new A();
-            System.out.println("c2 count=" + A.count);
-
-            A c3 = new A();
-            System.out.println("c3 count=" + A.count);
-
-            A c4 = new A();
-            System.out.println("c4 count=" + A.count);
-        }
-        sc.close();
-    }
+class staticCounter
+{
+    public static void main(String args[])
+    {
+    Counter2 c1=new Counter2();
+    System.out.println("c1 count="+c1.count);
+    Counter2 c2=new Counter2();
+    System.out.println("c2 count="+c2.count);
+    Counter2 c3=new Counter2();
+    System.out.println("c3 count="+c3.count);
+    Counter2 c4=new Counter2();
+    System.out.println("c4 count="+c4.count);
+}
 }

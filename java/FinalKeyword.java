@@ -1,12 +1,18 @@
 import java.util.Scanner;
-
-public class FinalKeyword {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        if (sc.hasNextInt()) {
-            final int x = sc.nextInt();
-            System.out.println(x);
-        }
-        sc.close();
+class FinalKeyword {
+    final int MAX_VALUE;
+     FinalKeyword(int value)
+    {
+        MAX_VALUE = value;
+    }
+    void myMethod()
+    {
+        System.out.println(MAX_VALUE);
+    }
+    public static void main(String args[]) {
+        Scanner scanner = new Scanner(System.in);
+        int value = scanner.nextInt();
+        FinalKeyword obj = new FinalKeyword(value);
+        obj.myMethod();
     }
 }

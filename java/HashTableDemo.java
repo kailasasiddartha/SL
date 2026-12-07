@@ -1,29 +1,23 @@
-
-import java.util.*;
-
+import java.util.Hashtable;
+import java.util.Enumeration;
+import java.util.Scanner;
 public class HashTableDemo {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-
-        Hashtable<String, String> ht = new Hashtable<>();
-
-        int n = sc.nextInt();
-        sc.nextLine();
-
-        for (int i = 0; i < n; i++) {
-            String key = sc.nextLine();
-            String value = sc.nextLine();
-
-            ht.put(key, value);
+        Scanner scanner = new Scanner(System.in);
+        Hashtable<String, String> hashtable = new Hashtable<>();
+        int numPairs = scanner.nextInt();
+        scanner.nextLine();
+        for (int i = 0; i < numPairs; i++) {
+            String key = scanner.nextLine();
+            String value = scanner.nextLine();
+            hashtable.put(key, value);
         }
-
-        System.out.println("Hashtable contents:");
-
-        for (Map.Entry<String, String> entry : ht.entrySet()) {
-            System.out.println("Key: " + entry.getKey() +
-                               " Value: " + entry.getValue());
+        Enumeration<String> keys = hashtable.keys();
+        System.out.println("\nHashtable contents:");
+        while (keys.hasMoreElements()) {
+            String key = keys.nextElement();
+            System.out.println("Key: " + key + " Value: " + hashtable.get(key));
         }
-
-        sc.close();
+        scanner.close();
     }
 }

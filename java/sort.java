@@ -1,29 +1,38 @@
-import java.util.Arrays;
 import java.util.Scanner;
+public class sort
+{
+    public static void main(String[] args)
+    {
+        int n;
+        String temp;
+        Scanner s = new Scanner(System.in);
+        n = s.nextInt();
+        s.nextLine();
+        String names[] = new String[n];
 
-public class sort {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        
-        if (sc.hasNextInt()) {
-            int n = sc.nextInt();
-            String[] names = new String[n];
-            
-            for (int i = 0; i < n; i++) {
-                names[i] = sc.next();
-            }
-            
-            Arrays.sort(names);
-            
-            System.out.print("Names in Sorted Order:");
-            for (int i = 0; i < n; i++) {
-                System.out.print(names[i]);
-                if (i < n - 1) {
-                    System.out.print(",");
+        for(int i = 0; i < n; i++)
+        {
+            names[i] = s.nextLine();
+
+        }
+
+        for (int i = 0; i < n; i++)
+        {
+            for (int j = i + 1; j < n; j++)
+            {
+                if (names[i].compareTo(names[j])>0)
+                {
+                    temp = names[i];
+                    names[i] = names[j];
+                    names[j] = temp;
                 }
             }
         }
-        
-        sc.close();
+        System.out.print("Names in Sorted Order:");
+        for (int i = 0; i < n - 1; i++)
+        {
+            System.out.print(names[i] + ",");
+        }
+        System.out.print(names[n - 1]);
     }
 }

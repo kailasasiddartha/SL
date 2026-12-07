@@ -1,27 +1,26 @@
-import javax.swing.*;
 import java.awt.event.*;
-
+import javax.swing.*;
 public class swingExample {
-    public static void main(String[] args) {
+public static void main(String[] args)
+{
+    JFrame f=new JFrame("Button Example");
+    final JTextField tf=new JTextField();
+    tf.setBounds(50,50,150,30);
+    JButton b=new JButton("Click Here");
+    b.setBounds(50,150,150,30);
 
-        JFrame frame = new JFrame("Button Example");
+    b.addActionListener(new ActionListener()
+    {
+        public void actionPerformed(ActionEvent e)
+        {
+            tf.setText("Welcome to griet.");
+        }
+    });
 
-        JTextField textField = new JTextField(20);
-        JButton button = new JButton("Click Here");
-
-        button.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent e) {
-                textField.setText("Welcome to griet.");
-            }
-        });
-
-        frame.setLayout(new java.awt.FlowLayout());
-
-        frame.add(textField);
-        frame.add(button);
-
-        frame.setSize(350, 150);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setVisible(true);
-    }
+    f.add(b);
+    f.add(tf);
+    f.setSize(500,400);
+   f.setLayout(null);
+    f.setVisible(true);
+}
 }

@@ -2,53 +2,65 @@ import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-
-public class integerDivision extends JFrame implements ActionListener {
-    private JTextField numeratorField;
-    private JTextField denominatorField;
-    private JTextArea resultArea;
-    private JButton divideButton;
-
-    public integerDivision() {
-        setTitle("Integer Division Calculator");
-        setSize(350, 200);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        setLayout(new GridLayout(4, 2));
-
-        numeratorField = new JTextField();
-        denominatorField = new JTextField();
-        divideButton = new JButton("Divide");
-        resultArea = new JTextArea();
-        resultArea.setEditable(false);
-
-        add(new JLabel("Numerator:"));
-        add(numeratorField);
-        add(new JLabel("Denominator:"));
-        add(denominatorField);
-        add(divideButton);
-        add(new JLabel("Result:"));
-        add(new JScrollPane(resultArea));
-
-        divideButton.addActionListener(this);
+public class integerDivision extends JFrame
+{
+    private JTextField tf1, tf2, tf3;
+    private JButton b1;
+    public integerDivision()
+    {
+        setTitle("Integer Division");
+        setSize(300, 200);
+        JPanel inputPanel = new JPanel(new GridLayout(2, 2));
+        JPanel resultPanel = new JPanel(new GridLayout(1, 2));
+        JLabel num1Label = new JLabel("Num1:");
+        tf1 = new JTextField(10);
+        JLabel num2Label = new JLabel("Num2:");
+        tf2 = new JTextField(10);
+        b1 = new JButton("Divide");
+        tf3 = new JTextField(10);
+        tf3.setEditable(false);
+        inputPanel.add(num1Label);
+        inputPanel.add(tf1);
+        inputPanel.add(num2Label);
+        inputPanel.add(tf2);
+        resultPanel.add(b1);
+        resultPanel.add(tf3);
+        setLayout(new BorderLayout());
+        add(inputPanel, BorderLayout.CENTER);
+        add(resultPanel, BorderLayout.SOUTH);
+        b1.addActionListener(new ActionListener()
+        {
+            @Override
+            public void actionPerformed(ActionEvent e)
+            {
+                try
+                {
+                    int num1 = Integer.parseInt(tf1.getText());
+                    int num2 = Integer.parseInt(tf2.getText());
+                    int result = num1 / num2;
+                    tf3.setText(Integer.toString(result));
+                }
+                catch (NumberFormatException ex)
+                {
+                    JOptionPane.showMessageDialog(integerDivision.this,
+                            "Please enter valid integers for Num1 and Num2.",
+                            "NumberFormatException",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+                catch (ArithmeticException ex)
+                {
+                    JOptionPane.showMessageDialog(integerDivision.this,
+                            "Cannot divide by zero. Please enter a non-zero value for Num2.",
+                            "ArithmeticException",
+                            JOptionPane.ERROR_MESSAGE);
+                }
+            }
+        });
         setVisible(true);
     }
-
-    public void actionPerformed(ActionEvent event) {
-        try {
-            int numerator = Integer.parseInt(numeratorField.getText());
-            int denominator = Integer.parseInt(denominatorField.getText());
-
-            if (denominator == 0) {
-                resultArea.setText("Error: Cannot divide by zero.");
-            } else {
-                resultArea.setText("Result: " + (numerator / denominator));
-            }
-        } catch (NumberFormatException e) {
-            resultArea.setText("Error: Please enter valid integers.");
-        }
-    }
-
     public static void main(String[] args) {
-        new integerDivision();
+
+                new integerDivision();
+
     }
 }

@@ -1,51 +1,37 @@
 import java.io.*;
-import java.awt.*;
-import javax.swing.*;
 import java.util.*;
-
-class table extends JFrame {
-    static int r = 0, i = 0, j = 0, c = 0;
-    static Object d[][];
-    static Object h[];
-
-    table() {
-        setVisible(true);
-        setSize(500, 500);
-        Label l = new Label("Gokaraju Rangaraju Institute of Engineering and Technology");
-        setTitle("TABLE DEMO");
-        setLayout(new FlowLayout(FlowLayout.CENTER));
-        JTable jt = new JTable(d, h);
-        JScrollPane jsp = new JScrollPane(jt);
-        add(l);
-        add(jsp);
-    }
-
-    public static void main(String[] args) throws IOException {
-        FileReader f = new FileReader("Table.txt");
-        BufferedReader b = new BufferedReader(f);
-        String s = b.readLine();
-        StringTokenizer g = new StringTokenizer(s, ",");
-        c = g.countTokens();
-        h = new Object[c];
-        while (g.hasMoreTokens()) {
-            h[i] = g.nextToken();
-            i++;
-        }
-        while ((s = b.readLine()) != null) {
-            r++;
-        }
-        d = new Object[r][c];
-        BufferedReader br = new BufferedReader(new FileReader("Table.txt"));
-        String e = br.readLine();
-        for (i = 0; i < r; i++) {
-            e = br.readLine();
-            StringTokenizer st = new StringTokenizer(e, ",");
-            while (st.hasMoreTokens()) {
-                d[i][j] = st.nextToken();
-                j++;
+import javax.swing.*;
+import javax.swing.table.*;
+public class table extends JFrame {
+    private JTable table;
+    public table() {
+        setTitle("Display Data in Table");
+        setSize(600, 400);
+        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        DefaultTableModel model = new DefaultTableModel();
+        table = new JTable(model);
+        model.addColumn("Column 1");
+        model.addColumn("Column 2");
+        model.addColumn("Column 3");
+        model.addColumn("Column 4");
+        try (Scanner scanner = new Scanner(new File("Table.txt"))) {
+            while (scanner.hasNextLine()) {
+                String line = scanner.nextLine();
+                String[] data = line.split(",");
+                model.addRow(data);
             }
-            j = 0;
+        } catch (FileNotFoundException ex) {
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Error reading file: " + ex.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
         }
-        new table();
+        JScrollPane scrollPane = new JScrollPane(table);
+        getContentPane().add(scrollPane);
+        setVisible(true);
+    }
+    public static void main(String[] args) {
+
+                new table();
+
     }
 }

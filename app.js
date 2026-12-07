@@ -5,6 +5,8 @@
  * Fully client-side, zero backend dependencies.
  */
 
+const { escapeHtml, cleanId, showToast, copyText, openDialog, closeDialog } = window.PortalUI;
+
 // Global State
 let labData = null;
 let fuseInstance = null;
@@ -12,63 +14,21 @@ let currentFilter = 'all';
 let activeTask = null;
 let activeFile = null;
 
-// Initialize theme immediately and when DOM is loaded
-initTheme();
 document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
     initApp();
 });
-
-/**
- * Theme Toggle & Management (Pure Monochrome Light / Dark)
- */
-function initTheme() {
-    try {
-        const savedTheme = localStorage.getItem('sl_theme');
-        const isDark = savedTheme === 'dark';
-        if (isDark) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-        updateThemeIcon(isDark);
-    } catch (e) {
-        console.warn("Theme init error:", e);
-    }
-}
-
-function toggleTheme() {
-    const isDark = document.documentElement.classList.toggle('dark');
-    try {
-        localStorage.setItem('sl_theme', isDark ? 'dark' : 'light');
-    } catch (e) {}
-    updateThemeIcon(isDark);
-}
-window.toggleTheme = toggleTheme;
-
-function updateThemeIcon(isDark) {
-    const sun = document.getElementById('themeIconSun');
-    const moon = document.getElementById('themeIconMoon');
-    if (sun && moon) {
-        if (isDark) {
-            sun.classList.remove('hidden');
-            moon.classList.add('hidden');
-        } else {
-            sun.classList.add('hidden');
-            moon.classList.remove('hidden');
-        }
-    }
-}
 
 /**
  * Initialize application with data and event listeners
  */
 async function initApp() {
+    const grid = document.getElementById('tasksGrid');
     try {
         if (window.LAB_DATA) {
             labData = window.LAB_DATA;
         } else {
             const res = await fetch('data.json');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             labData = await res.json();
         }
 
@@ -76,13 +36,15 @@ async function initApp() {
         renderTasks(labData.tasks);
         setupEventListeners();
     } catch (err) {
-        console.error("Initialization error:", err);
-        const grid = document.getElementById('tasksGrid');
         if (grid) {
+            grid.removeAttribute('aria-busy');
             grid.innerHTML = `
-                <div class="col-span-full py-8 text-center text-[#111111] dark:text-white bg-[#F5F5F5] dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#262626] rounded-xl p-6">
-                    <p class="font-bold text-sm">Error loading laboratory data.</p>
-                    <p class="text-xs text-[#777777] dark:text-[#A3A3A3] mt-1">Please ensure data.js or data.json is accessible.</p>
+                <div class="col-span-full py-10 px-4 text-center text-[#111111] dark:text-white bg-[#F5F5F5] dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#262626] rounded-xl space-y-3" role="alert">
+                    <p class="font-bold text-sm">Unable to load laboratory tasks</p>
+                    <p class="text-xs text-[#777777] dark:text-[#A3A3A3] max-w-md mx-auto">Please check that data.js or data.json is reachable and try again.</p>
+                    <button type="button" onclick="initApp()" class="btn-press inline-flex items-center gap-1.5 text-xs px-3.5 py-2 bg-[#111111] hover:bg-[#333333] dark:bg-white dark:hover:bg-[#E5E5E5] text-white dark:text-[#111111] font-semibold rounded-lg border border-[#111111] dark:border-white">
+                        Retry Loading
+                    </button>
                 </div>
             `;
         }
@@ -121,12 +83,11 @@ function renderTasks(taskList) {
     const noResults = document.getElementById('noResultsState');
 
     if (!grid) return;
+    grid.removeAttribute('aria-busy');
 
     if (countEl) countEl.innerText = taskList.length;
     const totalEl = document.getElementById('totalTasksCount');
     if (totalEl && labData && labData.tasks) totalEl.innerText = labData.tasks.length;
-    const navCountEl = document.getElementById('navTaskCount');
-    if (navCountEl && labData && labData.tasks) navCountEl.innerText = labData.tasks.length;
 
     if (!taskList || taskList.length === 0) {
         grid.innerHTML = '';
@@ -323,14 +284,12 @@ function openTaskModal(taskIdentifier) {
         selectModalFile(defaultFile.path);
     }
 
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
+    openDialog(modal, 'button[onclick="closeModal()"]');
 }
 
 function closeModal() {
     const modal = document.getElementById('fileModal');
-    if (modal) modal.classList.add('hidden');
-    document.body.style.overflow = 'auto';
+    closeDialog(modal);
     activeTask = null;
     activeFile = null;
 }
@@ -455,52 +414,12 @@ function copyCurrentFileCode() {
     if (!activeFile || !activeFile.content) return;
 
     const copyBtnText = document.getElementById('modalCopyText');
-
-    navigator.clipboard.writeText(activeFile.content).then(() => {
+    copyText(activeFile.content, `Copied ${activeFile.name} code!`, () => {
         if (copyBtnText) copyBtnText.innerText = 'Copied!';
-        showToast(`Copied ${activeFile.name} code!`);
-        setTimeout(() => {
-            if (copyBtnText) copyBtnText.innerText = 'Copy Code';
-        }, 2000);
-    }).catch(() => {
-        fallbackCopy(activeFile.content);
-        if (copyBtnText) copyBtnText.innerText = 'Copied!';
-        showToast(`Copied ${activeFile.name}!`);
         setTimeout(() => {
             if (copyBtnText) copyBtnText.innerText = 'Copy Code';
         }, 2000);
     });
-}
-
-function fallbackCopy(text) {
-    const textArea = document.createElement("textarea");
-    textArea.value = text;
-    textArea.style.position = "fixed";
-    textArea.style.left = "-999999px";
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    try {
-        document.execCommand('copy');
-    } catch (e) {
-        console.error('Fallback copy failed', e);
-    }
-    document.body.removeChild(textArea);
-}
-
-let toastTimeout = null;
-function showToast(message) {
-    const toast = document.getElementById('toastNotification');
-    const toastMsg = document.getElementById('toastMessage');
-    if (!toast) return;
-
-    if (toastMsg) toastMsg.innerText = message;
-    toast.classList.remove('hidden');
-
-    if (toastTimeout) clearTimeout(toastTimeout);
-    toastTimeout = setTimeout(() => {
-        toast.classList.add('hidden');
-    }, 2800);
 }
 
 function setupEventListeners() {
@@ -568,18 +487,4 @@ function updateFilterChipUI() {
             chip.className = 'filter-chip shrink-0 whitespace-nowrap px-2.5 py-1.5 sm:py-1 rounded-lg bg-white dark:bg-[#111111] text-[#777777] dark:text-[#A3A3A3] hover:text-[#111111] dark:hover:text-white hover:bg-[#EBEBEB] dark:hover:bg-[#222222] text-xs transition-colors border border-[#E5E5E5] dark:border-[#333333]';
         }
     });
-}
-
-function escapeHtml(str) {
-    if (typeof str !== 'string') return '';
-    return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-}
-
-function cleanId(str) {
-    return (str || '').replace(/[^a-zA-Z0-9]/g, '_');
 }

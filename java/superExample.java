@@ -1,25 +1,22 @@
 import java.util.Scanner;
-
-class Parent {
-    int num;
+class Parentclass
+ {    int num;
 }
-
-public class superExample extends Parent {
-    int num;
-
+class superExample extends Parentclass {
+    int num1;
     superExample() {
-        Scanner sc = new Scanner(System.in);
-        super.num = sc.nextInt();
-        this.num = sc.nextInt();
-    }
+        Scanner scanner = new Scanner(System.in);
 
-    void display() {
-        System.out.println("Accessing Parentclass variable using super keyword: " + super.num);
-        System.out.println("Accessing subclass variable: " + this.num);
+        super.num=scanner.nextInt();
+        this.num1 = scanner.nextInt();
+        scanner.close();
+       }
+    void printNumber() {
+        System.out.println("Accessing parentclass variable using super keyword: " + super.num);
+        System.out.println("Accessing subclass variable: " + this.num1);
     }
-
-    public static void main(String[] args) {
+    public static void main(String args[]) {
         superExample obj = new superExample();
-        obj.display();
+        obj.printNumber();
     }
 }

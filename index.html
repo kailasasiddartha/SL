@@ -62,53 +62,83 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-white dark:bg-[#111111] text-[#111111] dark:text-white min-h-screen flex flex-col font-sans antialiased selection:bg-[#111111] selection:text-white dark:selection:bg-white dark:selection:text-[#111111] transition-colors duration-150">
+    <a href="#mainContent" class="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:px-3 focus:py-2 focus:rounded-lg focus:bg-[#111111] focus:text-white dark:focus:bg-white dark:focus:text-[#111111] focus:text-xs focus:font-semibold">Skip to main content</a>
 
     <!-- Main Navigation Header -->
     <header class="bg-white/95 dark:bg-[#111111]/95 backdrop-blur-md sticky top-0 z-30 border-b border-[#E5E5E5] dark:border-[#262626] transition-colors duration-150">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex flex-wrap justify-between items-center gap-2.5 sm:gap-3">
-            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
-                <img src="sl-logo.png" alt="SL" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg shadow-sm border border-[#E5E5E5] dark:border-[#333333] object-contain shrink-0">
-                <h1 class="text-sm sm:text-lg font-bold text-[#111111] dark:text-white leading-tight tracking-tight truncate">Scripting Languages Lab Portal</h1>
-            </div>
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 sm:py-3.5 flex justify-between items-center gap-3">
+            <a href="index.html" class="flex items-center gap-2.5 sm:gap-3 min-w-0" aria-current="page">
+                <img src="sl-logo.png" alt="SL" class="w-8 h-8 rounded-lg shadow-sm border border-[#E5E5E5] dark:border-[#333333] object-contain shrink-0">
+                <div class="min-w-0">
+                    <h1 class="text-sm sm:text-lg font-bold text-[#111111] dark:text-white leading-tight tracking-tight truncate">Scripting Languages Lab Portal</h1>
+                    <p class="hidden sm:block text-[11px] text-[#777777] dark:text-[#A3A3A3] leading-tight">GRIET • Tasks 1 to 12 (18 Solutions)</p>
+                </div>
+            </a>
 
-            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                <a href="java.html" class="text-xs px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] transition-colors font-medium border border-[#E5E5E5] dark:border-[#333333] flex items-center gap-1.5" title="Switch to Java Programming Lab Portal">
-                    <span class="w-3.5 h-3.5 rounded bg-[#111111] text-white dark:bg-white dark:text-[#111111] font-mono font-bold text-[9px] flex items-center justify-center">J</span>
-                    <span>Java Lab</span>
-                </a>
-                <a href="dbms/index.html" class="text-xs px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] transition-colors font-medium border border-[#E5E5E5] dark:border-[#333333] flex items-center gap-1.5" title="Switch to DBMS Lab Portal">
-                    <span class="w-3.5 h-3.5 rounded bg-[#111111] text-white dark:bg-white dark:text-[#111111] font-mono font-bold text-[9px] flex items-center justify-center">D</span>
-                    <span>DBMS Lab</span>
-                </a>
-                <a href="guide.html" class="text-xs px-2.5 sm:px-3 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] transition-colors font-medium border border-[#E5E5E5] dark:border-[#333333] flex items-center gap-1.5">
-                    <svg class="w-3.5 h-3.5 text-[#777777] dark:text-[#A3A3A3]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
-                    <span class="hidden sm:inline">Languages Guide</span>
-                    <span class="sm:hidden">Guide</span>
-                </a>
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-2" aria-label="Primary navigation">
+                    <a href="java.html" class="btn-press text-xs px-3 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] font-medium border border-[#E5E5E5] dark:border-[#333333] flex items-center gap-1.5" title="Switch to Java Programming Lab Portal">
+                        <span class="w-3.5 h-3.5 rounded bg-[#111111] text-white dark:bg-white dark:text-[#111111] font-mono font-bold text-[9px] flex items-center justify-center" aria-hidden="true">J</span>
+                        <span>Java Lab</span>
+                    </a>
+                    <a href="dbms/index.html" class="btn-press text-xs px-3 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] font-medium border border-[#E5E5E5] dark:border-[#333333] flex items-center gap-1.5" title="Switch to DBMS Lab Portal">
+                        <span class="w-3.5 h-3.5 rounded bg-[#111111] text-white dark:bg-white dark:text-[#111111] font-mono font-bold text-[9px] flex items-center justify-center" aria-hidden="true">D</span>
+                        <span>DBMS Lab</span>
+                    </a>
+                    <a href="guide.html" class="btn-press text-xs px-3 py-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] font-medium border border-[#E5E5E5] dark:border-[#333333] flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5 text-[#777777] dark:text-[#A3A3A3]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <span>Languages Guide</span>
+                    </a>
+                </nav>
 
                 <!-- Theme Toggle Button -->
                 <button 
                     id="themeToggleBtn" 
+                    type="button"
                     onclick="toggleTheme()" 
-                    class="p-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] border border-[#E5E5E5] dark:border-[#333333] transition-colors" 
+                    class="btn-press p-2 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] border border-[#E5E5E5] dark:border-[#333333]" 
                     title="Toggle Light / Dark Theme"
-                    aria-label="Toggle Theme"
+                    aria-label="Toggle Light or Dark Theme"
+                    aria-pressed="false"
                 >
-                    <!-- Sun icon shown in dark mode -->
-                    <svg id="themeIconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <!-- Moon icon shown in light mode -->
-                    <svg id="themeIconMoon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    <svg id="themeIconSun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                    <svg id="themeIconMoon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 </button>
 
-                <button id="btnScrollTop" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="p-1.5 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] border border-[#E5E5E5] dark:border-[#333333] transition-colors" title="Scroll to Top" aria-label="Scroll to Top">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                <button id="btnScrollTop" type="button" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="btn-press p-2 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] border border-[#E5E5E5] dark:border-[#333333]" title="Scroll to Top" aria-label="Scroll to Top">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobileMenuBtn" type="button" class="md:hidden btn-press p-2 rounded-lg bg-[#F5F5F5] hover:bg-[#EBEBEB] dark:bg-[#1F1F1F] dark:hover:bg-[#2A2A2A] text-[#111111] dark:text-[#F5F5F5] border border-[#E5E5E5] dark:border-[#333333]" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileMenu">
+                    <svg id="menuIconOpen" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                    <svg id="menuIconClose" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
                 </button>
             </div>
         </div>
+
+        <!-- Mobile Collapsible Navigation Drawer -->
+        <nav id="mobileMenu" class="hidden md:hidden border-t border-[#E5E5E5] dark:border-[#262626] bg-[#FAFAFA] dark:bg-[#141414] px-3 py-2.5" aria-label="Mobile navigation">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 gap-1.5">
+                <a href="java.html" class="btn-press text-xs px-3 py-2.5 rounded-lg bg-white dark:bg-[#1F1F1F] text-[#111111] dark:text-[#F5F5F5] font-medium border border-[#E5E5E5] dark:border-[#333333] flex items-center gap-2">
+                    <span class="w-4 h-4 rounded bg-[#111111] text-white dark:bg-white dark:text-[#111111] font-mono font-bold text-[9px] flex items-center justify-center" aria-hidden="true">J</span>
+                    <span>Java Programming Lab</span>
+                </a>
+                <a href="dbms/index.html" class="btn-press text-xs px-3 py-2.5 rounded-lg bg-white dark:bg-[#1F1F1F] text-[#111111] dark:text-[#F5F5F5] font-medium border border-[#E5E5E5] dark:border-[#333333] flex items-center gap-2">
+                    <span class="w-4 h-4 rounded bg-[#111111] text-white dark:bg-white dark:text-[#111111] font-mono font-bold text-[9px] flex items-center justify-center" aria-hidden="true">D</span>
+                    <span>DBMS Lab (SQL &amp; PL/SQL)</span>
+                </a>
+                <a href="guide.html" class="btn-press text-xs px-3 py-2.5 rounded-lg bg-white dark:bg-[#1F1F1F] text-[#111111] dark:text-[#F5F5F5] font-medium border border-[#E5E5E5] dark:border-[#333333] flex items-center gap-2">
+                    <svg class="w-4 h-4 text-[#777777] dark:text-[#A3A3A3]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                    <span>Languages Reference Guide</span>
+                </a>
+            </div>
+        </nav>
     </header>
 
     <!-- Main Container -->
-    <main class="flex-grow max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 space-y-6 sm:space-y-8">
+    <main id="mainContent" class="flex-grow max-w-7xl mx-auto w-full px-3 sm:px-6 py-4 sm:py-6 space-y-6 sm:space-y-8">
 
         
 
@@ -117,11 +147,12 @@
             
             <!-- Search & Actions Bar -->
             <div class="bg-[#F5F5F5] dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#262626] rounded-xl p-3.5 sm:p-5 space-y-3 transition-colors duration-150">
-                <div class="flex flex-col sm:flex-row gap-2.5 sm:gap-3">
+                <form class="flex flex-col sm:flex-row gap-2.5 sm:gap-3" role="search" onsubmit="event.preventDefault(); executeSearch();">
                     <!-- Search Input -->
                     <div class="relative flex-grow min-w-0">
+                        <label for="taskSearchInput" class="sr-only">Search scripting languages lab tasks</label>
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#777777] dark:text-[#A3A3A3]">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                         </div>
                         <input
                             type="text"
@@ -131,24 +162,24 @@
                             autocomplete="off"
                         >
                         <div class="absolute inset-y-0 right-0 pr-3 flex items-center gap-1.5">
-                            <button id="clearSearchBtn" class="hidden text-xs text-[#111111] dark:text-white hover:bg-[#EBEBEB] dark:hover:bg-[#262626] px-2 py-1 rounded bg-white dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#333333] transition-colors" title="Clear Search">
+                            <button id="clearSearchBtn" type="button" class="hidden btn-press text-xs text-[#111111] dark:text-white hover:bg-[#EBEBEB] dark:hover:bg-[#262626] px-2 py-1 rounded bg-white dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#333333]" title="Clear Search" aria-label="Clear search">
                                 Clear
                             </button>
-                            <span class="hidden md:inline text-[11px] font-mono text-[#777777] dark:text-[#A3A3A3] bg-white dark:bg-[#111111] px-1.5 py-0.5 rounded border border-[#E5E5E5] dark:border-[#333333]">/</span>
+                            <span class="hidden md:inline text-[11px] font-mono text-[#777777] dark:text-[#A3A3A3] bg-white dark:bg-[#111111] px-1.5 py-0.5 rounded border border-[#E5E5E5] dark:border-[#333333]" aria-hidden="true">/</span>
                         </div>
                     </div>
 
                     <!-- Search Button -->
                     <button 
                         id="searchBtn"
-                        onclick="executeSearch()" 
-                        class="whitespace-nowrap px-4 py-2.5 bg-[#111111] hover:bg-[#333333] dark:bg-white dark:hover:bg-[#E5E5E5] text-white dark:text-[#111111] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors border border-[#111111] dark:border-white shadow-sm"
+                        type="submit"
+                        class="btn-press whitespace-nowrap px-4 py-2.5 bg-[#111111] hover:bg-[#333333] dark:bg-white dark:hover:bg-[#E5E5E5] text-white dark:text-[#111111] rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 border border-[#111111] dark:border-white shadow-sm"
                         title="Search tasks"
                     >
-                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
                         <span>Search</span>
                     </button>
-                </div>
+                </form>
 
                 <!-- Topic & Language Filter Chips -->
                 <div class="flex items-center gap-1.5 pt-2 border-t border-[#E5E5E5] dark:border-[#262626] text-xs overflow-x-auto no-scrollbar sm:flex-wrap sm:overflow-visible">
@@ -173,9 +204,26 @@
                 </div>
             </div>
 
-            <!-- Lab Tasks Cards Grid -->
-            <div id="tasksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                <!-- Dynamically populated by app.js -->
+            <!-- Lab Tasks Cards Grid (Skeleton placeholders until hydrated) -->
+            <div id="tasksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" aria-busy="true">
+                <div class="rounded-xl border border-[#E5E5E5] dark:border-[#262626] p-5 space-y-3">
+                    <div class="skeleton-block h-5 w-20"></div>
+                    <div class="skeleton-block h-4 w-3/4"></div>
+                    <div class="skeleton-block h-16 w-full"></div>
+                    <div class="skeleton-block h-9 w-full"></div>
+                </div>
+                <div class="hidden md:block rounded-xl border border-[#E5E5E5] dark:border-[#262626] p-5 space-y-3">
+                    <div class="skeleton-block h-5 w-20"></div>
+                    <div class="skeleton-block h-4 w-3/4"></div>
+                    <div class="skeleton-block h-16 w-full"></div>
+                    <div class="skeleton-block h-9 w-full"></div>
+                </div>
+                <div class="hidden lg:block rounded-xl border border-[#E5E5E5] dark:border-[#262626] p-5 space-y-3">
+                    <div class="skeleton-block h-5 w-20"></div>
+                    <div class="skeleton-block h-4 w-3/4"></div>
+                    <div class="skeleton-block h-16 w-full"></div>
+                    <div class="skeleton-block h-9 w-full"></div>
+                </div>
             </div>
 
             <!-- Empty Search State -->
@@ -193,8 +241,8 @@
     
 
     <!-- ================= MODAL: TASK FILE SWITCHER & CODE VIEWER ================= -->
-    <div id="fileModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-5 modal-backdrop">
-        <div class="bg-white dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#262626] rounded-xl shadow-2xl w-full max-w-5xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+    <div id="fileModal" role="dialog" aria-modal="true" aria-labelledby="modalTaskTitle" class="fixed inset-0 z-50 hidden flex items-center justify-center p-2 sm:p-5 modal-backdrop">
+        <div class="dialog-panel bg-white dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#262626] rounded-xl shadow-2xl w-full max-w-5xl max-h-[92dvh] sm:max-h-[90vh] flex flex-col overflow-hidden">
             
             <!-- Modal Header -->
             <div class="p-3 sm:p-4 border-b border-[#E5E5E5] dark:border-[#262626] flex flex-col sm:flex-row sm:justify-between sm:items-start gap-2.5 sm:gap-3 bg-[#F5F5F5] dark:bg-[#111111] transition-colors shrink-0">
@@ -298,13 +346,16 @@
     </div>
 
     <!-- Toast Notification for Copy Feedback -->
-    <div id="toastNotification" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 max-w-[calc(100vw-2rem)] z-50 hidden bg-[#111111] dark:bg-white border border-[#111111] dark:border-white text-white dark:text-[#111111] text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl flex items-center gap-2 transition-all">
-        <svg class="w-4 h-4 text-white dark:text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+    <div id="toastNotification" role="status" aria-live="polite" class="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 max-w-[calc(100vw-2rem)] z-50 hidden bg-[#111111] dark:bg-white border border-[#111111] dark:border-white text-white dark:text-[#111111] text-xs font-semibold px-4 py-2.5 rounded-lg shadow-xl items-center gap-2 transition-all">
+        <svg class="w-4 h-4 text-white dark:text-[#111111]" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
         <span id="toastMessage">Copied to clipboard!</span>
     </div>
 
     <!-- Central Configuration Data -->
     <script src="data.js"></script>
+
+    <!-- Shared Portal UI Utilities -->
+    <script src="portal-ui.js"></script>
 
     <!-- Application Logic -->
     <script src="app.js"></script>

@@ -1,31 +1,32 @@
+import java.util.*;
 import java.util.Scanner;
-import java.util.StringTokenizer;
+class token
+{
+    public static void main(String[] args)
+    {
+        String temp; int k,total=0;
+        Scanner input=new Scanner(System.in);
+        String sentence=input.nextLine();
 
-public class token {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        String line = sc.nextLine();
-        StringTokenizer st = new StringTokenizer(line);
-        
-        int totalTokens = st.countTokens();
-        System.out.println("Total Number of tokens:" + totalTokens);
-
-        int sum = 0;
-        while (st.hasMoreTokens()) {
-            String token = st.nextToken();
-            try {
-                int num = Integer.parseInt(token);
-                System.out.print(num+" ");
-                sum += num;
-            } catch (NumberFormatException e) {
+        StringTokenizer s1=new StringTokenizer(sentence);
+        System.out.println("Total Number of tokens:"+s1.countTokens());
+        while(s1.hasMoreTokens())
+        {
+            temp=s1.nextToken();
+            try{
+            k=Integer.parseInt(temp);
+            System.out.print(k+" ");
+            total=total+k;
+            }
+            catch(NumberFormatException e)
+            {
                 System.out.println();
                 System.out.println("non integer is encountered. terminated.");
-                sc.close();
                 return;
             }
+
         }
         System.out.println();
-        System.out.println("Sum of tokens :" + sum);
-        sc.close();
+        System.out.println("Sum of tokens :"+total);
     }
 }

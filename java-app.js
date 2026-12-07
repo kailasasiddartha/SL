@@ -5,6 +5,8 @@
  * Fully client-side, zero backend dependencies.
  */
 
+const { escapeHtml, cleanId, showToast, copyText, openDialog, closeDialog } = window.PortalUI;
+
 // Global State
 let javaLabData = null;
 let javaFuseInstance = null;
@@ -12,63 +14,21 @@ let javaCurrentFilter = 'all';
 let javaActiveTask = null;
 let javaActiveFile = null;
 
-// Initialize theme immediately and when DOM is loaded
-initTheme();
 document.addEventListener('DOMContentLoaded', () => {
-    initTheme();
     initJavaApp();
 });
-
-/**
- * Theme Toggle & Management (Pure Monochrome Light / Dark)
- */
-function initTheme() {
-    try {
-        const savedTheme = localStorage.getItem('sl_theme');
-        const isDark = savedTheme === 'dark';
-        if (isDark) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
-        }
-        updateThemeIcon(isDark);
-    } catch (e) {
-        console.warn("Theme init error:", e);
-    }
-}
-
-function toggleTheme() {
-    const isDark = document.documentElement.classList.toggle('dark');
-    try {
-        localStorage.setItem('sl_theme', isDark ? 'dark' : 'light');
-    } catch (e) {}
-    updateThemeIcon(isDark);
-}
-window.toggleTheme = toggleTheme;
-
-function updateThemeIcon(isDark) {
-    const sun = document.getElementById('themeIconSun');
-    const moon = document.getElementById('themeIconMoon');
-    if (sun && moon) {
-        if (isDark) {
-            sun.classList.remove('hidden');
-            moon.classList.add('hidden');
-        } else {
-            sun.classList.add('hidden');
-            moon.classList.remove('hidden');
-        }
-    }
-}
 
 /**
  * Initialize Java application with data and event listeners
  */
 async function initJavaApp() {
+    const grid = document.getElementById('tasksGrid');
     try {
         if (window.JAVA_LAB_DATA) {
             javaLabData = window.JAVA_LAB_DATA;
         } else {
             const res = await fetch('java-data.json');
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
             javaLabData = await res.json();
         }
 
@@ -76,13 +36,15 @@ async function initJavaApp() {
         renderTasks(javaLabData.tasks);
         setupEventListeners();
     } catch (err) {
-        console.error("Initialization error:", err);
-        const grid = document.getElementById('tasksGrid');
         if (grid) {
+            grid.removeAttribute('aria-busy');
             grid.innerHTML = `
-                <div class="col-span-full py-8 text-center text-[#111111] dark:text-white bg-[#F5F5F5] dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#262626] rounded-xl p-6">
-                    <p class="font-bold text-sm">Error loading Java laboratory data.</p>
-                    <p class="text-xs text-[#777777] dark:text-[#A3A3A3] mt-1">Please ensure java-data.js or java-data.json is accessible.</p>
+                <div class="col-span-full py-10 px-4 text-center text-[#111111] dark:text-white bg-[#F5F5F5] dark:bg-[#171717] border border-[#E5E5E5] dark:border-[#262626] rounded-xl space-y-3" role="alert">
+                    <p class="font-bold text-sm">Unable to load Java laboratory tasks</p>
+                    <p class="text-xs text-[#777777] dark:text-[#A3A3A3] max-w-md mx-auto">Please check that java-data.js or java-data.json is reachable and try again.</p>
+                    <button type="button" onclick="initJavaApp()" class="btn-press inline-flex items-center gap-1.5 text-xs px-3.5 py-2 bg-[#111111] hover:bg-[#333333] dark:bg-white dark:hover:bg-[#E5E5E5] text-white dark:text-[#111111] font-semibold rounded-lg border border-[#111111] dark:border-white">
+                        Retry Loading
+                    </button>
                 </div>
             `;
         }
@@ -123,12 +85,11 @@ function renderTasks(taskList) {
     const noResults = document.getElementById('noResultsState');
 
     if (!grid) return;
+    grid.removeAttribute('aria-busy');
 
     if (countEl) countEl.innerText = taskList.length;
     const totalEl = document.getElementById('totalTasksCount');
     if (totalEl && javaLabData && javaLabData.tasks) totalEl.innerText = javaLabData.tasks.length;
-    const navCountEl = document.getElementById('navTaskCount');
-    if (navCountEl && javaLabData && javaLabData.tasks) navCountEl.innerText = javaLabData.tasks.length;
 
     if (!taskList || taskList.length === 0) {
         grid.innerHTML = '';
@@ -345,14 +306,12 @@ function openTaskModal(taskIdentifier) {
         selectModalFile(defaultFile.name);
     }
 
-    modal.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
+    openDialog(modal, 'button[onclick="closeModal()"]');
 }
 
 function closeModal() {
     const modal = document.getElementById('fileModal');
-    if (modal) modal.classList.add('hidden');
-    document.body.style.overflow = 'auto';
+    closeDialog(modal);
     javaActiveTask = null;
     javaActiveFile = null;
 }
@@ -424,55 +383,11 @@ function selectModalFile(fileName) {
 
 function copyCurrentFileCode() {
     if (!javaActiveFile || !javaActiveFile.content) return;
-    copyTextToClipboard(javaActiveFile.content, `Copied ${javaActiveFile.name} to clipboard!`);
+    copyText(javaActiveFile.content, `Copied ${javaActiveFile.name} to clipboard!`);
 }
 
 function copyTextToClipboard(text, successMsg) {
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(() => {
-            showToast(successMsg);
-        }).catch(() => {
-            fallbackCopy(text);
-            showToast(successMsg);
-        });
-    } else {
-        fallbackCopy(text);
-        showToast(successMsg);
-    }
-}
-
-function fallbackCopy(text) {
-    const textArea = document.createElement("textarea");
-    textArea.value = text;
-    textArea.style.position = "fixed";
-    textArea.style.left = "-999999px";
-    textArea.style.top = "-999999px";
-    document.body.appendChild(textArea);
-    textArea.focus();
-    textArea.select();
-    try {
-        document.execCommand('copy');
-    } catch (e) {
-        console.error("Fallback copy failed", e);
-    }
-    textArea.remove();
-}
-
-let toastTimer = null;
-function showToast(message) {
-    const toast = document.getElementById('toastNotification');
-    const msgEl = document.getElementById('toastMessage');
-    if (!toast || !msgEl) return;
-
-    msgEl.innerText = message;
-    toast.classList.remove('hidden');
-    toast.classList.add('flex');
-
-    if (toastTimer) clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-        toast.classList.add('hidden');
-        toast.classList.remove('flex');
-    }, 2500);
+    copyText(text, successMsg);
 }
 
 function updateFilterChipUI() {
@@ -540,20 +455,6 @@ function setupEventListeners() {
             }
         });
     }
-}
-
-function escapeHtml(str) {
-    if (!str) return '';
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#039;');
-}
-
-function cleanId(str) {
-    return String(str).replace(/[^a-zA-Z0-9]/g, '_');
 }
 
 // Global exports

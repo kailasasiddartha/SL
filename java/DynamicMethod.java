@@ -1,62 +1,47 @@
 import java.util.Scanner;
-
 class A {
-    int x;
-
-    A(int x) {
-        this.x = x;
+    int number;
+    A(int number) {
+        this.number = number;
     }
-
     void callme() {
-        System.out.println("Number in A: " + x);
+        System.out.println("Number in A: " + number);
     }
 }
-
 class B extends A {
-    B(int x) {
-        super(x + 100);
+    B(int number) {
+        super(number);
+        this.number = 100 + number;
     }
-
-    @Override
     void callme() {
-        System.out.println("Number in B: " + x);
+        System.out.println("Number in B: " + number);
     }
 }
-
 class C extends A {
-    C(int x) {
-        super(x + 200);
+    C(int number) {
+        super(number);
+        this.number = 200 + number;
     }
-
-    @Override
-    void callme() {
-        System.out.println("Number in C: " + x);
+        void callme() {
+        System.out.println("Number in C: " + number);
     }
 }
-
 public class DynamicMethod {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
-
-        int valA = scanner.nextInt();
-        int valB = scanner.nextInt();
-        int valC = scanner.nextInt();
-
-        A objA = new A(valA);
-        B objB = new B(valB);
-        C objC = new C(valC);
-
-        A ref;
-
-        ref = objA;
-        ref.callme();
-
-        ref = objB;
-        ref.callme();
-
-        ref = objC;
-        ref.callme();
-
+       int num1 = scanner.nextInt();
+       int num2 = scanner.nextInt();
+        int num3 = scanner.nextInt();
+        A a = new A(num1);
+        B b = new B(num2);
+        C c = new C(num3);
+        A r;
+         r=a;
+        r.callme();
+        r=b;
+        r.callme();
+       r=c;
+        r.callme();
         scanner.close();
     }
 }
